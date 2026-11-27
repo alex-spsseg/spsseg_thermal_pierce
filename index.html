@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPSSEG Thermal Viewer, Pierce County 2024</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<style>
+  :root { --bg:#14181c; --panel:#1d2329; --line:#2e3740; --txt:#e6ebef; --mut:#8d9aa6; --acc:#4fb3d9; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; font:13px/1.4 system-ui,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--txt); }
+  #map { position:absolute; inset:0; }
+  #panel { position:absolute; top:10px; left:10px; width:290px; max-height:calc(100% - 20px); overflow:auto;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; z-index:5; }
+  h1 { font-size:14px; margin:0 0 2px; } .sub { color:var(--mut); font-size:11px; margin-bottom:10px; }
+  label { display:block; color:var(--mut); font-size:11px; margin:10px 0 3px; text-transform:uppercase; letter-spacing:.04em; }
+  select,input[type=number] { width:100%; background:#10151a; color:var(--txt); border:1px solid var(--line); border-radius:5px; padding:5px; }
+  input[type=range] { width:100%; }
+  .row { display:flex; gap:6px; align-items:center; } .row > * { flex:1; }
+  .presets { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  button { background:#10151a; color:var(--txt); border:1px solid var(--line); border-radius:5px; padding:4px 8px; cursor:pointer; }
+  button:hover,button.on { border-color:var(--acc); color:var(--acc); }
+  #bar { height:14px; border-radius:3px; margin-top:8px; border:1px solid var(--line); }
+  #barlab { display:flex; justify-content:space-between; color:var(--mut); font-size:11px; margin-top:2px; }
+  #readout { position:absolute; bottom:24px; right:10px; background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:8px 12px; z-index:5; min-width:150px; }
+  #readout b { font-size:20px; } #status { color:var(--mut); font-size:11px; margin-top:8px; min-height:14px; }
+  .chk { display:flex; gap:6px; align-items:center; color:var(--txt); text-transform:none; letter-spacing:0; font-size:12px; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="panel">
+  <h1>Thermal Viewer</h1>
+  <div class="sub">Pierce County TIR, August to September 2024</div>
+
+  <label>Basin</label>
+  <select id="basin"></select>
+  <label>Flight</label>
+  <select id="flight"></select>
+
+  <label>Color ramp</label>
+  <select id="ramp"></select>
+  <label class="chk"><input type="checkbox" id="rev"> Reverse ramp</label>
+  <div id="bar"></div>
+  <div id="barlab"><span id="lo"></span><span id="hi"></span></div>
+
+  <label>Temperature range (C)</label>
+  <div class="row"><input type="number" id="vmin" step="0.5"><input type="number" id="vmax" step="0.5"></div>
+  <div class="presets" id="presets"></div>
+  <div class="presets"><button id="reset">Flight default</button></div>
+
+  <label>Thermal opacity</label>
+  <input type="range" id="opac" min="0" max="1" step="0.05" value="0.9">
+
+  <label>Background</label>
+  <select id="bg"><option value="ortho">Ortho imagery</option><option value="topo">Topographic</option><option value="dark">Dark</option></select>
+
+  <div id="status"></div>
+</div>
+<div id="readout">Click map to read temperature<br><b id="tval">--</b></div>
+
+<script>
+// ---------------- configuration ----------------
+const R2 = "https://pub-83a33c8ddf7b4ecd98e133b10788920c.r2.dev";
+// Replace with your public AGOL tile URLs per basin ({z}/{y}/{x} order for ArcGIS). Falls back to Esri World Imagery.
+const ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const ORTHO = { "Nisqually": ESRI, "Puyallup": ESRI, "Chambers Creek": ESRI };
+// Ranges that replace the catalog range when the lyrx name was missing or wrong.
+const RANGE_OVERRIDE = { "20240808A_Mashel":[12,20], "20240904A_Carbon_gap_fill_c":[12,20] };
+const PRESETS = [[8,16],[12,20],[8,20],[4,24],[14,22]];
+
+// ---------------- color ramps ----------------
+const RAMPS = {
+  "Turbo":["#30123b","#4662d7","#36aaf9","#1ae4b6","#72fe5e","#c7ef34","#faba39","#f66b19","#ca2a04","#7a0403"],
+  "Viridis":["#440154","#482878","#3e4989","#31688e","#26828e","#1f9e89","#35b779","#6ece58","#b5de2b","#fde725"],
+  "Inferno":["#000004","#1b0c41","#4a0c6b","#781c6d","#a52c60","#cf4446","#ed6925","#fb9b06","#f7d13d","#fcffa4"],
+  "Plasma":["#0d0887","#47039f","#7301a8","#9c179e","#bd3786","#d8576b","#ed7953","#fa9e3b","#fdc926","#f0f921"],
+  "Cividis":["#00204d","#00336f","#39486b","#575c6e","#707173","#8a8779","#a69d75","#c4b56c","#e4cf5b","#ffea46"],
+  "Ironbow (thermal)":["#000000","#1f0a5c","#6a0f8f","#b1226b","#e0452b","#f6851b","#fcc42c","#fff58a","#ffffff"],
+  "Blue to red":["#08306b","#2171b5","#6baed6","#c6dbef","#f7f7f7","#fcbba1","#fb6a4a","#cb181d","#67000d"],
+  "Cool warm":["#3b4cc0","#6f92f3","#aac7fd","#dddddd","#f4b79b","#e8775d","#b40426"],
+  "RdYlBu":["#313695","#4575b4","#74add1","#abd9e9","#ffffbf","#fdae61","#f46d43","#d73027","#a50026"],
+  "Spectral":["#5e4fa2","#3288bd","#66c2a5","#abdda4","#ffffbf","#fee08b","#fdae61","#f46d43","#9e0142"],
+  "Cold cyan to hot magenta":["#00ffff","#00bfff","#0070ff","#4b2aff","#a000c8","#e0007f","#ff0040"],
+  "Grayscale":["#000000","#ffffff"]
+};
+function hex(h){ return [1,3,5].map(i=>parseInt(h.substr(i,2),16)); }
+function makeLUT(name, rev){
+  let st = RAMPS[name].map(hex); if (rev) st = st.slice().reverse();
+  const lut = new Uint8ClampedArray(256*3);
+  for (let i=0;i<256;i++){
+    const t = i/255*(st.length-1), a = Math.min(Math.floor(t), st.length-2), f = t-a;
+    for (let c=0;c<3;c++) lut[i*3+c] = st[a][c] + (st[a+1][c]-st[a][c])*f;
+  }
+  return lut;
+}
+
+// ---------------- state ----------------
+const S = { cat:null, layer:null, vmin:10, vmax:20, ramp:"Turbo", rev:false, ver:0, lut:null };
+const rawCache = new Map(), tiffCache = new Map();
+const $ = id => document.getElementById(id);
+const R = 6378137, ORG = Math.PI*R, TS = 256;
+const lon2x = l => l*Math.PI/180*R, lat2y = l => Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*R;
+
+async function getTiff(file){
+  if (!tiffCache.has(file)){
+    tiffCache.set(file, (async()=>{
+      const t = await GeoTIFF.fromUrl(`${R2}/${file}`);
+      const n = await t.getImageCount(), imgs = [];
+      for (let i=0;i<n;i++){ const im = await t.getImage(i); imgs.push({im, res:Math.abs(im.getResolution()[0]), org:im.getOrigin(), w:im.getWidth(), h:im.getHeight()}); }
+      return imgs;
+    })());
+  }
+  return tiffCache.get(file);
+}
+
+// ---------------- tile protocol ----------------
+const blank = (()=>{ const c=new OffscreenCanvas(1,1); return c.convertToBlob().then(b=>b.arrayBuffer()); })();
+
+async function readTile(layer, z, x, y){
+  const key = `${layer.id}/${z}/${x}/${y}`;
+  if (rawCache.has(key)) return rawCache.get(key);
+  const tr = 2*ORG/Math.pow(2,z)/TS;
+  const minx = -ORG + x*TS*tr, maxy = ORG - y*TS*tr;
+  const b = layer.bounds, lx0=lon2x(b[0]), lx1=lon2x(b[2]), ly0=lat2y(b[1]), ly1=lat2y(b[3]);
+  const maxx = minx + TS*tr, miny = maxy - TS*tr;
+  if (lx1<=minx || lx0>=maxx || ly1<=miny || ly0>=maxy){ rawCache.set(key,null); return null; }
+  const imgs = await getTiff(layer.file);
+  let pick = imgs[0];
+  for (const i of imgs) if (i.res <= tr*1.01 && i.res > pick.res) pick = i;   // coarsest image still fine enough
+  if (imgs[0].res > tr*1.01) pick = imgs[0];
+  const i0 = Math.max(0, Math.ceil((Math.max(minx,lx0)-minx)/tr)), i1 = Math.min(TS, Math.floor((Math.min(maxx,lx1)-minx)/tr));
+  const j0 = Math.max(0, Math.ceil((maxy-Math.min(maxy,ly1))/tr)), j1 = Math.min(TS, Math.floor((maxy-Math.max(miny,ly0))/tr));
+  if (i1<=i0 || j1<=j0){ rawCache.set(key,null); return null; }
+  const bx0 = minx+i0*tr, bx1 = minx+i1*tr, by1 = maxy-j0*tr, by0 = maxy-j1*tr;
+  const wx0 = Math.max(0,Math.floor((bx0-pick.org[0])/pick.res)), wx1 = Math.min(pick.w,Math.ceil((bx1-pick.org[0])/pick.res));
+  const wy0 = Math.max(0,Math.floor((pick.org[1]-by1)/pick.res)), wy1 = Math.min(pick.h,Math.ceil((pick.org[1]-by0)/pick.res));
+  if (wx1<=wx0 || wy1<=wy0){ rawCache.set(key,null); return null; }
+  const w = i1-i0, h = j1-j0;
+  const r = await pick.im.readRasters({window:[wx0,wy0,wx1,wy1], width:w, height:h, samples:[0], resampleMethod:"nearest", fillValue:0});
+  const out = {i0, j0, w, h, data:r[0]};
+  rawCache.set(key,out);
+  if (rawCache.size>1500) rawCache.delete(rawCache.keys().next().value);
+  return out;
+}
+
+maplibregl.addProtocol("cog", async (params)=>{
+  const m = params.url.match(/^cog:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/);
+  const layer = S.cat.layers.find(l=>l.id===decodeURIComponent(m[1]));
+  const [z,x,y] = [+m[2],+m[3],+m[4]];
+  try{
+    const t = await readTile(layer, z, x, y);
+    if (!t) return {data: await blank};
+    const cv = new OffscreenCanvas(TS,TS), ctx = cv.getContext("2d");
+    const img = ctx.createImageData(TS,TS), px = img.data, lut = S.lut;
+    const lo = S.vmin*10, span = (S.vmax-S.vmin)*10;
+    for (let j=0;j<t.h;j++) for (let i=0;i<t.w;i++){
+      const v = t.data[j*t.w+i]; if (!v) continue;
+      let k = Math.round((v-lo)/span*255); k = k<0?0:k>255?255:k;      // cold below range clamps to coldest color
+      const o = ((j+t.j0)*TS + i+t.i0)*4;
+      px[o]=lut[k*3]; px[o+1]=lut[k*3+1]; px[o+2]=lut[k*3+2]; px[o+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+    const blob = await cv.convertToBlob();
+    return {data: await blob.arrayBuffer()};
+  }catch(e){ console.warn(e); return {data: await blank}; }
+});
+
+// ---------------- map ----------------
+const map = new maplibregl.Map({
+  container:"map", center:[-122.2,47.1], zoom:9, maxZoom:20,
+  style:{version:8, sources:{}, layers:[{id:"bgcolor",type:"background",paint:{"background-color":"#0b0e11"}}]}
+});
+map.addControl(new maplibregl.NavigationControl(),"top-right");
+map.addControl(new maplibregl.ScaleControl({unit:"imperial"}));
+
+function setBackground(){
+  const kind = $("bg").value;
+  for (const id of ["bgtiles"]){ if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); }
+  if (kind==="dark") return;
+  const url = kind==="ortho" ? (ORTHO[S.layer.river] || ESRI) : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  map.addSource("bgtiles",{type:"raster",tiles:[url],tileSize:256,maxzoom:19,attribution:kind==="ortho"?"Imagery":"OpenStreetMap"});
+  map.addLayer({id:"bgtiles",type:"raster",source:"bgtiles"}, map.getLayer("tir")?"tir":undefined);
+}
+function setThermal(){
+  S.lut = makeLUT(S.ramp, S.rev); S.ver++;
+  if (map.getLayer("tir")) map.removeLayer("tir");
+  if (map.getSource("tir")) map.removeSource("tir");
+  map.addSource("tir",{type:"raster",tiles:[`cog://${encodeURIComponent(S.layer.id)}/{z}/{x}/{y}?v=${S.ver}`],tileSize:256,minzoom:0,maxzoom:20,bounds:S.layer.bounds});
+  map.addLayer({id:"tir",type:"raster",source:"tir",paint:{"raster-opacity":+$("opac").value,"raster-resampling":"nearest","raster-fade-duration":0}});
+  drawBar();
+}
+function drawBar(){
+  const lut = makeLUT(S.ramp,S.rev), st=[];
+  for (let i=0;i<=10;i++){ const k=Math.round(i/10*255); st.push(`rgb(${lut[k*3]},${lut[k*3+1]},${lut[k*3+2]}) ${i*10}%`); }
+  $("bar").style.background = `linear-gradient(90deg,${st.join(",")})`;
+  $("lo").textContent = `${S.vmin} C`; $("hi").textContent = `${S.vmax} C`;
+}
+
+// ---------------- UI ----------------
+function layersFor(basin){
+  const all = S.cat.layers.filter(l=>l.river===basin);
+  const ids = new Set(all.map(l=>l.id));
+  return all.filter(l=>!ids.has(l.id+"_FINAL")).sort((a,b)=>a.id.localeCompare(b.id));   // prefer _FINAL duplicates
+}
+function fillFlights(){
+  const ls = layersFor($("basin").value), sel = $("flight"); sel.innerHTML="";
+  for (const l of ls){ const o=document.createElement("option"); o.value=l.id; o.textContent=l.id.replace(/_FINAL$/,"")+"  ("+l.date+")"; sel.appendChild(o); }
+}
+function chooseLayer(fit){
+  S.layer = S.cat.layers.find(l=>l.id===$("flight").value);
+  const r = RANGE_OVERRIDE[S.layer.id] || S.layer.range || [10,20];
+  S.vmin=r[0]; S.vmax=r[1]; $("vmin").value=S.vmin; $("vmax").value=S.vmax;
+  S.layerDefault = r.slice();
+  setBackground(); setThermal();
+  if (fit){ const b=S.layer.bounds; map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{left:320,top:30,right:30,bottom:30},duration:600}); }
+  $("status").textContent = S.layer.label || S.layer.id;
+}
+function applyRange(){
+  const a=parseFloat($("vmin").value), b=parseFloat($("vmax").value);
+  if (isFinite(a)&&isFinite(b)&&b>a){ S.vmin=a; S.vmax=b; setThermal(); }
+}
+
+map.on("load", async ()=>{
+  S.cat = await (await fetch(`${R2}/catalog.json`)).json();
+  const basins = [...new Set(S.cat.layers.map(l=>l.river))];
+  $("basin").innerHTML = basins.map(b=>`<option>${b}</option>`).join("");
+  $("ramp").innerHTML = Object.keys(RAMPS).map(r=>`<option>${r}</option>`).join("");
+  $("presets").innerHTML = PRESETS.map(p=>`<button data-r="${p}">${p[0]} to ${p[1]}</button>`).join("");
+  $("basin").value = "Nisqually"; fillFlights(); chooseLayer(true);
+
+  $("basin").onchange = ()=>{ fillFlights(); chooseLayer(true); };
+  $("flight").onchange = ()=>chooseLayer(true);
+  $("ramp").onchange = e=>{ S.ramp=e.target.value; setThermal(); };
+  $("rev").onchange = e=>{ S.rev=e.target.checked; setThermal(); };
+  $("vmin").onchange = $("vmax").onchange = applyRange;
+  $("presets").onclick = e=>{ const r=e.target.dataset.r; if(!r) return; const [a,b]=r.split(",").map(Number); $("vmin").value=a; $("vmax").value=b; applyRange(); };
+  $("reset").onclick = ()=>{ $("vmin").value=S.layerDefault[0]; $("vmax").value=S.layerDefault[1]; applyRange(); };
+  $("opac").oninput = e=>{ if(map.getLayer("tir")) map.setPaintProperty("tir","raster-opacity",+e.target.value); };
+  $("bg").onchange = setBackground;
+});
+
+// click to read temperature (finest resolution pixel)
+map.on("click", async e=>{
+  if (!S.layer) return;
+  try{
+    const imgs = await getTiff(S.layer.file), im = imgs[0];
+    const X = lon2x(e.lngLat.lng), Y = lat2y(e.lngLat.lat);
+    const px = Math.floor((X-im.org[0])/im.res), py = Math.floor((im.org[1]-Y)/im.res);
+    if (px<0||py<0||px>=im.w||py>=im.h){ $("tval").textContent="outside"; return; }
+    const r = await im.im.readRasters({window:[px,py,px+1,py+1], samples:[0]});
+    const v = r[0][0];
+    $("tval").textContent = v ? (v/10).toFixed(1)+" C  ("+(v/10*9/5+32).toFixed(1)+" F)" : "no data";
+  }catch(err){ $("tval").textContent="error"; console.warn(err); }
+});
+</script>
+</body>
+</html>
