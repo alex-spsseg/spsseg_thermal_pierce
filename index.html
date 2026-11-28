@@ -4,77 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPSSEG Thermal Viewer, Pierce County 2024</title>
+<link rel="icon" href="data:image/png;base64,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">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
 <style>
-  :root { --bg:#14181c; --panel:#1d2329; --line:#2e3740; --txt:#e6ebef; --mut:#8d9aa6; --acc:#4fb3d9; }
+  :root { --bg:#14181c; --panel:#171d23; --line:#2e3740; --txt:#e6ebef; --mut:#8d9aa6; --acc:#19b5db; --navy:#1d3d96; --teal:#00a0c6; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; font:13px/1.4 system-ui,Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--txt); }
-  #map { position:absolute; inset:0; }
-  #panel { position:absolute; top:10px; left:10px; width:290px; max-height:calc(100% - 20px); overflow:auto;
+  #mapB { position:absolute; inset:52px 0 0 0; visibility:hidden; pointer-events:none; }
+  #map { position:absolute; inset:52px 0 0 0; will-change:clip-path; }
+  #divider { position:absolute; top:52px; bottom:0; width:6px; margin-left:-3px; background:#fff; cursor:ew-resize; z-index:4; display:none; touch-action:none; }
+  #divider:after { content:"<>"; position:absolute; top:50%; left:-12px; width:30px; height:30px; margin-top:-15px; border-radius:15px; background:#fff; color:#000;
+    font-weight:700; text-align:center; line-height:30px; }
+  #panel { position:absolute; top:62px; left:10px; width:322px; max-height:calc(100% - 112px); overflow:auto;
     background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; z-index:5; }
-  h1 { font-size:14px; margin:0 0 2px; } .sub { color:var(--mut); font-size:11px; margin-bottom:10px; }
-  label { display:block; color:var(--mut); font-size:11px; margin:10px 0 3px; text-transform:uppercase; letter-spacing:.04em; }
+  h1 { font-size:14px; margin:0 0 2px; } h2 { font-size:12px; margin:14px 0 4px; padding-top:10px; border-top:1px solid var(--line); }
+  .sub { color:var(--mut); font-size:11px; margin-bottom:6px; }
+  label { display:block; color:var(--mut); font-size:11px; margin:9px 0 3px; text-transform:uppercase; letter-spacing:.04em; }
   select,input[type=number] { width:100%; background:#10151a; color:var(--txt); border:1px solid var(--line); border-radius:5px; padding:5px; }
   input[type=range] { width:100%; }
   .row { display:flex; gap:6px; align-items:center; } .row > * { flex:1; }
   .presets { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
   button { background:#10151a; color:var(--txt); border:1px solid var(--line); border-radius:5px; padding:4px 8px; cursor:pointer; }
-  button:hover,button.on { border-color:var(--acc); color:var(--acc); }
+  button:hover { border-color:var(--acc); color:var(--acc); }
   #bar { height:14px; border-radius:3px; margin-top:8px; border:1px solid var(--line); }
   #barlab { display:flex; justify-content:space-between; color:var(--mut); font-size:11px; margin-top:2px; }
-  #readout { position:absolute; bottom:24px; right:10px; background:var(--panel); border:1px solid var(--line); border-radius:8px;
-    padding:8px 12px; z-index:5; min-width:150px; }
-  #readout b { font-size:20px; } #status { color:var(--mut); font-size:11px; margin-top:8px; min-height:14px; }
-  .chk { display:flex; gap:6px; align-items:center; color:var(--txt); text-transform:none; letter-spacing:0; font-size:12px; margin:8px 0 0; }
+  #brc { position:absolute; right:10px; bottom:24px; width:300px; display:flex; flex-direction:column; gap:8px; z-index:5; } #legend { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px 6px; box-shadow:0 4px 16px rgba(0,0,0,.4); } #legend #bar { margin-top:4px; }
+  #readout { width:100%; font-size:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; z-index:5; min-width:150px; }
+  #readout > b:first-child { font-size:22px; } #readout table.st { table-layout:fixed; } #readout table.st td { word-break:break-word; overflow-wrap:anywhere; } #readout table.st td:first-child { width:38%; } #readout { box-sizing:border-box; overflow:hidden; } #status { color:var(--mut); font-size:11px; margin-top:8px; min-height:14px; }
+  .chk { display:flex; gap:6px; align-items:center; color:var(--txt); text-transform:none; letter-spacing:0; font-size:12px; margin:6px 0 0; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; border:1px solid #fff; }
+  #hist { width:100%; height:80px; background:#10151a; border:1px solid var(--line); border-radius:4px; }
+  .kpis { display:flex; gap:6px; margin-top:8px; } .kpis > div { flex:1; background:#10151a; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  .kv { font-size:20px; font-weight:600; line-height:1.2; } .kv small { font-size:11px; color:var(--mut); font-weight:400; } .kl { font-size:11px; color:var(--mut); }
+  .hb { display:flex; height:12px; border-radius:4px; overflow:hidden; margin-top:4px; } .hb span { display:block; }
+  .hl { display:flex; justify-content:space-between; font-size:11px; margin-top:3px; }
+  .rng { position:relative; height:10px; background:#10151a; border:1px solid var(--line); border-radius:5px; margin-top:6px; } .rng i { position:absolute; top:0; bottom:0; border-radius:5px; }
+  table.st { width:100%; border-collapse:collapse; margin-top:6px; font-size:12px; }
+  table.st td { padding:1px 4px; border-bottom:1px solid var(--line); } table.st td:last-child { text-align:right; }
+  .maplibregl-popup-content { background:#1d2329; color:#e6ebef; font:12px/1.4 system-ui,sans-serif; border:1px solid #2e3740; }
+  .maplibregl-popup-tip { border-top-color:#1d2329 !important; border-bottom-color:#1d2329 !important; }
+  #panel { scrollbar-width:thin; scrollbar-color:#3a4650 transparent; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  button,select,input { transition:border-color .15s,color .15s,background .15s; }
+  button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible { outline:2px solid var(--acc); outline-offset:1px; }
+  .hdr { display:flex; justify-content:space-between; align-items:center; } .hdr button { padding:2px 8px; margin-left:4px; }
+  details.sec { border-top:1px solid var(--line); margin-top:10px; padding-top:8px; }
+  details.sec > summary { font-weight:700; font-size:12px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; user-select:none; }
+  details.sec > summary:after { content:"+"; color:var(--mut); } details.sec[open] > summary:after { content:"\2212"; }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  #loading { position:absolute; top:52px; left:0; height:3px; width:100%; z-index:9; background:linear-gradient(90deg,transparent,var(--acc),transparent); background-size:40% 100%; background-repeat:no-repeat; animation:ld 1s linear infinite; display:none; }
+  @keyframes ld { from{background-position:-40% 0} to{background-position:140% 0} }
+  #about { position:absolute; inset:0; z-index:20; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; }
+  #about > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 22px; max-width:560px; max-height:80%; overflow:auto; }
+  #about h3 { margin:12px 0 4px; font-size:13px; } #about p, #about li { color:#c5ced6; font-size:12.5px; }
+  @media (max-width:700px){ #panel { width:calc(100% - 20px); max-height:55%; } #brc { left:10px; width:auto; } }
+  #profcard { display:none; position:absolute; bottom:40px; left:344px; width:min(440px,calc(100vw - 700px)); min-width:320px; background:rgba(22,28,34,.96); border:1px solid var(--line); border-radius:8px; padding:8px 10px; z-index:6; box-shadow:0 4px 16px rgba(0,0,0,.45); }
+  #profhd { display:flex; align-items:center; gap:8px; } #profhd .sub { flex:1; margin:0 }
+  #profx { background:none; border:0; color:#c5ced6; font-size:18px; cursor:pointer; line-height:1; }
+  #profcard.show { display:block; }
+  #top { position:absolute; top:0; left:0; right:0; height:52px; background:#fff; border-bottom:3px solid var(--teal); display:flex; align-items:center; gap:14px; padding:0 14px; z-index:8; color:var(--navy); box-shadow:0 2px 10px rgba(0,0,0,.35); }
+  #logo { height:40px; display:block; } #ttl { display:flex; flex-direction:column; line-height:1.15; padding-left:14px; border-left:1px solid #d5dee8; } #ttl b { font-size:15px; } #ttl span { font-size:11px; color:#5b6b7a; }
+  .pick { display:flex; align-items:center; gap:6px; font-size:10.5px; color:#5b6b7a; text-transform:uppercase; letter-spacing:.05em; } .grow { flex:1; }
+  #top select { width:auto; max-width:250px; background:#f2f6fa; color:#12306f; border:1px solid #c9d6e2; font-size:13px; padding:5px 8px; text-transform:none; letter-spacing:0; }
+  .tb { background:#fff; color:var(--navy); border:1px solid #c9d6e2; font-weight:600; } .tb:hover { border-color:var(--teal); color:var(--teal); } .tb.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  #tabs { display:flex; margin:-6px -6px 10px; border-bottom:1px solid var(--line); position:sticky; top:-12px; background:var(--panel); z-index:2; }
+  #tabs button { flex:1; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; padding:9px 4px; color:var(--mut); font-weight:600; font-size:12.5px; }
+  #tabs button.on { color:#fff; border-bottom-color:var(--acc); } #tabs button:hover { color:var(--acc); }
+  .pane { display:none; } .pane.on { display:block; } .pane > h2:first-child { border-top:0; margin-top:0; padding-top:0; }
+  #readout { border-left:3px solid var(--teal); }
+  @media (max-width:900px){ #ttl span, .pick span { display:none; } #profcard { left:10px; width:calc(100vw - 20px); } }
+  .flrow { font-size:12px; padding:2px 0; cursor:pointer; color:#c5ced6; } .flrow:hover { color:var(--acc); }
+  .pop .big { font-size:18px; font-weight:600; }
+  #reachtab th { position:sticky; top:0; background:#1d2630; font-size:10.5px; color:var(--mut); text-align:right; padding:4px; cursor:pointer; white-space:nowrap; } #reachtab th:first-child, #reachtab td:first-child { text-align:left; }
+  #reachtab td { font-size:11.5px; padding:3px 4px; white-space:nowrap; } #reachtab tr.r { cursor:pointer; } #reachtab tr.r:hover td { background:#222c36; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:9px; font-size:11px; font-weight:600; color:#000; }
 </style>
 </head>
 <body>
+<div id="mapB"></div>
 <div id="map"></div>
+<div id="profcard"><div id="profhd"><b>Stream profile</b> <span class="sub">temperature by river mile</span><button id="profx" title="Collapse">&minus;</button></div>
+<div id="profbody"><div class="row"><select id="profstream"></select><label class="chk" style="margin:0;flex:0 0 auto"><input type="checkbox" id="profsm" checked> Smooth</label></div>
+<canvas id="prof" width="400" height="190" style="width:100%;margin-top:6px;background:#10151a;border:1px solid var(--line);border-radius:4px"></canvas>
+<div id="profinfo" class="sub" style="margin-top:4px;min-height:16px"></div></div></div>
+<header id="top"><img id="logo" src="data:image/jpeg;base64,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" alt="South Puget Sound Salmon Enhancement Group">
+<div id="ttl"><b>Thermal Viewer</b><span>Pierce County TIR, Aug to Sep 2024</span></div>
+<div class="pick"><span>Basin</span><select id="basin"></select></div><div class="pick"><span>Flight</span><select id="flight"></select></div><div class="grow"></div>
+<button class="tb on" id="ctl" title="Show or hide the controls">Controls</button><button class="tb" id="swipebtn" title="Swipe between thermal and aerial imagery">Swipe</button><button class="tb" id="profbtn" title="Temperature along the river">Profile</button><button class="tb" id="copy" title="Copy a link to this exact view">Link</button><button class="tb" id="help" title="About this viewer">?</button></header>
+<div id="divider"></div>
+<div id="loading"></div>
+<div id="about"><div>
+  <h2 style="border:0;margin:0 0 6px;padding:0;font-size:16px">About this viewer</h2>
+  <p>Thermal infrared (TIR) imagery of WRIA 10 (Puyallup-White, with Carbon), WRIA 11 (Nisqually) and WRIA 12 (Chambers-Clover, Chambers Creek), flown August and September 2024 to find cold water refuges and groundwater seeps for salmon restoration.</p>
+  <h3>How to use it</h3>
+  <ul><li>Choose a basin, then either the full basin mosaic or a single flight.</li>
+  <li>Click anywhere on the map for the temperature and how it compares with the surrounding reach.</li>
+  <li>Turn on Highlight cold seeps and set how much colder than the local reach a cell must be. Check the result against the STF groundwater points.</li>
+  <li>Use the statistics buttons for the current view or the whole basin. They cover stream water only.</li>
+  <li>Use swipe to compare the thermal data with the 2024 aerial imagery.</li></ul>
+  <h3>Things to keep in mind</h3>
+  <ul><li>Thermal infrared measures the surface skin temperature of the water, not the water column. Compare with loggers in the validation panel.</li>
+  <li>In the mosaic, the flights were flown on different days and times, so temperatures can change at flight boundaries. The newest flight is drawn on top.</li>
+  <li>The Feather option blends overlapping flights near their edges for a smoother look. It is off by default because it mixes flights from different days.</li>
+  <li>Cells colder than the range take the lowest color. Cells warmer than the range are shown gray (like the original vendor layers) or can be hidden.</li>
+  <li>Seep detection finds cold anomalies. Confirm in the field before treating them as groundwater.</li></ul>
+  <p style="margin-top:12px"><button id="aboutclose">Close</button></p>
+</div></div>
 
 <div id="panel">
-  <h1>Thermal Viewer</h1>
-  <div class="sub">Pierce County TIR, August to September 2024</div>
-
-  <label>Basin</label>
-  <select id="basin"></select>
-  <label>Flight</label>
-  <select id="flight"></select>
-
-  <label>Color ramp</label>
+  <h2>Color</h2>
   <select id="ramp"></select>
+  <div class="presets" style="margin:2px 0 8px"><button id="qs_def" title="Use this flight's default range">Flight default</button><button id="qs_seep" title="Highlight cold seeps">Find cold seeps</button><button id="qs_reset" title="Reset color options">Reset colors</button></div>
+  <details id="rampopts" style="margin:6px 0"><summary style="cursor:pointer;color:#8d9aa6;font-size:12px">Ramp options</summary>
   <label class="chk"><input type="checkbox" id="rev"> Reverse ramp</label>
+  <label class="chk"><input type="checkbox" id="step"> Stepped 0.5 C classes (like the lyrx)</label>
+  <label class="chk"><input type="checkbox" id="hidehi"> Hide cells warmer than max</label>
+  <label class="chk"><input type="checkbox" id="grayhi"> Gray cells warmer than max (land)</label></details>
   <div id="bar"></div>
-  <div id="barlab"><span id="lo"></span><span id="hi"></span></div>
-
-  <label>Temperature range (C)</label>
-  <div class="row"><input type="number" id="vmin" step="0.5"><input type="number" id="vmax" step="0.5"></div>
+  <div id="barlab"></div><div class="sub" id="barnote" style="margin:3px 0 0"></div>
+  <div class="row" style="margin-top:8px"><input type="number" name="tir_vmin" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="vmin" step="0.5" min="0" max="40"><input type="number" name="tir_vmax" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="vmax" step="0.5" min="0" max="40"></div>
   <div class="presets" id="presets"></div>
-  <div class="presets"><button id="reset">Flight default</button></div>
-
   <label>Thermal opacity</label>
   <input type="range" id="opac" min="0" max="1" step="0.05" value="0.9">
+  <details style="margin:6px 0"><summary style="cursor:pointer;color:#8d9aa6;font-size:12px">Blend flight edges</summary>
+  <label class="chk"><input type="checkbox" id="feather"> Feather flight edges (whole basin view)</label>
+  <div id="featherbox" style="display:none"><label>Feather width <span id="featherv">20</span> px</label><input type="range" id="featherw" min="5" max="60" step="5" value="20"></div>
+  <div class="sub" style="margin:3px 0 0">Off by default. Blends overlapping flights over a short distance so edges look softer. The values in the blend zone are mixed, so click values there are not a single flight's reading. Leave off when looking for seeps.</div></details>
 
+  <h2>Water corridor</h2>
+  <label class="chk"><input type="checkbox" id="corr"> Show only the stream corridor (hide everything else)</label>
+  <div class="sub" style="margin:3px 0 0">Off by default. Statistics and seeps always use the stream corridor, whatever this is set to.</div>
+  <label>Corridor half width <span id="bufv">60</span> m (used for statistics and the corridor view)</label>
+  <input type="range" id="buf" min="10" max="300" step="5" value="60">
+
+  <h2>Layers</h2>
+  <label class="chk"><input type="checkbox" id="l_cl" checked> Centerlines</label>
+  <label class="chk"><input type="checkbox" id="l_ltp"> LTP points (colored by median)</label>
+  <label class="chk"><input type="checkbox" id="l_stf" checked> Significant thermal features (STF)</label>
+  <label class="chk"><input type="checkbox" id="l_log" checked> Temperature loggers</label>
+  <label class="chk"><input type="checkbox" id="l_fl"> Outline each flight (bounding boxes)</label>
+  <div id="flleg"></div>
+  <div id="stfleg" style="margin-top:6px"></div>
   <label>Background</label>
   <select id="bg"><option value="ortho">Ortho imagery</option><option value="topo">Topographic</option><option value="dark">Dark</option></select>
+  <label class="chk"><input type="checkbox" id="swipe"> Swipe: thermal (left) vs aerial imagery (right)</label>
+
+  <h2>Cold seeps</h2>
+  <label class="chk"><input type="checkbox" id="l_seep"> Highlight cold seeps</label>
+  <div class="sub" style="margin:3px 0 0">Lime cells are stream cells colder than the surrounding reach (the LTP median within half a mile). Zoom in to level 13 or closer.</div>
+  <label>Colder than the reach by <span id="seepv">1</span> C</label>
+  <input type="range" id="seepthr" min="0.5" max="5" step="0.25" value="1">
+  <label>Search within <span id="seepwv">30</span> m of the centerline</label>
+  <input type="range" id="seepw" min="10" max="100" step="5" value="30">
+
+  <h2>Statistics</h2>
+  <div class="presets" style="margin-top:0"><button id="statview">Current view</button><button id="statbasin">Whole basin</button></div>
+  <label class="chk"><input type="checkbox" id="wonly" checked> Water only, ignore cells warmer than <input type="number" name="tir_wmax" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="wmax" value="24" step="0.5" style="width:64px;margin:0 2px"> C</label>
+  <label class="chk"><input type="checkbox" id="autostat"> Update automatically when panning</label>
+  <div id="statinfo" class="sub" style="margin-top:6px"></div>
+  <div id="statcard"></div>
+  <div class="kl" style="margin-top:10px">Distribution of stream cells (white line is the median)</div>
+  <canvas id="hist" width="280" height="80"></canvas>
+
+  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px">
+    <div class="row"><b style="font-size:12px;flex:1">Reach table</b><select id="reachby" style="flex:0 0 auto;width:auto"><option value="stream">By stream</option><option value="mile">By river mile</option></select><button id="reachcsv" style="flex:0 0 auto">CSV</button></div>
+    <div class="sub" style="margin:4px 0">Built from the LTP points of the flights shown (water only). Click a column to sort, click a row to zoom to that reach.</div>
+    <div id="reachwrap" style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:4px"><table class="st" id="reachtab" style="margin:0"></table></div>
+  </div>
+  <details style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><summary style="font-weight:700;font-size:12px;cursor:pointer">Logger validation (click to open)</summary>
+  <div class="sub">Logger water temperature against the thermal median at the same point, for the flights shown.</div>
+  <canvas id="val" width="280" height="200" style="width:100%;background:#10151a;border:1px solid var(--line);border-radius:4px"></canvas>
+  <table class="st" id="valtab"></table>
+  <div class="sub" style="margin-top:6px">Dots on the dashed line mean the thermal median matches the logger. Dots below it mean the logger read cooler than the thermal data, dots above mean warmer. Differences under about 1 C are within normal thermal infrared accuracy.</div>
+  </details>
 
   <div id="status"></div>
 </div>
 <div id="readout">Click map to read temperature<br><b id="tval">--</b></div>
 
 <script>
+document.querySelectorAll("input,select").forEach(e=>e.setAttribute("autocomplete","off"));
 // ---------------- configuration ----------------
 const R2 = "https://pub-83a33c8ddf7b4ecd98e133b10788920c.r2.dev";
-// Replace with your public AGOL tile URLs per basin ({z}/{y}/{x} order for ArcGIS). Falls back to Esri World Imagery.
+const VEC = "vector/";   // folder in the repo holding the exported GeoJSON files
 const ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-const ORTHO = { "Nisqually": ESRI, "Puyallup": ESRI, "Chambers Creek": ESRI };
-// Ranges that replace the catalog range when the lyrx name was missing or wrong.
+const ORTHO = {
+  "Nisqually": "https://tiles.arcgis.com/tiles/buuvDFFARQiOEbVZ/arcgis/rest/services/Nisqually_River_RGB_Mosaic_sid/MapServer/tile/{z}/{y}/{x}",
+  "Puyallup": ESRI,    // replace with your AGOL tile URL (add /tile/{z}/{y}/{x})
+  "Chambers Creek": "https://tiles.arcgis.com/tiles/buuvDFFARQiOEbVZ/arcgis/rest/services/Chambers_Creek_RGB_Mosaic_sid/MapServer/tile/{z}/{y}/{x}"
+};
 const RANGE_OVERRIDE = { "20240808A_Mashel":[12,20], "20240904A_Carbon_gap_fill_c":[12,20] };
-const PRESETS = [[8,16],[12,20],[8,20],[4,24],[14,22]];
+const PRESETS = [[8,16],[12,20],[8,20],[13,20],[4,24]];
+const FILES = {
+  centerlines:["centerlines_all.geojson"],
+  ltp:["ltp_all_LTP_Puyallup_White_Carbon_2024.geojson","ltp_all_LTP_Nisqually_River_2024_528ft_15ft.geojson","ltp_all_LTP_Chambers_Creek_2024_132ft_10ft.geojson"],
+  stf:["stf_all_STF_Puyallup_White_Carbon_2024.geojson","stf_all_STF_Nisqually_2024.geojson","stf_all_STF_Chambers_2024.geojson"],
+  loggers:["loggers_all_acc_NV5_loggers_for_Puyallup_White_Carbon.geojson","loggers_all_acc_NV5_loggers_for_Nisqually.geojson","loggers_all_acc_NV5_loggers_for_Chambers.geojson","loggers_all_acc_Client_loggers_for_upper_Puyallup.geojson"]
+};
+const STF_COL = {"Spring / groundwater":"#00e5ff","Hyporheic":"#7c4dff","Side channel":"#43a047","Tributary / inflow":"#ffb300","Warm inflow":"#ff1744","Other":"#cfd8dc"};
 
 // ---------------- color ramps ----------------
+const OWN="Vendor lyrx (flight's own colors)";
 const RAMPS = {
+  [OWN]:["#0a001e","#320064","#5a00b9","#8200be","#aa00c2","#c30aaa","#cd1e00","#d73200","#e14600","#eb5a00","#f56e00","#ff8200","#ff9600","#ffaa00","#ffbe00","#ffc800","#ffdc00"],
+  "Vendor lyrx (purple to yellow)":["#0a001e","#320064","#5a00b9","#8200be","#aa00c2","#c30aaa","#cd1e00","#d73200","#e14600","#eb5a00","#f56e00","#ff8200","#ff9600","#ffaa00","#ffbe00","#ffc800","#ffdc00"],
   "Turbo":["#30123b","#4662d7","#36aaf9","#1ae4b6","#72fe5e","#c7ef34","#faba39","#f66b19","#ca2a04","#7a0403"],
   "Viridis":["#440154","#482878","#3e4989","#31688e","#26828e","#1f9e89","#35b779","#6ece58","#b5de2b","#fde725"],
   "Inferno":["#000004","#1b0c41","#4a0c6b","#781c6d","#a52c60","#cf4446","#ed6925","#fb9b06","#f7d13d","#fcffa4"],
@@ -88,175 +222,679 @@ const RAMPS = {
   "Cold cyan to hot magenta":["#00ffff","#00bfff","#0070ff","#4b2aff","#a000c8","#e0007f","#ff0040"],
   "Grayscale":["#000000","#ffffff"]
 };
-function hex(h){ return [1,3,5].map(i=>parseInt(h.substr(i,2),16)); }
-function makeLUT(name, rev){
-  let st = RAMPS[name].map(hex); if (rev) st = st.slice().reverse();
-  const lut = new Uint8ClampedArray(256*3);
-  for (let i=0;i<256;i++){
-    const t = i/255*(st.length-1), a = Math.min(Math.floor(t), st.length-2), f = t-a;
-    for (let c=0;c<3;c++) lut[i*3+c] = st[a][c] + (st[a+1][c]-st[a][c])*f;
-  }
+const hex = h => [1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function rampStops(){ const st=RAMPS[S.ramp].map(hex); return S.rev?st.slice().reverse():st; }
+function ownBreaks(){
+  if(!S.mode||!S.modes[S.mode]) return null;
+  const cnt={}; for(const l of S.modes[S.mode]) if(l.ramp){ const k=JSON.stringify(l.ramp); cnt[k]=(cnt[k]||0)+1; }
+  const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]); return ks.length?JSON.parse(ks[0]):null;
+}
+function makeLUT(){
+  const br=S.ramp===OWN?ownBreaks():null;
+  if(br){ const lut=new Uint8ClampedArray(256*3), vis=br.find(b=>b[4]>0)||br[0];
+    for(let i=0;i<256;i++){ const T=S.vmin+(S.rev?255-i:i)/255*(S.vmax-S.vmin); let b=br.find(x=>x[0]>=T-1e-9)||br[br.length-1]; if(b[4]===0) b=vis;
+      lut[i*3]=b[1]; lut[i*3+1]=b[2]; lut[i*3+2]=b[3]; }
+    return lut; }
+  const st=rampStops(), lut=new Uint8ClampedArray(256*3);
+  for(let i=0;i<256;i++){ const t=i/255*(st.length-1), a=Math.min(Math.floor(t),st.length-2), f=t-a;
+    for(let c=0;c<3;c++) lut[i*3+c]=st[a][c]+(st[a+1][c]-st[a][c])*f; }
   return lut;
+}
+function colorAt(tempC){
+  const lut=S.lut; let k=Math.round((tempC-S.vmin)/(S.vmax-S.vmin)*255); k=k<0?0:k>255?255:k;
+  return `rgb(${lut[k*3]},${lut[k*3+1]},${lut[k*3+2]})`;
 }
 
 // ---------------- state ----------------
-const S = { cat:null, layer:null, vmin:10, vmax:20, ramp:"Turbo", rev:false, ver:0, lut:null };
-const rawCache = new Map(), tiffCache = new Map();
-const $ = id => document.getElementById(id);
-const R = 6378137, ORG = Math.PI*R, TS = 256;
-const lon2x = l => l*Math.PI/180*R, lat2y = l => Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*R;
+const S = { cat:null, basin:null, mode:null, modes:{}, vmin:8, vmax:20, ramp:OWN, rev:false, step:true, hidehi:false, grayhi:true,
+            corr:false, buf:60, ver:0, lut:null, cl:null, vec:{}, defRange:[8,20], swipe:false };
+const rawCache=new Map(), compCache=new Map(), maskCache=new Map(), tiffCache=new Map();
+const $=id=>document.getElementById(id);
+const ORG=Math.PI*6378137, TS=256, RE=6378137;
+const lon2x=l=>l*Math.PI/180*RE, lat2y=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*RE;
 
+// match Raster names in the vector layers to catalog ids
+function norm(s){
+  s=String(s||"").toLowerCase().trim().replace(/_final$/,"");
+  s=s.replace(/^(\d{8})[a-z]?_/,"$1_").replace("sourth_prairie","south_prairie");
+  s=s.replace(/^20240903_carbon_gap_fill$/,"20240903_carbon_gap_fill_a").replace(/^20240904_carbon_gap_fill$/,"20240904_carbon_gap_fill_b");
+  return s;
+}
+
+// ---------------- COG reading ----------------
 async function getTiff(file){
-  if (!tiffCache.has(file)){
-    tiffCache.set(file, (async()=>{
-      const t = await GeoTIFF.fromUrl(`${R2}/${file}`);
-      const n = await t.getImageCount(), imgs = [];
-      for (let i=0;i<n;i++){ const im = await t.getImage(i); imgs.push({im, res:Math.abs(im.getResolution()[0]), org:im.getOrigin(), w:im.getWidth(), h:im.getHeight()}); }
-      return imgs;
-    })());
-  }
+  if(!tiffCache.has(file)) tiffCache.set(file,(async()=>{
+    const t=await GeoTIFF.fromUrl(`${R2}/${file}`), n=await t.getImageCount(), imgs=[];
+    const base=await t.getImage(0), bres=Math.abs(base.getResolution()[0]), borg=base.getOrigin(), bw=base.getWidth();
+    for(let i=0;i<n;i++){ const im=i?await t.getImage(i):base; imgs.push({im,res:bres*bw/im.getWidth(),org:borg,w:im.getWidth(),h:im.getHeight()}); }
+    return imgs; })());
   return tiffCache.get(file);
 }
-
-// ---------------- tile protocol ----------------
-const blank = (()=>{ const c=new OffscreenCanvas(1,1); return c.convertToBlob().then(b=>b.arrayBuffer()); })();
-
-async function readTile(layer, z, x, y){
-  const key = `${layer.id}/${z}/${x}/${y}`;
-  if (rawCache.has(key)) return rawCache.get(key);
-  const tr = 2*ORG/Math.pow(2,z)/TS;
-  const minx = -ORG + x*TS*tr, maxy = ORG - y*TS*tr;
-  const b = layer.bounds, lx0=lon2x(b[0]), lx1=lon2x(b[2]), ly0=lat2y(b[1]), ly1=lat2y(b[3]);
-  const maxx = minx + TS*tr, miny = maxy - TS*tr;
-  if (lx1<=minx || lx0>=maxx || ly1<=miny || ly0>=maxy){ rawCache.set(key,null); return null; }
-  const imgs = await getTiff(layer.file);
-  let pick = imgs[0];
-  for (const i of imgs) if (i.res <= tr*1.01 && i.res > pick.res) pick = i;   // coarsest image still fine enough
-  if (imgs[0].res > tr*1.01) pick = imgs[0];
-  const i0 = Math.max(0, Math.ceil((Math.max(minx,lx0)-minx)/tr)), i1 = Math.min(TS, Math.floor((Math.min(maxx,lx1)-minx)/tr));
-  const j0 = Math.max(0, Math.ceil((maxy-Math.min(maxy,ly1))/tr)), j1 = Math.min(TS, Math.floor((maxy-Math.max(miny,ly0))/tr));
-  if (i1<=i0 || j1<=j0){ rawCache.set(key,null); return null; }
-  const bx0 = minx+i0*tr, bx1 = minx+i1*tr, by1 = maxy-j0*tr, by0 = maxy-j1*tr;
-  const wx0 = Math.max(0,Math.floor((bx0-pick.org[0])/pick.res)), wx1 = Math.min(pick.w,Math.ceil((bx1-pick.org[0])/pick.res));
-  const wy0 = Math.max(0,Math.floor((pick.org[1]-by1)/pick.res)), wy1 = Math.min(pick.h,Math.ceil((pick.org[1]-by0)/pick.res));
-  if (wx1<=wx0 || wy1<=wy0){ rawCache.set(key,null); return null; }
-  const w = i1-i0, h = j1-j0;
-  const r = await pick.im.readRasters({window:[wx0,wy0,wx1,wy1], width:w, height:h, samples:[0], resampleMethod:"nearest", fillValue:0});
-  const out = {i0, j0, w, h, data:r[0]};
-  rawCache.set(key,out);
-  if (rawCache.size>1500) rawCache.delete(rawCache.keys().next().value);
+async function readTile(layer,z,x,y){
+  const key=`${layer.id}/${z}/${x}/${y}`; if(rawCache.has(key)) return rawCache.get(key);
+  const tr=2*ORG/Math.pow(2,z)/TS, minx=-ORG+x*TS*tr, maxy=ORG-y*TS*tr, maxx=minx+TS*tr, miny=maxy-TS*tr;
+  const b=layer.bounds, lx0=lon2x(b[0]), lx1=lon2x(b[2]), ly0=lat2y(b[1]), ly1=lat2y(b[3]);
+  let out=null;
+  if(!(lx1<=minx||lx0>=maxx||ly1<=miny||ly0>=maxy)){
+    const imgs=await getTiff(layer.file); let pick=imgs[0];
+    for(const i of imgs) if(i.res<=tr*1.01 && i.res>pick.res) pick=i;
+    const i0=Math.max(0,Math.floor((Math.max(minx,lx0)-minx)/tr)), i1=Math.min(TS,Math.ceil((Math.min(maxx,lx1)-minx)/tr));
+    const j0=Math.max(0,Math.floor((maxy-Math.min(maxy,ly1))/tr)), j1=Math.min(TS,Math.ceil((maxy-Math.max(miny,ly0))/tr));
+    if(i1>i0&&j1>j0){
+      const bx0=minx+i0*tr,bx1=minx+i1*tr,by1=maxy-j0*tr,by0=maxy-j1*tr;
+      const wx0=Math.max(0,Math.floor((bx0-pick.org[0])/pick.res)), wx1=Math.min(pick.w,Math.ceil((bx1-pick.org[0])/pick.res));
+      const wy0=Math.max(0,Math.floor((pick.org[1]-by1)/pick.res)), wy1=Math.min(pick.h,Math.ceil((pick.org[1]-by0)/pick.res));
+      if(wx1>wx0&&wy1>wy0){
+        const r=await pick.im.readRasters({window:[wx0,wy0,wx1,wy1],width:i1-i0,height:j1-j0,samples:[0],resampleMethod:"nearest",fillValue:0});
+        out={i0,j0,w:i1-i0,h:j1-j0,data:r[0]};
+      }
+    }
+  }
+  rawCache.set(key,out); if(rawCache.size>900) rawCache.delete(rawCache.keys().next().value);
   return out;
 }
+// composite every flight of the mode into one grid; the first layer in the list wins where it has data
+async function compTile(mode,z,x,y){
+  const key=`${mode}/${z}/${x}/${y}`; if(compCache.has(key)) return compCache.get(key);
+  const layers=S.modes[mode], parts=await Promise.all(layers.map(l=>readTile(l,z,x,y)));
+  let comp=null;
+  for(const t of parts){ if(!t) continue; if(!comp) comp=new Uint16Array(TS*TS);
+    for(let j=0;j<t.h;j++){ let o=(j+t.j0)*TS+t.i0, s=j*t.w;
+      for(let i=0;i<t.w;i++,o++,s++){ const v=t.data[s]; if(v&&!comp[o]) comp[o]=v; } } }
+  compCache.set(key,comp); if(compCache.size>500) compCache.delete(compCache.keys().next().value);
+  return comp;
+}
+// feathered mosaic (display only): each flight fades out over W pixels at its own edge into the flights below it
+const compFCache=new Map();
+function edgeDist(t,W){
+  const w=t.w,h=t.h,pw=w+2,ph=h+2,d=new Uint8Array(pw*ph), BIG=250;
+  const eL=t.i0===0,eR=t.i0+t.w>=TS,eT=t.j0===0,eB=t.j0+t.h>=TS;
+  for(let j=0;j<ph;j++) for(let i=0;i<pw;i++){
+    const inside=i>0&&i<=w&&j>0&&j<=h; let v;
+    if(inside) v=t.data[(j-1)*w+(i-1)]?BIG:0;
+    else v=((i===0&&!eL&&j>0&&j<=h)||(i===pw-1&&!eR&&j>0&&j<=h)||(j===0&&!eT&&i>0&&i<=w)||(j===ph-1&&!eB&&i>0&&i<=w))?0:BIG;
+    d[j*pw+i]=v; }
+  for(let j=1;j<ph;j++) for(let i=1;i<pw-1;i++){ const k=j*pw+i; if(d[k]){ const m=Math.min(d[k-1]+1,d[k-pw]+1,d[k-pw-1]+1,d[k-pw+1]+1); if(m<d[k]) d[k]=m; } }
+  for(let j=ph-2;j>=0;j--) for(let i=pw-2;i>=1;i--){ const k=j*pw+i; if(d[k]){ const m=Math.min(d[k+1]+1,d[k+pw]+1,d[k+pw-1]+1,d[k+pw+1]+1); if(m<d[k]) d[k]=m; } }
+  return {d,pw};
+}
+async function compTileF(mode,z,x,y,W){
+  const key=`${mode}/${z}/${x}/${y}/${W}`; if(compFCache.has(key)) return compFCache.get(key);
+  const layers=S.modes[mode], parts=await Promise.all(layers.map(l=>readTile(l,z,x,y)));
+  let comp=null;
+  for(let p=parts.length-1;p>=0;p--){ const t=parts[p]; if(!t) continue; if(!comp) comp=new Uint16Array(TS*TS);
+    const {d,pw}=edgeDist(t,W);
+    for(let j=0;j<t.h;j++){ let o=(j+t.j0)*TS+t.i0, s=j*t.w, k=(j+1)*pw+1;
+      for(let i=0;i<t.w;i++,o++,s++,k++){ const v=t.data[s]; if(!v) continue; const prev=comp[o];
+        if(!prev){ comp[o]=v; continue; }
+        const a=Math.min(1,d[k]/W); comp[o]=a>=1?v:Math.round(v*a+prev*(1-a)); } } }
+  compFCache.set(key,comp); if(compFCache.size>300) compFCache.delete(compFCache.keys().next().value);
+  return comp;
+}
+// stream corridor mask: centerlines buffered by S.buf meters
+function maskTile(z,x,y,bufIn){
+  const buf=bufIn||S.buf, key=`${z}/${x}/${y}/${buf}`; if(maskCache.has(key)) return maskCache.get(key);
+  const tr=2*ORG/Math.pow(2,z)/TS, minx=-ORG+x*TS*tr, maxy=ORG-y*TS*tr, maxx=minx+TS*tr, miny=maxy-TS*tr, pad=buf*1.5;
+  const cv=new OffscreenCanvas(TS,TS), ctx=cv.getContext("2d");
+  ctx.lineWidth=Math.max(1.2,2*buf/tr); ctx.lineJoin="round"; ctx.lineCap="round"; ctx.strokeStyle="#fff"; ctx.beginPath();
+  let any=false;
+  for(const L of S.cl){ const bb=L.bb; if(bb[2]<minx-pad||bb[0]>maxx+pad||bb[3]<miny-pad||bb[1]>maxy+pad) continue;
+    const c=L.c; let lx=-1e9,ly=-1e9;
+    for(let i=0;i<c.length;i+=2){ const px=(c[i]-minx)/tr, py=(maxy-c[i+1])/tr;
+      if(i===0){ ctx.moveTo(px,py); lx=px; ly=py; } else if(Math.abs(px-lx)+Math.abs(py-ly)>0.7||i===c.length-2){ ctx.lineTo(px,py); lx=px; ly=py; } }
+    any=true; }
+  let m=null;
+  if(any){ ctx.stroke(); const d=ctx.getImageData(0,0,TS,TS).data; m=new Uint8Array(TS*TS); for(let i=0;i<m.length;i++) m[i]=d[i*4+3]>100?1:0; }
+  maskCache.set(key,m); if(maskCache.size>600) maskCache.delete(maskCache.keys().next().value);
+  return m;
+}
+const PNG1=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0));
+const blank=()=>({data:PNG1.slice().buffer});
 
-maplibregl.addProtocol("cog", async (params)=>{
-  const m = params.url.match(/^cog:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/);
-  const layer = S.cat.layers.find(l=>l.id===decodeURIComponent(m[1]));
-  const [z,x,y] = [+m[2],+m[3],+m[4]];
+maplibregl.addProtocol("cog",async params=>{
+  const m=params.url.match(/^cog:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/), mode=decodeURIComponent(m[1]), z=+m[2],x=+m[3],y=+m[4];
   try{
-    const t = await readTile(layer, z, x, y);
-    if (!t) return {data: await blank};
-    const cv = new OffscreenCanvas(TS,TS), ctx = cv.getContext("2d");
-    const img = ctx.createImageData(TS,TS), px = img.data, lut = S.lut;
-    const lo = S.vmin*10, span = (S.vmax-S.vmin)*10;
-    for (let j=0;j<t.h;j++) for (let i=0;i<t.w;i++){
-      const v = t.data[j*t.w+i]; if (!v) continue;
-      let k = Math.round((v-lo)/span*255); k = k<0?0:k>255?255:k;      // cold below range clamps to coldest color
-      const o = ((j+t.j0)*TS + i+t.i0)*4;
+    const comp=(S.feather&&mode===S.basin)?await compTileF(mode,z,x,y,S.featherW):await compTile(mode,z,x,y); if(!comp) return blank();
+    const useMask=S.corr&&S.cl, mask=useMask?maskTile(z,x,y):null; if(useMask&&!mask) return blank();
+    const cv=new OffscreenCanvas(TS,TS), ctx=cv.getContext("2d"), img=ctx.createImageData(TS,TS), px=img.data, lut=S.lut;
+    const lo=S.vmin*10, span=(S.vmax-S.vmin)*10, hi=S.vmax*10;
+    for(let p=0;p<comp.length;p++){
+      let v=comp[p]; if(!v||(mask&&!mask[p])) continue;
+      const o=p*4;
+      if(v>hi&&S.hidehi) continue;
+      if(v>hi&&S.grayhi){ const g=Math.min(190,90+((v-hi)/10)*5); px[o]=px[o+1]=px[o+2]=g; px[o+3]=255; continue; }
+      if(S.step) v=lo+Math.floor((v-lo)/5)*5;
+      let k=Math.round((v-lo)/span*255); k=k<0?0:k>255?255:k;
       px[o]=lut[k*3]; px[o+1]=lut[k*3+1]; px[o+2]=lut[k*3+2]; px[o+3]=255;
     }
     ctx.putImageData(img,0,0);
-    const blob = await cv.convertToBlob();
-    return {data: await blob.arrayBuffer()};
-  }catch(e){ console.warn(e); return {data: await blank}; }
+    return {data:await (await cv.convertToBlob()).arrayBuffer()};
+  }catch(e){ console.warn(e); $("status").textContent="Tile error: "+(e.message||e); return blank(); }
 });
 
-// ---------------- map ----------------
-const map = new maplibregl.Map({
-  container:"map", center:[-122.2,47.1], zoom:9, maxZoom:20,
-  style:{version:8, sources:{}, layers:[{id:"bgcolor",type:"background",paint:{"background-color":"#0b0e11"}}]}
+S.feather=false; S.featherW=20; S.seepThr=1; S.extLo=null; S.extHi=null; S.waterOnly=true; S.waterMax=24; S.seepW=30;
+const waterCap=()=>S.waterOnly?Math.round(S.waterMax*10):1199;
+
+// ---------------- seep detection and extreme cells ----------------
+const lonOf=X=>X/RE*180/Math.PI, latOf=Y=>(2*Math.atan(Math.exp(Y/RE))-Math.PI/2)*180/Math.PI;
+const refCache=new Map();
+async function refMedian(mode,x,y){   // median of corridor water cells in a zoom 14 tile, the local reach reference
+  const key=`${mode}/${x}/${y}/${S.buf}/${S.waterMax}`; if(refCache.has(key)) return refCache.get(key);
+  const comp=await compTile(mode,14,x,y); let r=null;
+  if(comp&&S.cl){ const mask=maskTile(14,x,y);
+    if(mask){ const c=new Uint32Array(1200), hi=Math.min(1199,Math.round(S.waterMax*10)); let n=0;
+      for(let p=0;p<comp.length;p++){ const v=comp[p]; if(v&&v<=hi&&mask[p]){ c[v]++; n++; } }
+      if(n>60){ let a=0; for(let v=0;v<1200;v++){ a+=c[v]; if(a>=n/2){ r=v; break; } } } } }
+  refCache.set(key,r); if(refCache.size>400) refCache.delete(refCache.keys().next().value);
+  return r;
+}
+const ltpCache=new Map();
+function ltpRefs(mode){   // each LTP point gets a reference: median of LTP medians within +/- 0.5 mile on the same stream and flight
+  if(ltpCache.has(mode)) return ltpCache.get(mode);
+  const ids=new Set(S.modes[mode].map(l=>norm(l.id)));
+  const out=(S.vec.ltp||[]).filter(f=>ids.has(f.properties.rk)&&!isNull(f.properties.Median)).map(f=>{ const p=f.properties,c=f.geometry.coordinates; return {x:lon2x(c[0]),y:lat2y(c[1]),k:p.rk+"|"+p.GNIS_NAME,m:+p.Rvr_mile,med:+p.Median,ref:0}; });
+  const by=new Map(); for(const o of out){ if(!by.has(o.k)) by.set(o.k,[]); by.get(o.k).push(o); }
+  for(const arr of by.values()){ arr.sort((a,b)=>a.m-b.m);
+    for(let i=0;i<arr.length;i++){ const w=[]; for(let j=i;j>=0&&arr[i].m-arr[j].m<=0.5;j--) w.push(arr[j].med); for(let j=i+1;j<arr.length&&arr[j].m-arr[i].m<=0.5;j++) w.push(arr[j].med);
+      w.sort((a,b)=>a-b); arr[i].ref=Math.round(w[Math.floor(w.length/2)]*10); } }
+  ltpCache.set(mode,out); return out;
+}
+maplibregl.addProtocol("seep",async params=>{
+  const m=params.url.match(/^seep:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/), mode=decodeURIComponent(m[1]), z=+m[2],x=+m[3],y=+m[4];
+  try{
+    if(z<13||!S.cl) return blank();
+    const comp=await compTile(mode,z,x,y); if(!comp) return blank();
+    const mask=maskTile(z,x,y,S.seepW); if(!mask) return blank();
+    const tr=2*ORG/Math.pow(2,z)/TS, minx=-ORG+x*TS*tr, maxy=ORG-y*TS*tr, pad=500;
+    const pts=ltpRefs(mode).filter(o=>o.x>minx-pad&&o.x<minx+TS*tr+pad&&o.y<maxy+pad&&o.y>maxy-TS*tr-pad); if(!pts.length) return blank();
+    const thr=Math.round(S.seepThr*10), cap=waterCap(), A=new Uint8Array(TS*TS), R=new Int16Array(TS*TS), maxd2=450*450; let any=false;
+    for(let j=0;j<TS;j++){ const Y=maxy-(j+.5)*tr;
+      for(let i=0;i<TS;i++){ const p=j*TS+i, v=comp[p]; if(!v||!mask[p]||v>cap) continue; const X=minx+(i+.5)*tr; let bd=1e18,ref=0;
+        for(const o of pts){ const d=(o.x-X)*(o.x-X)+(o.y-Y)*(o.y-Y); if(d<bd){ bd=d; ref=o.ref; } }
+        if(bd<maxd2&&ref-v>=thr){ A[p]=1; R[p]=ref; any=true; } } }
+    if(!any) return blank();
+    const cv=new OffscreenCanvas(TS,TS), ctx=cv.getContext("2d"), img=ctx.createImageData(TS,TS), px=img.data;
+    for(let j=1;j<TS-1;j++) for(let i=1;i<TS-1;i++){ const p=j*TS+i; if(!A[p]) continue;
+      const n=A[p-1]+A[p+1]+A[p-TS]+A[p+TS]+A[p-TS-1]+A[p-TS+1]+A[p+TS-1]+A[p+TS+1]; if(n<2) continue;
+      const t=Math.min(1,(R[p]-comp[p]-thr)/30), o=p*4; px[o]=57+198*t; px[o+1]=255; px[o+2]=20+235*t; px[o+3]=255; }
+    ctx.putImageData(img,0,0);
+    return {data:await (await cv.convertToBlob()).arrayBuffer()};
+  }catch(e){ console.warn(e); return blank(); }
 });
+maplibregl.addProtocol("ext",async params=>{
+  const m=params.url.match(/^ext:\/\/([^/]+)\/(\d+)\/(\d+)\/(\d+)/), mode=decodeURIComponent(m[1]), z=+m[2],x=+m[3],y=+m[4];
+  try{
+    const comp=await compTile(mode,z,x,y); if(!comp) return blank();
+    const useMask=S.corr&&S.cl, mask=useMask?maskTile(z,x,y):null; if(useMask&&!mask) return blank();
+    const lo=Math.round(S.extLo*10), hi=Math.round(S.extHi*10);
+    const cv=new OffscreenCanvas(TS,TS), ctx=cv.getContext("2d"), img=ctx.createImageData(TS,TS), px=img.data; let any=false;
+    for(let p=0;p<comp.length;p++){ const v=comp[p]; if(!v||(mask&&!mask[p])||v>waterCap()) continue; const o=p*4;
+      if(v<=lo){ px[o]=0; px[o+1]=229; px[o+2]=255; px[o+3]=255; any=true; } else if(v>=hi){ px[o]=255; px[o+1]=0; px[o+2]=229; px[o+3]=255; any=true; } }
+    if(!any) return blank();
+    ctx.putImageData(img,0,0);
+    return {data:await (await cv.convertToBlob()).arrayBuffer()};
+  }catch(e){ console.warn(e); return blank(); }
+});
+function setOverlay(id,on,proto,extra){
+  if(map.getLayer(id)) map.removeLayer(id); if(map.getSource(id)) map.removeSource(id);
+  if(!on||!S.mode) return;
+  map.addSource(id,{type:"raster",tiles:[`${proto}://${encodeURIComponent(S.mode)}/{z}/{x}/{y}?v=${S.ver}${extra||""}`],tileSize:256,minzoom:proto==="seep"?13:0,maxzoom:20});
+  map.addLayer({id,type:"raster",source:id,paint:{"raster-fade-duration":0,"raster-resampling":"nearest"}},"tir_end");
+}
+const setSeep=()=>setOverlay("seep",$("l_seep").checked,"seep","&t="+S.seepThr);
+const setExt=()=>{ if(map.getLayer("ext")) map.removeLayer("ext"); if(map.getSource("ext")) map.removeSource("ext"); };
+const qOf=(c,t,p)=>{ let a=0,tt=p*t; for(let v=0;v<c.length;v++){ a+=c[v]; if(a>=tt) return v/10; } return 0; };
+// ---------------- stream profile (LTP) ----------------
+const FLCOL=["#4fb3d9","#ffb300","#7cb342","#e91e63","#b388ff","#00e5c0","#ff7043","#c0a080","#cddc39","#5c6bc0"];
+let profG=null, profMk=null;
+function updateProfileList(){
+  if(!S.vec.ltp||!S.mode) return;
+  const ids=new Set(S.modes[S.mode].map(l=>norm(l.id))), cnt=new Map();
+  for(const f of S.vec.ltp){ const p=f.properties; if(ids.has(p.rk)) cnt.set(p.GNIS_NAME,(cnt.get(p.GNIS_NAME)||0)+1); }
+  const names=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]), sel=$("profstream"), prev=sel.value;
+  sel.innerHTML=names.map(n=>`<option>${n}</option>`).join(""); if(names.includes(prev)) sel.value=prev;
+  drawProfile(); renderReach();
+}
+function drawProfile(cur){
+  const name=$("profstream").value, cv=$("prof"), g=cv.getContext("2d"); g.clearRect(0,0,cv.width,cv.height); profG=null;
+  if(!name){ $("profinfo").textContent="No LTP data for these flights."; return; }
+  const ids=new Set(S.modes[S.mode].map(l=>norm(l.id))), by=new Map();
+  for(const f of S.vec.ltp){ const p=f.properties; if(p.GNIS_NAME!==name||!ids.has(p.rk)) continue; if(!by.has(p.rk)) by.set(p.rk,[]); by.get(p.rk).push({m:+p.Rvr_mile,t:+p.Median,rk:p.rk,c:f.geometry.coordinates}); }
+  const capT=S.waterOnly?S.waterMax:99; let hid=0; const series=[...by.entries()].map(([k,a])=>({k,a:a.filter(p=>{ if(p.t>capT){ hid++; return false; } return true; }).sort((x,y)=>x.m-y.m)})).filter(s=>s.a.length);
+  if($("profsm").checked) for(const sr of series){ const r=sr.a.map(p=>p.t), h=3; sr.a.forEach((p,i)=>{ const w=r.slice(Math.max(0,i-h),i+h+1).sort((x,y)=>x-y); p.t=w[w.length>>1]; }); }
+  const _x=series, all=series.flatMap(s=>s.a); if(!all.length){ $("profinfo").textContent="No points under the water ceiling."; return; }
+  const xs=all.map(p=>p.m), ts=all.map(p=>p.t), x0=Math.min(...xs), x1=Math.max(...xs)||1, y0=Math.floor(Math.min(...ts)-1), y1=Math.ceil(Math.max(...ts)+1), L=30,B=18,T=6,R=6, W=cv.width-L-R, H=cv.height-T-B;
+  const X=m=>L+(m-x0)/((x1-x0)||1)*W, Y=t=>T+H-(t-y0)/(y1-y0)*H;
+  g.font="10px sans-serif"; g.fillStyle="#8d9aa6"; g.strokeStyle="#2e3740";
+  for(let t=Math.ceil(y0/2)*2;t<=y1;t+=2){ g.beginPath(); g.moveTo(L,Y(t)); g.lineTo(L+W,Y(t)); g.stroke(); g.fillText(t,6,Y(t)+3); }
+  series.forEach((s,i)=>{ g.strokeStyle=FLCOL[i%FLCOL.length]; g.lineWidth=1.5; g.beginPath(); s.a.forEach((p,j)=>j?g.lineTo(X(p.m),Y(p.t)):g.moveTo(X(p.m),Y(p.t))); g.stroke(); });
+  g.lineWidth=1; g.fillStyle="#8d9aa6"; g.fillText(x0.toFixed(1),L,cv.height-4); g.fillText(x1.toFixed(1)+" mi",L+W-34,cv.height-4);
+  profG={X,Y,all,L,W,x0,x1};
+  if(cur){ g.strokeStyle="#fff"; g.beginPath(); g.moveTo(X(cur.m),T); g.lineTo(X(cur.m),T+H); g.stroke(); g.fillStyle="#fff"; g.beginPath(); g.arc(X(cur.m),Y(cur.t),3.5,0,7); g.fill();
+    $("profinfo").textContent=`${name} mile ${cur.m.toFixed(2)}: ${cur.t.toFixed(1)} C`+(series.length>1?`  (${cur.rk})`:""); }
+  else $("profinfo").textContent=(series.length>1?`${series.length} flights in different colors. `:"")+(hid?`${hid} points warmer than ${capT} C hidden.`:"");
+}
+function profNearestMile(m){ let b=null,bd=1e9; for(const p of profG.all){ const d=Math.abs(p.m-m); if(d<bd){ bd=d; b=p; } } return b; }
+function profFocusAt(name,mile){ if($("profstream").value!==name&&[...$("profstream").options].some(o=>o.value===name)){ $("profstream").value=name; drawProfile(); } if(profG){ const p=profNearestMile(mile); if(p) drawProfile(p); } }
+let profT=0;
+function wireProfile(){
+  $("profstream").onchange=()=>drawProfile(); $("profsm").onchange=()=>drawProfile();
+  const cv=$("prof");
+  cv.onmousemove=e=>{ if(!profG) return; const r=cv.getBoundingClientRect(), px=(e.clientX-r.left)/r.width*cv.width, m=profG.x0+(px-profG.L)/profG.W*((profG.x1-profG.x0)||1), p=profNearestMile(m); if(!p) return; drawProfile(p);
+    if(!profMk) profMk=new maplibregl.Marker({color:"#ffffff",scale:0.6}); profMk.setLngLat(p.c).addTo(map); };
+  cv.onmouseleave=()=>{ if(profMk){ profMk.remove(); } drawProfile(); };
+  map.on("mousemove",e=>{ const now=performance.now(); if(now-profT<90||!profG) return; profT=now; let b=null,bd=60; for(const p of profG.all){ const d=mDist(e.lngLat.lng,e.lngLat.lat,p.c[0],p.c[1]); if(d<bd){ bd=d; b=p; } } if(b) drawProfile(b); });
+}
+// ---------------- reach table ----------------
+let reachData=[], reachSort={k:"med",d:1};
+const qs=(a,q)=>{ const i=(a.length-1)*q, lo=Math.floor(i), hi=Math.ceil(i); return a[lo]+(a[hi]-a[lo])*(i-lo); };
+function buildReach(){
+  reachData=[]; if(!S.vec.ltp||!S.mode) return;
+  const ids=new Set(S.modes[S.mode].map(l=>norm(l.id))), cap=S.waterOnly?S.waterMax:99, byMile=$("reachby").value==="mile", m=new Map();
+  for(const f of S.vec.ltp){ const p=f.properties; if(!ids.has(p.rk)||isNull(p.Median)) continue; const t=+p.Median; if(!(t>0)||t>cap) continue;
+    const mi=+p.Rvr_mile, bin=byMile?Math.floor(mi):-1, key=p.rk+"|"+p.GNIS_NAME+"|"+bin; let g=m.get(key); if(!g){ g={rk:p.rk,name:p.GNIS_NAME,bin,t:[],mi:[],c:[]}; m.set(key,g); }
+    g.t.push(t); g.mi.push(mi); g.c.push(f.geometry.coordinates); }
+  for(const g of m.values()){ const t=g.t.slice().sort((a,b)=>a-b); const d=g.rk.match(/^\d{4}(\d\d)(\d\d)/);
+    reachData.push({flight:d?`${d[1]}-${d[2]}`:g.rk,rk:g.rk,name:g.name,m0:Math.min(...g.mi),m1:Math.max(...g.mi),n:t.length,med:qs(t,.5),p5:qs(t,.05),p95:qs(t,.95),c:g.c}); }
+}
+function renderReach(){
+  buildReach(); const k=reachSort.k, d=reachSort.d, multi=S.mode===S.basin;
+  reachData.sort((a,b)=>(typeof a[k]==="string"?a[k].localeCompare(b[k]):a[k]-b[k])*d);
+  const cols=[["name","Stream"],...(multi?[["flight","Flight"]]:[]),["m0","Miles"],["med","Median"],["p5","Cold 5%"],["p95","Warm 95%"],["n","Pts"]];
+  $("reachtab").innerHTML=`<tr>${cols.map(c=>`<th data-k="${c[0]}">${c[1]}${c[0]===k?(d>0?" ▲":" ▼"):""}</th>`).join("")}</tr>`+
+    (reachData.length?reachData.map((r,i)=>`<tr class="r" data-i="${i}"><td>${r.name}</td>${multi?`<td style="text-align:right">${r.flight}</td>`:""}<td style="text-align:right">${r.m0.toFixed(1)}-${r.m1.toFixed(1)}</td><td style="text-align:right"><b>${r.med.toFixed(1)}</b></td><td style="text-align:right">${r.p5.toFixed(1)}</td><td style="text-align:right">${r.p95.toFixed(1)}</td><td style="text-align:right">${r.n}</td></tr>`).join(""):`<tr><td colspan="6" class="sub">No LTP points for these flights.</td></tr>`);
+}
+function wireReach(){
+  $("reachby").onchange=renderReach; $("wonly").addEventListener("change",renderReach); $("wmax").addEventListener("change",renderReach);
+  $("reachtab").onclick=e=>{ const th=e.target.closest("th"), tr=e.target.closest("tr.r");
+    if(th){ const k=th.dataset.k; reachSort=reachSort.k===k?{k,d:-reachSort.d}:{k,d:(k==="name"||k==="flight"||k==="m0")?1:-1}; renderReach(); }
+    else if(tr){ const r=reachData[+tr.dataset.i]; if(!r) return; const xs=r.c.map(c=>c[0]), ys=r.c.map(c=>c[1]); map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:{left:360,top:60,right:60,bottom:60},maxZoom:17,duration:600}); } };
+  $("reachcsv").onclick=()=>{ const rows=[["stream","flight","mile_from","mile_to","median_C","cold5_C","warm95_C","ltp_points"],...reachData.map(r=>[r.name,r.rk,r.m0.toFixed(2),r.m1.toFixed(2),r.med.toFixed(2),r.p5.toFixed(2),r.p95.toFixed(2),r.n])];
+    const blob=new Blob([rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"}), a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`reach_table_${S.mode}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+}
+// ---------------- flight outlines ----------------
+function updateFlightOutlines(){
+  if(map.getLayer("fl")) map.removeLayer("fl"); if(map.getSource("fl")) map.removeSource("fl");
+  const on=$("l_fl").checked; if(!on||!S.mode){ $("flleg").innerHTML=""; return; }
+  const ls=S.modes[S.mode];
+  map.addSource("fl",{type:"geojson",data:{type:"FeatureCollection",features:ls.map((l,i)=>{ const b=l.bounds; return {type:"Feature",properties:{col:FLCOL[i%FLCOL.length]},geometry:{type:"Polygon",coordinates:[[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]],[b[0],b[1]]]]}}; })}});
+  map.addLayer({id:"fl",type:"line",source:"fl",paint:{"line-color":["get","col"],"line-width":2,"line-opacity":.9}});
+  $("flleg").innerHTML=ls.map((l,i)=>`<div class="flrow" data-id="${l.id}"><span class="sw" style="background:${FLCOL[i%FLCOL.length]}"></span> ${l.id.replace(/_FINAL$/,"")} (${l.date})</div>`).join("")+`<div class="sub">Boxes show each flight's extent, not its exact edge. Click a name to zoom to it.</div>`;
+}
+// logger validation scatter
+function updateValidation(){
+  if(!S.vec.lg||!S.mode) return;
+  const ids=new Set(S.modes[S.mode].map(l=>norm(l.id)));
+  const pts=S.vec.lg.map(f=>f.properties).filter(p=>ids.has(p.rk)&&!p.bad&&p.Tw_C!=null&&p.Median!=null).map(p=>[+p.Median,+p.Tw_C]);
+  const cv=$("val"), g=cv.getContext("2d"); g.clearRect(0,0,cv.width,cv.height);
+  if(!pts.length){ $("valtab").innerHTML="<tr><td>No loggers for these flights</td><td></td></tr>"; return; }
+  const all=pts.flat(), lo=Math.floor(Math.min(...all))-1, hi=Math.ceil(Math.max(...all))+1, M=32, W=cv.width-M-8, H=cv.height-M-8;
+  const X=v=>M+(v-lo)/(hi-lo)*W, Y=v=>8+H-(v-lo)/(hi-lo)*H;
+  g.strokeStyle="#2e3740"; g.fillStyle="#8d9aa6"; g.font="10px sans-serif"; g.lineWidth=1;
+  for(let t=Math.ceil(lo/2)*2;t<=hi;t+=2){ g.beginPath(); g.moveTo(X(t),8); g.lineTo(X(t),8+H); g.moveTo(M,Y(t)); g.lineTo(M+W,Y(t)); g.stroke(); g.fillText(t,X(t)-6,H+22); g.fillText(t,8,Y(t)+3); }
+  g.strokeStyle="#fff"; g.setLineDash([4,3]); g.beginPath(); g.moveTo(X(lo),Y(lo)); g.lineTo(X(hi),Y(hi)); g.stroke(); g.setLineDash([]);
+  g.fillStyle="#ffeb3b"; for(const [a,b] of pts){ g.beginPath(); g.arc(X(a),Y(b),3.5,0,7); g.fill(); }
+  g.fillStyle="#8d9aa6"; g.fillText("Thermal median (C)",M+W/2-45,cv.height-2); g.save(); g.translate(10,8+H/2+30); g.rotate(-Math.PI/2); g.fillText("Logger (C)",0,0); g.restore();
+  const d=pts.map(([a,b])=>b-a), n=d.length, bias=d.reduce((a,b)=>a+b,0)/n, mae=d.reduce((a,b)=>a+Math.abs(b),0)/n, rmse=Math.sqrt(d.reduce((a,b)=>a+b*b,0)/n), w1=d.filter(x=>Math.abs(x)<=1).length/n*100;
+  $("valtab").innerHTML=[["Loggers",n],["Bias (logger minus TIR)",(bias>=0?"+":"")+bias.toFixed(2)+" C"],["Mean absolute error",mae.toFixed(2)+" C"],["RMSE",rmse.toFixed(2)+" C"],["Within 1 C",w1.toFixed(0)+"%"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+}
+function stfReach(p){
+  const loc=(S.vec.ltp||[]).filter(f=>f.properties.rk===p.rk&&f.properties.GNIS_NAME===p.Strm_Name&&Math.abs(f.properties.Rvr_mile-p.Rvr_mile)<=0.5).map(f=>+f.properties.Median).sort((a,c)=>a-c);
+  if(!loc.length) return "";
+  const lm=loc[Math.floor(loc.length/2)], d=+p.Median-lm;
+  return `Reach median ${lm.toFixed(1)} C, point is ${Math.abs(d).toFixed(1)} C ${d<0?"colder":"warmer"}<br>`;
+}
+
+// ---------------- maps (A: thermal and vectors; B: aerial imagery under it for the swipe) ----------------
+const baseStyle=()=>({version:8,sources:{},layers:[{id:"bgcolor",type:"background",paint:{"background-color":"#0b0e11"}}]});
+const map=new maplibregl.Map({container:"map",center:[-122.2,47.1],zoom:9,maxZoom:20,style:baseStyle()});
+const mapB=new maplibregl.Map({container:"mapB",center:[-122.2,47.1],zoom:9,maxZoom:20,style:baseStyle(),interactive:false,attributionControl:false});
 map.addControl(new maplibregl.NavigationControl(),"top-right");
 map.addControl(new maplibregl.ScaleControl({unit:"imperial"}));
+let syncQ=false;
+let fromB=false, toB=false;
+map.on("move",()=>{ if(!S.swipe||syncQ||fromB) return; syncQ=true; requestAnimationFrame(()=>{ syncQ=false; toB=true; try{ mapB.jumpTo({center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}); }finally{ toB=false; } }); });
 
+// right side of the swipe: drive the main map from the aerial map
+mapB.on("move",e=>{ if(!S.swipe||toB) return; fromB=true; try{ map.jumpTo({center:mapB.getCenter(),zoom:mapB.getZoom(),bearing:mapB.getBearing(),pitch:mapB.getPitch()}); }finally{ fromB=false; } });
+mapB.on("click",e=>{ if(S.swipe) map.fire("click",{lngLat:e.lngLat,point:e.point,originalEvent:e.originalEvent}); });
+function orthoUrl(){ return ORTHO[S.basin]||ESRI; }
 function setBackground(){
-  const kind = $("bg").value;
-  for (const id of ["bgtiles"]){ if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); }
-  if (kind==="dark") return;
-  const url = kind==="ortho" ? (ORTHO[S.layer.river] || ESRI) : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-  map.addSource("bgtiles",{type:"raster",tiles:[url],tileSize:256,maxzoom:19,attribution:kind==="ortho"?"Imagery":"OpenStreetMap"});
-  map.addLayer({id:"bgtiles",type:"raster",source:"bgtiles"}, map.getLayer("tir")?"tir":undefined);
+  for(const m of [map,mapB]){ if(m.getLayer("bgtiles")) m.removeLayer("bgtiles"); if(m.getSource("bgtiles")) m.removeSource("bgtiles"); }
+  const dim=document.getElementById("mapB");
+  if(S.swipe){
+    dim.style.visibility="visible"; dim.style.pointerEvents="auto";
+    for(const h of ["dragPan","scrollZoom","boxZoom","doubleClickZoom","touchZoomRotate","keyboard","dragRotate"]) try{ mapB[h].enable(); }catch(e){}
+    if(mapB.isStyleLoaded()||true){ try{ mapB.addSource("bgtiles",{type:"raster",tiles:[orthoUrl()],tileSize:256,maxzoom:19}); mapB.addLayer({id:"bgtiles",type:"raster",source:"bgtiles",paint:{"raster-fade-duration":0}}); }catch(e){ console.warn(e); } }
+    map.addSource("bgtiles",{type:"raster",tiles:[orthoUrl()],tileSize:256,maxzoom:19}); map.addLayer({id:"bgtiles",type:"raster",source:"bgtiles"},"tir_anchor");
+    return;
+  }
+  dim.style.visibility="hidden"; dim.style.pointerEvents="none";
+  const kind=$("bg").value; if(kind==="dark") return;
+  const url=kind==="ortho"?orthoUrl():"https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  map.addSource("bgtiles",{type:"raster",tiles:[url],tileSize:256,maxzoom:19});
+  map.addLayer({id:"bgtiles",type:"raster",source:"bgtiles"},"tir_anchor");
+}
+// swipe divider
+let divX=null;
+function setClip(x){
+  const W=window.innerWidth; divX=Math.max(0,Math.min(W,x));
+  $("divider").style.left=divX+"px"; $("map").style.clipPath=`inset(0 ${W-divX}px 0 0)`;
+}
+function setSwipe(on){
+  S.swipe=on; writeHash(); $("divider").style.display=on?"block":"none";
+  if(on){ mapB.resize(); mapB.jumpTo({center:map.getCenter(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}); setClip(divX==null?window.innerWidth*0.62:divX); } else { $("map").style.clipPath="none"; }
+  setBackground();
+}
+(()=>{ let drag=false; const d=$("divider");
+  d.addEventListener("pointerdown",e=>{ drag=true; d.setPointerCapture(e.pointerId); });
+  let q=null; d.addEventListener("pointermove",e=>{ if(!drag) return; q=e.clientX; requestAnimationFrame(()=>{ if(q!=null){ setClip(q); q=null; } }); });
+  d.addEventListener("pointerup",()=>drag=false);
+  window.addEventListener("resize",()=>{ if(S.swipe&&divX!=null) setClip(divX); });
+})();
+
+function writeHash(){
+  if(!S.mode) return; const c=map.getCenter();
+  const p=new URLSearchParams({b:S.basin,f:S.mode,r:S.ramp,min:S.vmin,max:S.vmax,v:`${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom().toFixed(2)}`}); if(S.swipe) p.set("s","1");
+  try{ history.replaceState(null,"","#"+p.toString()); }catch(e){}
 }
 function setThermal(){
-  S.lut = makeLUT(S.ramp, S.rev); S.ver++;
-  if (map.getLayer("tir")) map.removeLayer("tir");
-  if (map.getSource("tir")) map.removeSource("tir");
-  map.addSource("tir",{type:"raster",tiles:[`cog://${encodeURIComponent(S.layer.id)}/{z}/{x}/{y}?v=${S.ver}`],tileSize:256,minzoom:0,maxzoom:20,bounds:S.layer.bounds});
-  map.addLayer({id:"tir",type:"raster",source:"tir",paint:{"raster-opacity":+$("opac").value,"raster-resampling":"nearest","raster-fade-duration":0}});
-  drawBar();
+  S.lut=makeLUT(); S.ver++;
+  if(map.getLayer("tir")) map.removeLayer("tir"); if(map.getSource("tir")) map.removeSource("tir");
+  const layers=S.modes[S.mode], bb=[Math.min(...layers.map(l=>l.bounds[0])),Math.min(...layers.map(l=>l.bounds[1])),Math.max(...layers.map(l=>l.bounds[2])),Math.max(...layers.map(l=>l.bounds[3]))];
+  map.addSource("tir",{type:"raster",tiles:[`cog://${encodeURIComponent(S.mode)}/{z}/{x}/{y}?v=${S.ver}`],tileSize:256,minzoom:0,maxzoom:20,bounds:bb});
+  map.addLayer({id:"tir",type:"raster",source:"tir",paint:{"raster-opacity":+$("opac").value,"raster-fade-duration":0}},"tir_end");
+  drawBar(); recolorLTP(); setSeep(); setExt(); scheduleStats(); writeHash();
 }
 function drawBar(){
-  const lut = makeLUT(S.ramp,S.rev), st=[];
-  for (let i=0;i<=10;i++){ const k=Math.round(i/10*255); st.push(`rgb(${lut[k*3]},${lut[k*3+1]},${lut[k*3+2]}) ${i*10}%`); }
-  $("bar").style.background = `linear-gradient(90deg,${st.join(",")})`;
-  $("lo").textContent = `${S.vmin} C`; $("hi").textContent = `${S.vmax} C`;
+  const lut=S.lut, st=[]; for(let i=0;i<=10;i++){ const k=Math.round(i/10*255); st.push(`rgb(${lut[k*3]},${lut[k*3+1]},${lut[k*3+2]}) ${i*10}%`); }
+  $("bar").style.background=`linear-gradient(90deg,${st.join(",")})`;
+  $("barlab").innerHTML=[0,.25,.5,.75,1].map(t=>`<span>${(S.vmin+t*(S.vmax-S.vmin)).toFixed(1).replace(/\.0$/,"")}</span>`).join("");
+  $("barnote").textContent=[`colder than ${S.vmin} C shows the lowest color`,S.hidehi?`warmer than ${S.vmax} C is hidden`:S.grayhi?`warmer than ${S.vmax} C is gray`:""].filter(Boolean).join(", ");
+}
+
+// ---------------- vector layers ----------------
+async function loadGeo(list){
+  const out=[]; for(const f of list){ try{ const r=await fetch(VEC+f); if(!r.ok) throw new Error(r.status); out.push(...(await r.json()).features); }catch(e){ console.warn("missing",f,e); $("status").textContent="Could not load "+VEC+f; } }
+  return out;
+}
+const isNull=v=>v===null||v===undefined||Math.abs(v)>1e6;
+function stfCat(f){
+  const t=((f.Type||"")+" "+(f.Notes||"")).toLowerCase();
+  if(/spring|groundwater|seep/.test(t)) return "Spring / groundwater";
+  if(/hyporheic/.test(t)) return "Hyporheic";
+  if(/side\s*channel|pond|slough/.test(t)) return "Side channel";
+  if(/warm|plant|outlet|spillway|powerhouse|dam/.test(t)) return "Warm inflow";
+  if(/tributary|incoming|inflow|enters|stream|snowmelt|creek|river/.test(t)) return "Tributary / inflow";
+  return "Other";
+}
+async function initVectors(){
+  const cl=await loadGeo(FILES.centerlines);
+  S.cl=[]; for(const f of cl){ const g=f.geometry; const lines=g.type==="LineString"?[g.coordinates]:g.coordinates;
+    for(const ln of lines){ const c=new Float64Array(ln.length*2); let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;
+      ln.forEach((p,i)=>{ const X=lon2x(p[0]),Y=lat2y(p[1]); c[i*2]=X; c[i*2+1]=Y; if(X<x0)x0=X; if(X>x1)x1=X; if(Y<y0)y0=Y; if(Y>y1)y1=Y; });
+      S.cl.push({c,bb:[x0,y0,x1,y1],name:f.properties.Name||""}); } }
+  if(!S.cl.length){ S.cl=null; S.corr=false; $("corr").checked=false; $("status").textContent="No centerlines found, corridor mask is off."; }
+  map.addSource("cl",{type:"geojson",data:{type:"FeatureCollection",features:cl}});
+  map.addLayer({id:"cl",type:"line",source:"cl",paint:{"line-color":"#ffffff","line-width":1,"line-opacity":0.55}});
+  const ltp=(await loadGeo(FILES.ltp)).filter(f=>!isNull(f.properties.Median));
+  for(const f of ltp){ const p=f.properties; p.rk=norm(p.Raster||"20240807A_Chambers"); }
+  map.addSource("ltp",{type:"geojson",data:{type:"FeatureCollection",features:ltp}});
+  map.addLayer({id:"ltp",type:"circle",source:"ltp",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,1.5,14,4,18,6],"circle-color":"#fff","circle-stroke-width":0.5,"circle-stroke-color":"#000"}});
+  const stf=await loadGeo(FILES.stf);
+  for(const f of stf){ const p=f.properties; p.rk=norm(p.Raster); p.cat=stfCat(p); p.col=STF_COL[p.cat]; }
+  map.addSource("stf",{type:"geojson",data:{type:"FeatureCollection",features:stf}});
+  map.addLayer({id:"stf",type:"circle",source:"stf",paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,3,14,6,18,9],"circle-color":["get","col"],"circle-stroke-width":1.5,"circle-stroke-color":"#fff"}});
+  const lg=await loadGeo(FILES.loggers);
+  for(const f of lg){ const p=f.properties; p.rk=norm(p.Raster); if(p.diff_C==null&&p.Tw_C!=null&&p.Median!=null) p.diff_C=p.Tw_C-p.Median;
+    p.name=p.Name||p.Station_ID; p.bad=p.Tw_C>30?1:0; }
+  map.addSource("log",{type:"geojson",data:{type:"FeatureCollection",features:lg}});
+  map.addLayer({id:"log",type:"circle",source:"log",paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,4,14,7,18,10],"circle-color":["case",["==",["get","bad"],1],"#9e9e9e","#ffeb3b"],"circle-stroke-width":2,"circle-stroke-color":"#000"}});
+  $("stfleg").innerHTML=Object.entries(STF_COL).map(([k,c])=>`<span style="margin-right:8px;white-space:nowrap"><span class="sw" style="background:${c}"></span> ${k}</span>`).join("");
+  S.vec={cl,ltp,stf,lg}; applyFilters(); recolorLTP();
+}
+function recolorLTP(){
+  if(!map.getLayer("ltp")) return;
+  const st=rampStops(), exp=["interpolate",["linear"],["to-number",["get","Median"]]], n=Math.min(st.length,8);
+  for(let i=0;i<n;i++){ const t=i/(n-1), c=st[Math.round(t*(st.length-1))]; exp.push(S.vmin+t*(S.vmax-S.vmin),`rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`); }
+  map.setPaintProperty("ltp","circle-color",exp);
+}
+function applyFilters(){
+  const single=S.mode!==S.basin, f=single?["==",["get","rk"],norm(S.mode)]:null;
+  for(const id of ["ltp","stf","log"]) if(map.getLayer(id)) map.setFilter(id,f);
+  const vis=(id,c)=>map.getLayer(id)&&map.setLayoutProperty(id,"visibility",$(c).checked?"visible":"none");
+  vis("cl","l_cl"); vis("ltp","l_ltp"); vis("stf","l_stf"); vis("log","l_log"); updateValidation(); updateProfileList();
+}
+function popup(e,html){ new maplibregl.Popup({maxWidth:"300px"}).setLngLat(e.lngLat).setHTML(`<div class="pop">${html}</div>`).addTo(map); }
+function gauge(title,d,ref){ const w=Math.min(50,Math.abs(d)/3*50), cold=d<0, col=Math.abs(d)<0.25?"#cfd6dc":cold?"#4da3ff":"#ff6b5b";
+  return `<div style="margin:6px 0 2px"><div style="font-size:11px;color:#8d9aa6">${title}: <b style="color:${col};font-size:11px;font-weight:600">${Math.abs(d).toFixed(1)} C ${Math.abs(d)<0.05?"same as":cold?"cooler than":"warmer than"}</b> the ${ref.toFixed(1)} C median</div>`+
+  `<div style="position:relative;height:7px;border-radius:4px;background:#3a4452;margin-top:3px"><div style="position:absolute;top:0;height:7px;border-radius:3px;background:${col};left:${cold?50-w:50}%;width:${Math.max(w,1.5)}%"></div><div style="position:absolute;left:50%;top:-2px;width:2px;height:11px;margin-left:-1px;background:#fff"></div></div>`+
+  `<div style="display:flex;justify-content:space-between;font-size:9px;color:#6d7a86;margin-top:1px"><span>colder</span><span>warmer</span></div></div>`; }
+function sysMedian(){ const ids=new Set(S.modes[S.mode].map(l=>norm(l.id))), a=(S.vec.ltp||[]).filter(f=>ids.has(f.properties.rk)).map(f=>+f.properties.Median).filter(v=>isFinite(v)&&v<=waterCap()/ (waterCap()>100?10:1)).sort((x,y)=>x-y); return a.length?a[Math.floor(a.length/2)]:null; }
+const f1=v=>v==null||isNull(+v)?"n/a":(+v).toFixed(1);
+function wire(){
+  map.on("click","ltp",e=>{ const p=e.features[0].properties, med=+p.Median;
+    const loc=S.vec.ltp.filter(f=>f.properties.rk===p.rk&&f.properties.GNIS_NAME===p.GNIS_NAME&&Math.abs(f.properties.Rvr_mile-p.Rvr_mile)<=0.5).map(f=>+f.properties.Median).sort((a,c)=>a-c);
+    const lm=loc.length?loc[Math.floor(loc.length/2)]:null, sm=sysMedian();
+    popup(e,`<b>${p.GNIS_NAME}</b> mile ${(+p.Rvr_mile).toFixed(2)}<br><span class="big">${f1(med)} C</span> <br>Mean ${f1(p.Mean)} / Min ${f1(p.Min)} / Max ${f1(p.Max)}<br>`+(lm!=null?gauge("Local reach",med-lm,lm):"")+(sm!=null?gauge("System baseline",med-sm,sm):"")+`<span style="color:#8d9aa6">${p.Raster||""}</span>`); });
+  map.on("click","stf",e=>{ const p=e.features[0].properties;
+    popup(e,`<b>${p.cat}</b> <span class="sw" style="background:${p.col}"></span><br>${p.Strm_Name||""} mile ${(+p.Rvr_mile).toFixed(2)}, ${p.L_R_Bank||""} bank<br><span class="big">${f1(p.Median)} C</span> (min ${f1(p.Min)}, max ${f1(p.Max)})<br>${stfReach(p)}${(p.Type||"")} ${(p.Notes||"")}<br><span style="color:#8d9aa6">${p.Raster||""}</span>`); });
+  map.on("click","log",e=>{ const p=e.features[0].properties, d=p.diff_C==null||p.diff_C==="null"?null:+p.diff_C;
+    popup(e,`<b>${p.name}</b> ${p.Strm_Name||""}<br>Logger water temp <span class="big">${f1(p.Tw_C)} C</span><br>TIR median ${f1(p.Median)} C`+(d!=null?`<br>Logger minus TIR: ${d>=0?"+":""}${d.toFixed(2)} C`:"")+(+p.bad?`<br><i>Reading looks out of water, exclude from comparisons.</i>`:"")+`<br><span style="color:#8d9aa6">${p.date_time||""} ${p.Raster||""}</span>`); });
+  for(const id of ["ltp","stf","log"]){ map.on("mouseenter",id,()=>map.getCanvas().style.cursor="pointer"); map.on("mouseleave",id,()=>map.getCanvas().style.cursor=""); }
+}
+
+// ---------------- statistics ----------------
+let statTimer=null, statRun=0;
+function scheduleStats(){ clearTimeout(statTimer); if(!$("autostat").checked) return; statTimer=setTimeout(()=>runStats(false),900); }
+function tileCount(b,z){ const t=2*ORG/Math.pow(2,z); return (Math.floor((lon2x(b.e)-lon2x(b.w))/t)+2)*(Math.floor((lat2y(b.n)-lat2y(b.s))/t)+2); }
+async function runStats(whole){
+  if(!S.mode) return;
+  const run=++statRun, layers=S.modes[S.mode]; let b, z;
+  if(whole){ b={w:Math.min(...layers.map(l=>l.bounds[0])),s:Math.min(...layers.map(l=>l.bounds[1])),e:Math.max(...layers.map(l=>l.bounds[2])),n:Math.max(...layers.map(l=>l.bounds[3]))}; z=12; }
+  else { const mb=map.getBounds(); b={w:mb.getWest(),s:mb.getSouth(),e:mb.getEast(),n:mb.getNorth()}; z=Math.max(8,Math.min(16,Math.floor(map.getZoom()))); while(z>8&&tileCount(b,z)>36) z--; }
+  const tr=2*ORG/Math.pow(2,z)/TS, X0=lon2x(b.w),X1=lon2x(b.e),Y0=lat2y(b.s),Y1=lat2y(b.n);
+  const tx0=Math.floor((X0+ORG)/(TS*tr)), tx1=Math.floor((X1+ORG)/(TS*tr)), ty0=Math.floor((ORG-Y1)/(TS*tr)), ty1=Math.floor((ORG-Y0)/(TS*tr));
+  const counts=new Float64Array(1200), cap=waterCap(); let total=0, done=0, minV=1e9, maxV=0, minP=null, maxP=null; const need=(tx1-tx0+1)*(ty1-ty0+1), name=whole?"Whole basin":"Current view";
+  $("statinfo").textContent=name+": measuring...";
+  for(let ty=ty0;ty<=ty1;ty++) for(let tx=tx0;tx<=tx1;tx++){
+    if(run!==statRun) return;
+    await new Promise(r=>setTimeout(r,0));
+    const comp=await compTile(S.mode,z,tx,ty); done++;
+    if(done%4===0) $("statinfo").textContent=`${name}: ${done}/${need} tiles`;
+    if(!comp) continue; const useMask=!!S.cl, mask=useMask?maskTile(z,tx,ty):null; if(useMask&&!mask) continue;
+    const minx=-ORG+tx*TS*tr, maxy=ORG-ty*TS*tr;
+    for(let j=0;j<TS;j++){ const Y=maxy-(j+.5)*tr; if(Y<Y0||Y>Y1) continue;
+      for(let i=0;i<TS;i++){ const p=j*TS+i, v=comp[p]; if(!v||(mask&&!mask[p])) continue; const X=minx+(i+.5)*tr; if(X<X0||X>X1) continue;
+        if(v<=cap){ counts[v]++; total++; if(v<minV){ minV=v; minP=[X,Y]; } if(v>maxV){ maxV=v; maxP=[X,Y]; } } } }
+  }
+  if(run!==statRun) return;
+  S.extPts=total?{cold:{v:minV,lon:lonOf(minP[0]),lat:latOf(minP[1])},warm:{v:maxV,lon:lonOf(maxP[0]),lat:latOf(maxP[1])}}:null; S.lastCounts=counts; S.lastTotal=total;
+  showStats(counts,total,name,z);
+}
+function showStats(counts,total,name,z){
+  const h=$("hist"), g=h.getContext("2d"); g.clearRect(0,0,h.width,h.height);
+  if(!total){ $("statcard").innerHTML=""; $("statinfo").textContent="No stream water cells in this area."; return; }
+  const q=p=>{ let c=0,t=p*total; for(let v=0;v<counts.length;v++){ c+=counts[v]; if(c>=t) return v/10; } return 0; };
+  let sum=0,sq=0,mn=0,mx=0,c1=0,c2=0; for(let v=0;v<counts.length;v++){ const n=counts[v]; if(!n) continue; if(!mn) mn=v; mx=v; sum+=n*v/10; sq+=n*(v/10)*(v/10); if(v<160) c1+=n; else if(v<180) c2+=n; }
+  const mean=sum/total, sd=Math.sqrt(Math.max(0,sq/total-mean*mean)), med=q(.5), p5=q(.05), p95=q(.95), cc=[5,10,20].map(d=>{ let c=0; for(let v=0;v<counts.length&&v<=Math.round(med*10)-d;v++) c+=counts[v]; return c/total*100; });
+  const lo=Math.floor(q(0.005)), hi=Math.ceil(q(0.995))+0.5, nb=Math.max(10,Math.round((hi-lo)/0.25)), bins=new Float64Array(nb); let bmax=0;
+  for(let v=0;v<counts.length;v++){ const t=v/10; if(t<lo||t>=hi||!counts[v]) continue; bins[Math.floor((t-lo)/(hi-lo)*nb)]+=counts[v]; }
+  for(const n of bins) if(n>bmax) bmax=n;
+  const W=h.width,H=h.height-14, bw=W/nb;
+  for(let k=0;k<nb;k++){ const t=lo+(k+.5)/nb*(hi-lo); g.fillStyle=colorAt(t); const bh=bins[k]/bmax*H; g.fillRect(k*bw,H-bh,bw-0.5,bh); }
+  g.setLineDash([]); g.strokeStyle="#fff"; g.lineWidth=2; g.beginPath(); const mxp=(med-lo)/(hi-lo)*W; g.moveTo(mxp,0); g.lineTo(mxp,H); g.stroke(); g.lineWidth=1;
+  g.fillStyle="#8d9aa6"; g.font="10px sans-serif"; g.fillText(lo+" C",2,h.height-2); g.fillText(Math.round(hi)+" C",W-30,h.height-2);
+  const span=(mx-mn)/10||1, pos=v=>((v-mn/10)/span*100).toFixed(1);
+  $("statcard").innerHTML=
+    `<div class="kpis"><div><div class="kv">${med.toFixed(1)}<small> C</small></div><div class="kl">median</div></div>`+
+    `<div><div class="kv">${mean.toFixed(1)}<small> C</small></div><div class="kl">mean</div></div>`+
+    `<div><div class="kv">${sd.toFixed(1)}<small> C</small></div><div class="kl">spread (std dev)</div></div></div>`+
+    `<div class="kl" style="margin-top:10px">Share of stream cells colder than the median</div>`+
+    `<div class="hl"><span>by 0.5 C or more: <b>${cc[0].toFixed(0)}%</b></span><span>by 1 C or more: <b>${cc[1].toFixed(0)}%</b></span><span>by 2 C or more: <b>${cc[2].toFixed(0)}%</b></span></div>`+
+    `<div class="kl" style="margin-top:10px">Range: coldest ${(mn/10).toFixed(1)}, typical ${p5.toFixed(1)} to ${p95.toFixed(1)}, warmest ${(mx/10).toFixed(1)} C</div>`+
+    `<div class="rng"><i style="left:${pos(p5)}%;width:${Math.max(1,pos(p95)-pos(p5))}%;background:var(--acc)"></i><i style="left:${pos(med)}%;width:2px;background:#fff"></i></div>`+
+    `<div class="kl" style="margin-top:6px">${total.toLocaleString()} cells measured</div>`;
+  $("statinfo").textContent=`${name}, stream corridor${S.waterOnly?`, water up to ${S.waterMax} C`:""}`;
 }
 
 // ---------------- UI ----------------
-function layersFor(basin){
-  const all = S.cat.layers.filter(l=>l.river===basin);
-  const ids = new Set(all.map(l=>l.id));
-  return all.filter(l=>!ids.has(l.id+"_FINAL")).sort((a,b)=>a.id.localeCompare(b.id));   // prefer _FINAL duplicates
+function buildModes(){
+  const all=S.cat.layers, basins=[...new Set(all.map(l=>l.river))];
+  for(const b of basins){
+    const ids=new Set(all.filter(l=>l.river===b).map(l=>l.id));
+    const ls=all.filter(l=>l.river===b&&!ids.has(l.id+"_FINAL")).sort((a,c)=>(c.date+c.flight).localeCompare(a.date+a.flight));   // newest flight wins overlaps
+    S.modes[b]=ls; for(const l of ls) S.modes[l.id]=[l];
+  }
+  return basins;
 }
 function fillFlights(){
-  const ls = layersFor($("basin").value), sel = $("flight"); sel.innerHTML="";
-  for (const l of ls){ const o=document.createElement("option"); o.value=l.id; o.textContent=l.id.replace(/_FINAL$/,"")+"  ("+l.date+")"; sel.appendChild(o); }
+  $("flight").innerHTML=`<option value="${S.basin}">All flights (basin mosaic)</option>`+[...S.modes[S.basin]].sort((a,c)=>a.id.localeCompare(c.id)).map(l=>`<option value="${l.id}">${l.id.replace(/_FINAL$/,"")}  (${l.date})</option>`).join("");
 }
-function chooseLayer(fit){
-  S.layer = S.cat.layers.find(l=>l.id===$("flight").value);
-  const r = RANGE_OVERRIDE[S.layer.id] || S.layer.range || [10,20];
-  S.vmin=r[0]; S.vmax=r[1]; $("vmin").value=S.vmin; $("vmax").value=S.vmax;
-  S.layerDefault = r.slice();
-  setBackground(); setThermal();
-  if (fit){ const b=S.layer.bounds; map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{left:320,top:30,right:30,bottom:30},duration:600}); }
-  $("status").textContent = S.layer.label || S.layer.id;
+function chooseMode(fit){
+  S.mode=$("flight").value; const ls=S.modes[S.mode];
+  if(S.mode!==S.basin){ S.defRange=(RANGE_OVERRIDE[S.mode]||ls[0].range||[10,20]).slice(); S.vmin=S.defRange[0]; S.vmax=S.defRange[1]; $("vmin").value=S.vmin; $("vmax").value=S.vmax; }
+  compCache.clear(); setBackground(); setThermal(); applyFilters();
+  if(fit){ const bb=[Math.min(...ls.map(l=>l.bounds[0])),Math.min(...ls.map(l=>l.bounds[1])),Math.max(...ls.map(l=>l.bounds[2])),Math.max(...ls.map(l=>l.bounds[3]))];
+    map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:{left:340,top:30,right:30,bottom:30},duration:600}); }
+  updateFlightOutlines();
+  $("status").textContent=S.mode===S.basin?`${S.basin}: ${ls.length} flights mosaicked (newest on top)`:S.mode;
 }
-function applyRange(){
-  const a=parseFloat($("vmin").value), b=parseFloat($("vmax").value);
-  if (isFinite(a)&&isFinite(b)&&b>a){ S.vmin=a; S.vmax=b; setThermal(); }
-}
+function applyRange(){ let a=parseFloat($("vmin").value), b=parseFloat($("vmax").value); if(isFinite(a)){ a=Math.max(0,Math.min(40,a)); $("vmin").value=a; } if(isFinite(b)){ b=Math.max(0,Math.min(40,b)); $("vmax").value=b; } if(isFinite(a)&&isFinite(b)&&b>a){ S.vmin=a; S.vmax=b; setThermal(); } }
+function rampDefaults(){ const v=S.ramp.startsWith("Vendor"); S.step=v; S.hidehi=false; S.grayhi=v; $("step").checked=v; $("hidehi").checked=false; $("grayhi").checked=v; }
 
-map.on("load", async ()=>{
-  S.cat = await (await fetch(`${R2}/catalog.json`)).json();
-  const basins = [...new Set(S.cat.layers.map(l=>l.river))];
-  $("basin").innerHTML = basins.map(b=>`<option>${b}</option>`).join("");
-  $("ramp").innerHTML = Object.keys(RAMPS).map(r=>`<option>${r}</option>`).join("");
-  $("presets").innerHTML = PRESETS.map(p=>`<button data-r="${p}">${p[0]} to ${p[1]}</button>`).join("");
-  $("basin").value = "Nisqually"; fillFlights(); chooseLayer(true);
+map.on("load",async()=>{
+  map.addLayer({id:"tir_anchor",type:"background",paint:{"background-opacity":0}});
+  map.addLayer({id:"tir_end",type:"background",paint:{"background-opacity":0}});
+  try{ S.cat=await (await fetch(`${R2}/catalog.json`)).json(); }catch(e){ $("status").textContent="catalog.json failed: "+e.message; return; }
+  const basins=buildModes();
+  const WRIA={"Puyallup":["WRIA 10","Puyallup-White",10],"Nisqually":["WRIA 11","Nisqually",11],"Chambers Creek":["WRIA 12","Chambers-Clover",12]};
+  basins.sort((x,y)=>((WRIA[x]||[0,0,99])[2])-((WRIA[y]||[0,0,99])[2]));
+  $("basin").innerHTML=basins.map(b=>WRIA[b]?`<option value="${b}">${WRIA[b][0]} - ${WRIA[b][1]}</option>`:`<option value="${b}">${b}</option>`).join("");
+  $("ramp").innerHTML=Object.keys(RAMPS).map(r=>`<option>${r}</option>`).join("");
+  $("presets").innerHTML=PRESETS.map(p=>`<button data-r="${p}">${p[0]} to ${p[1]}</button>`).join("")+`<button id="reset">Flight default</button>`;
+  const H=new URLSearchParams(location.hash.slice(1)), hf=H.get("f");
+  S.basin=basins.includes(H.get("b"))?H.get("b"):"Nisqually"; $("basin").value=S.basin; fillFlights();
+  $("flight").value=(hf&&S.modes[hf])?hf:S.basin; if(!$("flight").value) $("flight").value=S.basin;
+  if(RAMPS[H.get("r")]) S.ramp=H.get("r");
+  if(H.get("min")&&H.get("max")){ S.vmin=+H.get("min"); S.vmax=+H.get("max"); }
+  $("vmin").value=S.vmin; $("vmax").value=S.vmax; $("ramp").value=S.ramp; rampDefaults();
+  S.lut=makeLUT(); $("buf").value=S.buf; $("bufv").textContent=S.buf; $("corr").checked=S.corr; $("seepthr").value=S.seepThr; $("seepv").textContent=S.seepThr; $("feather").checked=S.feather; $("featherw").value=S.featherW; $("seepw").value=S.seepW; $("seepwv").textContent=S.seepW;
+  await initVectors(); wire();
+  chooseMode(!H.get("v"));
+  if(H.get("min")&&H.get("max")&&S.mode!==S.basin){ S.vmin=+H.get("min"); S.vmax=+H.get("max"); $("vmin").value=S.vmin; $("vmax").value=S.vmax; setThermal(); }
+  if(H.get("v")){ const [la,lo,z]=H.get("v").split(",").map(Number); if(isFinite(la)&&isFinite(lo)) map.jumpTo({center:[lo,la],zoom:z||12}); }
+  if(H.get("s")==="1"){ $("swipe").checked=true; setSwipe(true); }
 
-  $("basin").onchange = ()=>{ fillFlights(); chooseLayer(true); };
-  $("flight").onchange = ()=>chooseLayer(true);
-  $("ramp").onchange = e=>{ S.ramp=e.target.value; setThermal(); };
-  $("rev").onchange = e=>{ S.rev=e.target.checked; setThermal(); };
-  $("vmin").onchange = $("vmax").onchange = applyRange;
-  $("presets").onclick = e=>{ const r=e.target.dataset.r; if(!r) return; const [a,b]=r.split(",").map(Number); $("vmin").value=a; $("vmax").value=b; applyRange(); };
-  $("reset").onclick = ()=>{ $("vmin").value=S.layerDefault[0]; $("vmax").value=S.layerDefault[1]; applyRange(); };
-  $("opac").oninput = e=>{ if(map.getLayer("tir")) map.setPaintProperty("tir","raster-opacity",+e.target.value); };
-  $("bg").onchange = setBackground;
+  $("basin").onchange=()=>{ S.basin=$("basin").value; fillFlights(); $("flight").value=S.basin; chooseMode(true); };
+  $("flight").onchange=()=>chooseMode(true);
+  $("ramp").onchange=e=>{ S.ramp=e.target.value; rampDefaults(); setThermal(); };
+  for(const k of ["rev","step","hidehi","grayhi"]) $(k).onchange=e=>{ S[k]=e.target.checked; setThermal(); };
+  $("vmin").onchange=$("vmax").onchange=applyRange;
+  $("qs_def").onclick=()=>$("reset").click();
+  $("qs_seep").onclick=()=>{ $("l_seep").checked=true; $("l_seep").dispatchEvent(new Event("change")); };
+  $("qs_reset").onclick=()=>{ $("ramp").value=OWN; $("ramp").dispatchEvent(new Event("change")); for(const [i,v] of [["rev",false],["step",true],["hidehi",false],["grayhi",true]]){ if($(i).checked!==v){ $(i).checked=v; $(i).dispatchEvent(new Event("change")); } } $("reset").click(); };
+  $("presets").onclick=e=>{ if(e.target.id==="reset"){ $("vmin").value=S.defRange[0]; $("vmax").value=S.defRange[1]; applyRange(); return; }
+    const r=e.target.dataset.r; if(!r) return; const [a,b]=r.split(",").map(Number); $("vmin").value=a; $("vmax").value=b; applyRange(); };
+  $("feather").onchange=e=>{ S.feather=e.target.checked; $("featherbox").style.display=S.feather?"block":"none"; setThermal(); };
+  let fT=0; $("featherw").oninput=e=>{ S.featherW=+e.target.value; $("featherv").textContent=S.featherW; clearTimeout(fT); fT=setTimeout(()=>{ if(S.feather) setThermal(); },250); };
+  $("opac").oninput=e=>map.setPaintProperty("tir","raster-opacity",+e.target.value);
+  $("corr").onchange=e=>{ S.corr=e.target.checked; setThermal(); };
+  $("buf").oninput=e=>{ $("bufv").textContent=e.target.value; };
+  $("buf").onchange=e=>{ S.buf=+e.target.value; setThermal(); };
+  for(const c of ["l_cl","l_ltp","l_stf","l_log"]) $(c).onchange=applyFilters;
+  $("bg").onchange=setBackground;
+  $("profx").onclick=()=>{ const c=$("profcard"); c.classList.toggle("min"); $("profx").innerHTML=c.classList.contains("min")?"+":"&minus;"; }; wireProfile(); wireReach(); $("l_fl").onchange=updateFlightOutlines;
+  $("flleg").onclick=e=>{ const r=e.target.closest(".flrow"); if(!r) return; const l=S.cat.layers.find(x=>x.id===r.dataset.id); if(l) map.fitBounds([[l.bounds[0],l.bounds[1]],[l.bounds[2],l.bounds[3]]],{padding:{left:340,top:30,right:30,bottom:30}}); };
+  $("swipe").onchange=e=>setSwipe(e.target.checked);
+  $("autostat").onchange=scheduleStats;
+  $("l_seep").onchange=setSeep; $("seepthr").oninput=e=>{ $("seepv").textContent=e.target.value; };
+  $("seepw").oninput=e=>{ $("seepwv").textContent=e.target.value; }; $("seepw").onchange=e=>{ S.seepW=+e.target.value; setSeep(); };
+  $("seepthr").onchange=e=>{ S.seepThr=+e.target.value; setSeep(); };
+  const waterChg=()=>{ S.waterOnly=$("wonly").checked; S.waterMax=parseFloat($("wmax").value)||24; refCache.clear(); setSeep(); setExt(); runStats(false); };
+  $("wonly").onchange=$("wmax").onchange=waterChg;
+  $("statview").onclick=()=>runStats(false); $("statbasin").onclick=()=>runStats(true);
+  map.on("moveend",scheduleStats); map.on("moveend",writeHash);
 });
 
-// click to read temperature (finest resolution pixel)
-map.on("click", async e=>{
-  if (!S.layer) return;
+// click: temperature plus context (flight, habitat class, reach comparison, nearby features)
+let pickMk=null;
+const mDist=(lon1,lat1,lon2,lat2)=>{ const k=Math.PI/180, dx=(lon2-lon1)*k*Math.cos((lat1+lat2)/2*k)*6371000, dy=(lat2-lat1)*k*6371000; return Math.hypot(dx,dy); };
+function nearestOf(list,lon,lat,maxM){ let best=null,bd=maxM; for(const f of list){ const c=f.geometry.coordinates, d=mDist(lon,lat,c[0],c[1]); if(d<bd){ bd=d; best=f; } } return best?{f:best,d:bd}:null; }
+function nearestStream(X,Y){ let bd=1e12,nm=""; for(const L of S.cl||[]){ const bb=L.bb; if(X<bb[0]-2000||X>bb[2]+2000||Y<bb[1]-2000||Y>bb[3]+2000) continue; const c=L.c;
+  for(let i=0;i<c.length-2;i+=2){ const ax=c[i],ay=c[i+1],bx=c[i+2]-ax,by=c[i+3]-ay, l2=bx*bx+by*by||1, t=Math.max(0,Math.min(1,((X-ax)*bx+(Y-ay)*by)/l2)), d=Math.hypot(X-ax-t*bx,Y-ay-t*by); if(d<bd){ bd=d; nm=L.name; } } }
+  return bd<1e11?{d:bd,name:nm}:null; }
+map.on("click",async e=>{
+  if(!S.cat) return;
+  const vis=["ltp","stf","log"].filter(i=>map.getLayer(i)&&map.getLayoutProperty(i,"visibility")!=="none");
+  if(vis.length&&map.queryRenderedFeatures(e.point,{layers:vis}).length) return;
+  const ro=$("readout"), lon=e.lngLat.lng, lat=e.lngLat.lat;
   try{
-    const imgs = await getTiff(S.layer.file), im = imgs[0];
-    const X = lon2x(e.lngLat.lng), Y = lat2y(e.lngLat.lat);
-    const px = Math.floor((X-im.org[0])/im.res), py = Math.floor((im.org[1]-Y)/im.res);
-    if (px<0||py<0||px>=im.w||py>=im.h){ $("tval").textContent="outside"; return; }
-    const r = await im.im.readRasters({window:[px,py,px+1,py+1], samples:[0]});
-    const v = r[0][0];
-    $("tval").textContent = v ? (v/10).toFixed(1)+" C  ("+(v/10*9/5+32).toFixed(1)+" F)" : "no data";
-  }catch(err){ $("tval").textContent="error"; console.warn(err); }
+    const X=lon2x(lon), Y=lat2y(lat);
+    let hit=null;
+    for(const l of S.modes[S.mode]){
+      const b=l.bounds; if(lon<b[0]||lon>b[2]||lat<b[1]||lat>b[3]) continue;
+      const im=(await getTiff(l.file))[0], px=Math.floor((X-im.org[0])/im.res), py=Math.floor((im.org[1]-Y)/im.res);
+      if(px<0||py<0||px>=im.w||py>=im.h) continue;
+      const r=4, x0=Math.max(0,px-r), y0=Math.max(0,py-r), x1=Math.min(im.w,px+r+1), y1=Math.min(im.h,py+r+1);
+      const win=(await im.im.readRasters({window:[x0,y0,x1,y1],samples:[0]}))[0], v=win[(py-y0)*(x1-x0)+(px-x0)];
+      if(v){ let n=0,sum=0,mn=1e9,mx=0; for(const w of win){ if(!w||w>waterCap()) continue; n++; sum+=w; if(w<mn)mn=w; if(w>mx)mx=w; } hit={l,v,n,mean:n?sum/n/10:v/10,mn:n?mn/10:v/10,mx:n?mx/10:v/10,span:(x1-x0)*im.res*0.3048}; break; }
+    }
+    if(pickMk) pickMk.remove();
+    pickMk=new maplibregl.Marker({color:"#ffffff",scale:0.6}).setLngLat([lon,lat]).addTo(map);
+    if(!hit){ ro.innerHTML=`No thermal data here<br><span class="sub">${lat.toFixed(5)}, ${lon.toFixed(5)}</span>`; return; }
+    const t=hit.v/10, ids=new Set(S.modes[S.mode].map(l=>norm(l.id)));
+    let main=[], more=[], gauges="";
+    more.push(["Flight",`${hit.l.id.replace(/_FINAL$/,"")} (${hit.l.date})`]);
+    more.push(["Surrounding "+Math.round(hit.span)+" m",`${hit.mean.toFixed(1)} C avg, ${hit.mn.toFixed(1)} to ${hit.mx.toFixed(1)}`]);
+    const ns=nearestStream(X,Y); if(ns){ const dm=ns.d*Math.cos(lat*Math.PI/180); more.push(["Nearest stream",`${ns.name||"unnamed"}, ${dm.toFixed(0)} m away`]); }
+    const ltp=(S.vec.ltp||[]).filter(f=>ids.has(f.properties.rk)), nl=nearestOf(ltp,lon,lat,400);
+    if(nl){ const p=nl.f.properties, loc=ltp.filter(f=>f.properties.rk===p.rk&&f.properties.GNIS_NAME===p.GNIS_NAME&&Math.abs(f.properties.Rvr_mile-p.Rvr_mile)<=0.5).map(f=>+f.properties.Median).sort((a,c)=>a-c), lm=loc[Math.floor(loc.length/2)], d=t-lm;
+      main.push(["Location",`${p.GNIS_NAME}, mile ${(+p.Rvr_mile).toFixed(2)}`]); profFocusAt(p.GNIS_NAME,+p.Rvr_mile);
+      gauges+=gauge("Local reach",d,lm); }
+    if(S.lastCounts&&S.lastTotal){ let c=0; for(let k=0;k<Math.round(t*10)&&k<S.lastCounts.length;k++) c+=S.lastCounts[k]; more.push(["Rank in view",`warmer than ${(c/S.lastTotal*100).toFixed(0)}% of cells`]); }
+    const near=[...(S.vec.stf||[]).filter(f=>ids.has(f.properties.rk)).map(f=>[f,"STF"]),...(S.vec.lg||[]).filter(f=>ids.has(f.properties.rk)).map(f=>[f,"Logger"])];
+    let nb=null,nd=60; for(const [f,k] of near){ const c=f.geometry.coordinates, d=mDist(lon,lat,c[0],c[1]); if(d<nd){ nd=d; nb={f,k}; } }
+    if(nb){ const p=nb.f.properties; main.push(["Nearby",nb.k==="STF"?`${p.cat}, ${nd.toFixed(0)} m, ${f1(p.Median)} C`:`${p.name} logger, ${nd.toFixed(0)} m, ${f1(p.Tw_C)} C`]); }
+    if(S.waterOnly&&t>S.waterMax) main.unshift(["Note","Warmer than the water ceiling, likely bank or gravel"]);
+    { const sm=sysMedian(); if(sm!=null) gauges+=gauge("System baseline",t-sm,sm); }
+    more.push(["Coordinates",`${lat.toFixed(5)}, ${lon.toFixed(5)}`]);
+    const tr=r=>`<tr><td style="color:#8d9aa6;white-space:nowrap;vertical-align:top">${r[0]}</td><td style="text-align:right">${r[1]}</td></tr>`;
+    ro.innerHTML=`<b>${t.toFixed(1)} C</b> <span style="color:#8d9aa6">(${(t*9/5+32).toFixed(1)} F)</span> <span class="sub" style="margin-left:4px">${hit.l.date}</span>`+
+      `<table class="st" style="margin-top:6px">${main.map(tr).join("")}</table>`+gauges+
+      `<details style="margin-top:6px"><summary style="cursor:pointer;color:#8d9aa6;font-size:11px">More details</summary><table class="st">${more.map(tr).join("")}</table></details>`;
+  }catch(err){ ro.textContent="Could not read temperature"; console.warn(err); }
 });
+
+// ---------------- polish: collapsible sections, panel hide, loading bar, help, share link ----------------
+(function(){
+  const brc=document.createElement("div"); brc.id="brc"; const lg=document.createElement("div"); lg.id="legend";
+  lg.innerHTML='<div class="kl" style="font-weight:600;color:#e6ebef">Temperature (C)</div>'; lg.appendChild($("bar")); lg.appendChild($("barlab")); lg.appendChild($("barnote"));
+  brc.appendChild($("readout")); brc.appendChild(lg); document.body.appendChild(brc);
+  const panel=$("panel"), kids=[...panel.children];
+  const TAB={"Color":"Display","Cold seeps":"Seeps","Statistics":"Stats","Layers":"Layers","Water corridor":"Layers"}, names=["Display","Seeps","Stats","Layers"], panes={};
+  const nav=document.createElement("div"); nav.id="tabs"; panel.insertBefore(nav,panel.firstChild);
+  for(const n of names){ const b=document.createElement("button"); b.textContent=n; b.dataset.t=n; nav.appendChild(b); const p=document.createElement("div"); p.className="pane"; panes[n]=p; panel.insertBefore(p,$("status")); }
+  let cur=null;
+  for(const el of kids){
+    if(el.tagName==="H2"){ const n=el.textContent.trim(); cur=panes[TAB[n]]; if(n==="Water corridor") cur.appendChild(el); else el.remove(); }
+    else if(cur && el.id!=="status") cur.appendChild(el);
+  }
+  const showTab=n=>{ names.forEach(k=>{ panes[k].classList.toggle("on",k===n); }); nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===n)); try{ localStorage.setItem("tirTab",n); }catch(e){} };
+  nav.onclick=e=>{ const b=e.target.closest("button"); if(b) showTab(b.dataset.t); };
+  let t0="Display"; try{ t0=localStorage.getItem("tirTab")||"Display"; }catch(e){} showTab(names.includes(t0)?t0:"Display");
+  $("ctl").onclick=()=>{ const on=panel.style.display==="none"; panel.style.display=on?"block":"none"; $("ctl").classList.toggle("on",on); };
+  const syncSw=()=>$("swipebtn").classList.toggle("on",$("swipe").checked);
+  $("swipebtn").onclick=()=>{ $("swipe").checked=!$("swipe").checked; $("swipe").dispatchEvent(new Event("change")); syncSw(); };
+  $("swipe").addEventListener("change",syncSw); setTimeout(syncSw,800);
+  $("profbtn").onclick=()=>{ const c=$("profcard"); c.classList.toggle("show"); $("profbtn").classList.toggle("on",c.classList.contains("show")); if(c.classList.contains("show")) drawProfile(); };
+  $("profx").onclick=()=>{ $("profcard").classList.remove("show"); $("profbtn").classList.remove("on"); };
+  $("help").onclick=()=>$("about").style.display="flex"; $("aboutclose").onclick=()=>$("about").style.display="none";
+  $("about").onclick=e=>{ if(e.target.id==="about") $("about").style.display="none"; };
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("about").style.display="none"; });
+  $("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(location.href); $("copy").textContent="Copied"; setTimeout(()=>$("copy").textContent="Link",1500); }catch(e){ prompt("Copy this link",location.href); } };
+  map.on("dataloading",()=>$("loading").style.display="block"); map.on("idle",()=>$("loading").style.display="none");
+})();
 </script>
 </body>
 </html>
