@@ -262,12 +262,21 @@ const ORTHO = {
 const YEARTXT={"2024":"Pierce County TIR, Aug to Sep 2024","2019":"Puyallup basin TIR, Jul to Aug 2019"};
 const RANGE_OVERRIDE = { "20240808A_Mashel":[12,20], "20240904A_Carbon_gap_fill_c":[12,20] };
 const PRESETS = [[8,16],[12,20],[8,20],[13,20],[4,24]];
-const FILES = {
-  centerlines:["centerlines_all.geojson"],
-  ltp:["ltp_all_LTP_Puyallup_White_Carbon_2024.geojson","ltp_all_LTP_Nisqually_River_2024_528ft_15ft.geojson","ltp_all_LTP_Chambers_Creek_2024_132ft_10ft.geojson"],
-  stf:["stf_all_STF_Puyallup_White_Carbon_2024.geojson","stf_all_STF_Nisqually_2024.geojson","stf_all_STF_Chambers_2024.geojson"],
-  loggers:["loggers_all_acc_NV5_loggers_for_Puyallup_White_Carbon.geojson","loggers_all_acc_NV5_loggers_for_Nisqually.geojson","loggers_all_acc_NV5_loggers_for_Chambers.geojson","loggers_all_acc_Client_loggers_for_upper_Puyallup.geojson"]
+const FILES = {   // tried in order: vector/<year>/ first, then the old flat vector/ (2024 only)
+  "2024":{
+    centerlines:["centerlines_all.geojson"],
+    ltp:["ltp_all_LTP_Puyallup_White_Carbon_2024.geojson","ltp_all_LTP_Nisqually_River_2024_528ft_15ft.geojson","ltp_all_LTP_Chambers_Creek_2024_132ft_10ft.geojson"],
+    stf:["stf_all_STF_Puyallup_White_Carbon_2024.geojson","stf_all_STF_Nisqually_2024.geojson","stf_all_STF_Chambers_2024.geojson"],
+    loggers:["loggers_all_acc_NV5_loggers_for_Puyallup_White_Carbon.geojson","loggers_all_acc_NV5_loggers_for_Nisqually.geojson","loggers_all_acc_NV5_loggers_for_Chambers.geojson","loggers_all_acc_Client_loggers_for_upper_Puyallup.geojson"]
+  },
+  "2019":{
+    centerlines:["centerlines_2019.geojson"],
+    ltp:["ltp_2019_LTP_Puyallup_R_FINAL.geojson","ltp_2019_LTP_SPC.geojson"],
+    stf:["stf_2019.geojson"],
+    loggers:["loggers_2019.geojson"]
+  }
 };
+const VECDIRS = y => y==="2024" ? [VEC+"2024/",VEC] : [VEC+y+"/"];
 const STF_COL = {"Spring / groundwater":"#00e5ff","Hyporheic":"#7c4dff","Side channel":"#43a047","Tributary / inflow":"#ffb300","Warm inflow":"#ff1744","Other":"#cfd8dc"};
 
 // ---------------- color ramps ----------------
@@ -771,8 +780,10 @@ function drawBar(){
 }
 
 // ---------------- vector layers ----------------
-async function loadGeo(list){
-  const out=[]; for(const f of list){ try{ const r=await fetch(VEC+f); if(!r.ok) throw new Error(r.status); out.push(...(await r.json()).features); }catch(e){ console.warn("missing",f,e); $("status").textContent="Could not load "+VEC+f; } }
+async function loadGeo(list,dirs){
+  const out=[]; for(const f of list){ let ok=false;
+    for(const d of dirs){ try{ const r=await fetch(d+f); if(!r.ok) continue; out.push(...(await r.json()).features); ok=true; break; }catch(e){} }
+    if(!ok){ console.warn("missing",f); $("status").textContent="Could not load "+dirs[0]+f; } }
   return out;
 }
 const isNull=v=>v===null||v===undefined||Math.abs(v)>1e6;
@@ -785,30 +796,59 @@ function stfCat(f){
   if(/tributary|incoming|inflow|enters|stream|snowmelt|creek|river/.test(t)) return "Tributary / inflow";
   return "Other";
 }
-async function initVectors(){
-  const cl=await loadGeo(FILES.centerlines);
-  S.cl=[]; for(const f of cl){ const g=f.geometry; const lines=g.type==="LineString"?[g.coordinates]:g.coordinates;
+const vecCache={};
+const NUM=v=>{ const x=parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isFinite(x)?x:null; };
+const near2=(arr,lon,lat,maxm)=>{ let best=null,bd=maxm*maxm; const k=111320*Math.cos(lat*Math.PI/180); for(const f of arr){ const c=f.geometry.coordinates, dx=(c[0]-lon)*k, dy=(c[1]-lat)*111320, d=dx*dx+dy*dy; if(d<bd){ bd=d; best=f; } } return best; };
+async function loadYearVec(y){
+  if(vecCache[y]) return vecCache[y];
+  const F=FILES[y], D=VECDIRS(y), is19=y==="2019";
+  const cl=await loadGeo(F.centerlines,D);
+  let ltp=await loadGeo(F.ltp,D), stf=await loadGeo(F.stf,D), lg=await loadGeo(F.loggers,D);
+  if(is19){
+    const n19=s=>norm(String(s||"").replace(/^(sfs|ltp)_/i,"").replace(/_(refined|additional_points)$/i,""));
+    for(const f of ltp){ const p=f.properties; p.Median=p.Mean; p.GNIS_NAME=p.Strm_Name; p.Raster=p.Mosaic; p.rk=n19(p.Mosaic); }
+    for(const f of ltp){ const p=f.properties; if(/Refined|Additional/i.test(p.Mosaic||"")) p.rk="190729f1_south_prairie_basin"; }   // South Prairie Creek file: all one flight
+    for(const f of stf){ const p=f.properties; p.Median=p.Mean; p.Raster=p.Pnt_Src; p.rk=n19(p.Pnt_Src); p.cat=stfCat(p); p.col=STF_COL[p.cat]; }
+    for(const f of lg){ const p=f.properties; p.Strm_Name=p.Stream_Nam; p.name=p.Thermograp; p.Tw_C=(/(-?\d+\.?\d*)\s*C\b/.exec(p.Additional||"")||[])[1]; p.Tw_C=p.Tw_C==null?null:+p.Tw_C;
+      p.date_time=p.Deployment?new Date(p.Deployment).toISOString().slice(0,10):""; p.bad=p.Tw_C>30?1:0;
+      const n=near2(ltp,f.geometry.coordinates[0],f.geometry.coordinates[1],300); p.rk=n?n.properties.rk:""; p.Median=n?n.properties.Median:null;
+      p.diff_C=(p.Tw_C!=null&&p.Median!=null)?p.Tw_C-p.Median:null; }
+    ltp=ltp.filter(f=>!isNull(f.properties.Median));
+  }else{
+    ltp=ltp.filter(f=>!isNull(f.properties.Median));
+    for(const f of ltp){ const p=f.properties; p.rk=norm(p.Raster||"20240807A_Chambers"); }
+    for(const f of stf){ const p=f.properties; p.rk=norm(p.Raster); p.cat=stfCat(p); p.col=STF_COL[p.cat]; }
+    for(const f of lg){ const p=f.properties; p.rk=norm(p.Raster); if(p.diff_C==null&&p.Tw_C!=null&&p.Median!=null) p.diff_C=p.Tw_C-p.Median;
+      p.name=p.Name||p.Station_ID; p.bad=p.Tw_C>30?1:0; }
+  }
+  return vecCache[y]={cl,ltp,stf,lg};
+}
+function lineIndex(cl){
+  const out=[]; for(const f of cl){ const g=f.geometry; const lines=g.type==="LineString"?[g.coordinates]:g.coordinates;
     for(const ln of lines){ const c=new Float64Array(ln.length*2); let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;
       ln.forEach((p,i)=>{ const X=lon2x(p[0]),Y=lat2y(p[1]); c[i*2]=X; c[i*2+1]=Y; if(X<x0)x0=X; if(X>x1)x1=X; if(Y<y0)y0=Y; if(Y>y1)y1=Y; });
-      S.cl.push({c,bb:[x0,y0,x1,y1],name:f.properties.Name||""}); } }
+      out.push({c,bb:[x0,y0,x1,y1],name:f.properties.Name||""}); } }
+  return out;
+}
+async function initVectors(){ await showVectors(S.year,true); }
+async function showVectors(y,first){
+  const v=await loadYearVec(y); if(y!==S.year&&!first) return;
+  const {cl,ltp,stf,lg}=v;
+  maskCache.clear(); S.cl=lineIndex(cl);
   if(!S.cl.length){ S.cl=null; S.corr=false; $("corr").checked=false; $("status").textContent="No centerlines found, corridor mask is off."; }
-  map.addSource("cl",{type:"geojson",data:{type:"FeatureCollection",features:cl}});
-  map.addLayer({id:"cl",type:"line",source:"cl",paint:{"line-color":"#ffffff","line-width":1,"line-opacity":0.55}});
-  const ltp=(await loadGeo(FILES.ltp)).filter(f=>!isNull(f.properties.Median));
-  for(const f of ltp){ const p=f.properties; p.rk=norm(p.Raster||"20240807A_Chambers"); }
-  map.addSource("ltp",{type:"geojson",data:{type:"FeatureCollection",features:ltp}});
-  map.addLayer({id:"ltp",type:"circle",source:"ltp",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,1.5,14,4,18,6],"circle-color":"#fff","circle-stroke-width":0.5,"circle-stroke-color":"#000"}});
-  const stf=await loadGeo(FILES.stf);
-  for(const f of stf){ const p=f.properties; p.rk=norm(p.Raster); p.cat=stfCat(p); p.col=STF_COL[p.cat]; }
-  map.addSource("stf",{type:"geojson",data:{type:"FeatureCollection",features:stf}});
-  map.addLayer({id:"stf",type:"circle",source:"stf",paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,3,14,6,18,9],"circle-color":["get","col"],"circle-stroke-width":1.5,"circle-stroke-color":"#fff"}});
-  const lg=await loadGeo(FILES.loggers);
-  for(const f of lg){ const p=f.properties; p.rk=norm(p.Raster); if(p.diff_C==null&&p.Tw_C!=null&&p.Median!=null) p.diff_C=p.Tw_C-p.Median;
-    p.name=p.Name||p.Station_ID; p.bad=p.Tw_C>30?1:0; }
-  map.addSource("log",{type:"geojson",data:{type:"FeatureCollection",features:lg}});
-  map.addLayer({id:"log",type:"circle",source:"log",paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,4,14,7,18,10],"circle-color":["case",["==",["get","bad"],1],"#9e9e9e","#ffeb3b"],"circle-stroke-width":2,"circle-stroke-color":"#000"}});
-  $("stfleg").innerHTML=Object.entries(STF_COL).map(([k,c])=>`<span style="margin-right:8px;white-space:nowrap"><span class="sw" style="background:${c}"></span> ${k}</span>`).join("");
-  S.vec={cl,ltp,stf,lg}; applyFilters(); recolorLTP();
+  const fc=a=>({type:"FeatureCollection",features:a});
+  if(first){
+    map.addSource("cl",{type:"geojson",data:fc(cl)});
+    map.addLayer({id:"cl",type:"line",source:"cl",paint:{"line-color":"#ffffff","line-width":1,"line-opacity":0.55}});
+    map.addSource("ltp",{type:"geojson",data:fc(ltp)});
+    map.addLayer({id:"ltp",type:"circle",source:"ltp",layout:{visibility:"none"},paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,1.5,14,4,18,6],"circle-color":"#fff","circle-stroke-width":0.5,"circle-stroke-color":"#000"}});
+    map.addSource("stf",{type:"geojson",data:fc(stf)});
+    map.addLayer({id:"stf",type:"circle",source:"stf",paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,3,14,6,18,9],"circle-color":["get","col"],"circle-stroke-width":1.5,"circle-stroke-color":"#fff"}});
+    map.addSource("log",{type:"geojson",data:fc(lg)});
+    map.addLayer({id:"log",type:"circle",source:"log",paint:{"circle-radius":["interpolate",["linear"],["zoom"],9,4,14,7,18,10],"circle-color":["case",["==",["get","bad"],1],"#9e9e9e","#ffeb3b"],"circle-stroke-width":2,"circle-stroke-color":"#000"}});
+    $("stfleg").innerHTML=Object.entries(STF_COL).map(([k,c])=>`<span style="margin-right:8px;white-space:nowrap"><span class="sw" style="background:${c}"></span> ${k}</span>`).join("");
+  }else{ map.getSource("cl").setData(fc(cl)); map.getSource("ltp").setData(fc(ltp)); map.getSource("stf").setData(fc(stf)); map.getSource("log").setData(fc(lg)); }
+  S.vec={cl,ltp,stf,lg}; applyFilters(); recolorLTP(); if(S.mode&&S.mode!==S.basin) $("status").textContent=S.mode+vecCounts();
 }
 function recolorLTP(){
   if(!map.getLayer("ltp")) return;
@@ -933,7 +973,11 @@ function chooseMode(fit){
   if(fit){ const bb=[Math.min(...ls.map(l=>l.bounds[0])),Math.min(...ls.map(l=>l.bounds[1])),Math.max(...ls.map(l=>l.bounds[2])),Math.max(...ls.map(l=>l.bounds[3]))];
     map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:{left:340,top:30,right:30,bottom:30},duration:600}); }
   updateFlightOutlines();
-  $("status").textContent=S.mode===S.basin?`${S.basin}: ${ls.length} flights mosaicked (newest on top)`:S.mode;
+  $("status").textContent=S.mode===S.basin?`${S.basin}: ${ls.length} flights mosaicked (newest on top)`:S.mode+vecCounts();
+}
+function vecCounts(){
+  if(!S.vec||S.mode===S.basin) return ""; const k=norm(S.mode), c=a=>(a||[]).filter(f=>f.properties.rk===k).length;
+  return `  |  ${S.year} points: LTP ${c(S.vec.ltp)}, STF ${c(S.vec.stf)}, loggers ${c(S.vec.lg)}`;
 }
 function applyRange(){ let a=parseFloat($("vmin").value), b=parseFloat($("vmax").value); if(isFinite(a)){ a=Math.max(0,Math.min(40,a)); $("vmin").value=a; } if(isFinite(b)){ b=Math.max(0,Math.min(40,b)); $("vmax").value=b; } if(isFinite(a)&&isFinite(b)&&b>a){ S.vmin=a; S.vmax=b; if(S.waterOnly&&(S.lockC||b>S.waterMax)){ S.waterMax=b; $("wmax").value=b; refCache.clear(); } setThermal(); } }
 function rampDefaults(){ const v=S.ramp.startsWith("Vendor"); S.step=v; S.hidehi=false; S.grayhi=true; $("step").checked=v; $("hidehi").checked=false; $("grayhi").checked=true; }
@@ -947,7 +991,7 @@ function fillBasins(){
 function setYear(y){
   if(!S.catAll[y]||y===S.year) return; S.year=y; S.cat={layers:S.catAll[y]}; S.modes={}; compCache.clear(); S.ver++;
   $("ttlsub").textContent=YEARTXT[y]||"Pierce County TIR"; fillCmp();
-  const basins=fillBasins(), keep=S.basin; S.basin=basins.includes(keep)?keep:basins[0]; $("basin").value=S.basin; fillFlights(); $("flight").value=S.basin; chooseMode(true); }
+  const basins=fillBasins(), keep=S.basin; S.basin=basins.includes(keep)?keep:basins[0]; $("basin").value=S.basin; fillFlights(); $("flight").value=S.basin; showVectors(y).then(()=>chooseMode(true)); }
 map.on("load",async()=>{
   map.addLayer({id:"tir_anchor",type:"background",paint:{"background-opacity":0}});
   map.addLayer({id:"tir_end",type:"background",paint:{"background-opacity":0}});
