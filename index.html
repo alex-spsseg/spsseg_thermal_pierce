@@ -58,6 +58,18 @@
   @keyframes ld { from{background-position:-40% 0} to{background-position:140% 0} }
   #about { position:absolute; inset:0; z-index:20; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; }
   #about > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 22px; max-width:560px; max-height:80%; overflow:auto; }
+  #about .hchips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; } #about .hchips button { border-radius:16px; padding:5px 12px; font-size:12.5px; } #about .hchips button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  #about .sw2 { display:inline-flex; align-items:center; gap:6px; margin:3px 4px 3px 0; padding:3px 8px 3px 4px; border:1px solid var(--line); border-radius:14px; font-size:12px; color:#dfe6ec; cursor:pointer; background:none; } #about .sw2:hover { border-color:var(--acc); } #about .sw2 i { display:inline-block; width:44px; height:12px; border-radius:6px; } #about .sw2.on { border-color:var(--acc); background:#0c4a5e; }
+  #about .rsearch { width:100%; margin:4px 0 8px; } #about details { margin:6px 0; } #about summary { cursor:pointer; font-size:12.5px; font-weight:600; color:#dfe6ec; padding:4px 0; }
+  #about .rgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; margin-top:6px; }
+  #about .rr { text-align:left; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:none; color:#dfe6ec; font-size:12px; display:block; width:100%; } #about .rr:hover { border-color:var(--acc); } #about .rr.on { border-color:var(--acc); background:#0c4a5e; }
+  #about .rr b { display:block; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #about .rr small { color:#8d9aa6; font-size:11px; } #about .rr i { display:block; height:12px; border-radius:6px; margin-top:5px; }
+  .exb { background:#11181f; border:1px solid var(--line); border-radius:8px; padding:8px; margin:6px 0 10px; font-size:12px; color:#dfe6ec; } .exb small { color:#8d9aa6; font-size:11px; display:block; margin-top:4px; }
+  #tex { margin:0 0 10px; }
+  #tourshade { position:fixed; z-index:40; border-radius:10px; box-shadow:0 0 0 9999px rgba(8,14,20,.62); border:2px solid var(--acc); pointer-events:none; display:none; transition:all .25s; }
+  #tourcard { position:fixed; z-index:41; width:290px; background:var(--panel); border:1px solid var(--acc); border-radius:12px; padding:12px 14px; display:none; box-shadow:0 8px 28px rgba(0,0,0,.5); }
+  #tourcard h4 { margin:0 0 4px; font-size:14px; } #tourcard p { margin:0 0 10px; font-size:12.5px; color:#c5ced6; line-height:1.5; } #tourcard .tn { display:flex; align-items:center; gap:6px; } #tourcard .tn span { flex:1; font-size:11px; color:#8d9aa6; } #tourcard button { padding:4px 10px; }
+  #about .hgo { margin-top:8px; }
   #about h3 { margin:12px 0 4px; font-size:13px; } #about p, #about li { color:#c5ced6; font-size:12.5px; }
   @media (max-width:700px){ #panel { width:calc(100% - 20px); max-height:55%; } #brc { left:10px; width:auto; } }
   #chg { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:6; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:11px; text-align:center; display:none; } #chg > div:not(#chgbar) { display:inline-block; vertical-align:middle; } #chg small { display:block; color:var(--mut); margin-top:3px; }
@@ -73,8 +85,11 @@
   #top { position:absolute; top:0; left:0; right:0; height:52px; background:#fff; border-bottom:3px solid var(--teal); display:flex; align-items:center; gap:14px; padding:0 14px; z-index:8; color:var(--navy); box-shadow:0 2px 10px rgba(0,0,0,.35); }
   #logo { height:40px; display:block; } #ttl { display:flex; flex-direction:column; line-height:1.15; padding-left:14px; border-left:1px solid #d5dee8; } #ttl b { font-size:15px; } #ttl span { font-size:11px; color:#5b6b7a; }
   .pick { display:flex; align-items:center; gap:6px; font-size:10.5px; color:#5b6b7a; text-transform:uppercase; letter-spacing:.05em; } .grow { flex:1; }
+  #top select option:disabled { color:#9aa7b4; }
   #top select { width:auto; max-width:250px; background:#f2f6fa; color:#12306f; border:1px solid #c9d6e2; font-size:13px; padding:5px 8px; text-transform:none; letter-spacing:0; }
   .tb { background:#fff; color:var(--navy); border:1px solid #c9d6e2; font-weight:600; } .tb:hover { border-color:var(--teal); color:var(--teal); } .tb.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  #picks { display:flex; align-items:center; gap:0; background:#f2f6fa; border:1px solid #d5dfe9; border-radius:10px; padding:3px 4px; } #picks .pick { padding:0 8px; } #picks .pick + .pick { border-left:1px solid #d5dfe9; } #picks select { background:transparent; border:0; font-weight:600; padding:4px 2px; }
+  .tgrp { display:flex; align-items:center; background:#f2f6fa; border:1px solid #d5dfe9; border-radius:10px; padding:3px; gap:2px; } .tgrp .tb { border:0; background:transparent; border-radius:7px; } .tgrp .tb:hover { background:#e4edf5; } .tgrp .tb.on { background:var(--navy); color:#fff; } .tgrp.sm .tb { padding:5px 9px; font-weight:500; }
   #tabs { display:flex; margin:-6px -6px 10px; border-bottom:1px solid var(--line); position:sticky; top:-12px; background:var(--panel); z-index:2; }
   #tabs button { flex:1; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; padding:9px 4px; color:var(--mut); font-weight:600; font-size:12.5px; }
   #tabs button.on { color:#fff; border-bottom-color:var(--acc); } #tabs button:hover { color:var(--acc); }
@@ -96,7 +111,7 @@
   .chk input[type=checkbox] { appearance:none; -webkit-appearance:none; flex:0 0 32px; width:32px; height:18px; border-radius:999px; background:#3a4652; position:relative; cursor:pointer; margin:0; transition:background .15s; }
   .chk input[type=checkbox]:after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .15s; }
   .chk input[type=checkbox]:checked { background:var(--teal); } .chk input[type=checkbox]:checked:after { transform:translateX(14px); }
-  .chk:has(input[type=number]) { flex-direction:row; } .chk input[type=number] { width:64px; }
+  .chk:has(> input[type=number]) { flex-direction:row; } .chk input[type=number] { width:64px; }
   #readout table.st td:last-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #readout table.st td:first-child { white-space:nowrap; width:34%; }
   #reachtab td, #reachtab th { padding:4px 6px; } .kpis > div { border-radius:8px; }
   #rangebar { margin:0 0 12px; padding:10px; background:#10171d; border:1px solid var(--line); border-radius:10px; }
@@ -105,6 +120,10 @@
   #rfill { position:absolute; top:8px; height:10px; border-radius:5px; border:1px solid rgba(255,255,255,.25); }
   .rh { position:absolute; top:3px; width:16px; height:20px; margin-left:-8px; border-radius:6px; background:#fff; box-shadow:0 1px 5px rgba(0,0,0,.6); border:2px solid var(--teal); }
   #rangebar .rbn { display:flex; align-items:center; gap:6px; color:var(--mut); } #rangebar .rbn input { width:78px; } #rangebar .rbn span { flex:0 0 auto; }
+  .seg { display:flex; background:var(--bg-neutral,#10151a); border:1px solid var(--line); border-radius:9px; padding:2px; margin-top:2px; } .seg button { flex:1; border:0; background:transparent; border-radius:7px; padding:5px 8px; } .seg button.on { background:var(--acc); color:#fff; }
+  #histwrap { position:relative; } #histtip { font-size:11px; color:#c5ced6; min-height:15px; margin-top:2px; }
+  .xbtns { display:flex; gap:6px; } .xbtns button { flex:1; }
+  details.fold > summary { cursor:pointer; font-size:12px; color:#8d9aa6; padding:4px 0; }
   .xcs { display:flex; gap:8px; margin-top:10px; } .xc { flex:1; background:#10151a; border:1px solid var(--line); border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px; }
   .xc.c { border-top:3px solid #29d3ff; } .xc.w { border-top:3px solid #ff4fa3; } .xc button { width:100%; padding:4px 6px; font-size:11.5px; }
   #rangebar .rbn input { width:64px; padding:4px 8px; } #rangebar .chk input[type=number] { padding:4px 8px; width:56px; } #rangebar { padding:9px 10px; }
@@ -123,33 +142,25 @@
 <div id="map"></div>
 <div id="profcard"><div id="profhd"><b>Stream profile</b> <span class="sub">temperature by river mile. Click to zoom to a spot, drag to zoom to a stretch.</span><button id="profx" title="Collapse">&minus;</button></div>
 <div id="profbody"><div class="row"><select id="profstream"></select><label class="chk" style="margin:0;flex:0 0 auto"><input type="checkbox" id="profsm" checked> Smooth</label></div>
+<label class="chk" id="profyrrow" style="margin:4px 0 0;display:none"><input type="checkbox" id="profyr"><span>Overlay <b id="profyrlbl"></b> on the same graph (dashed)</span></label>
 <canvas id="prof" width="640" height="170" style="width:100%;height:170px;margin-top:6px;cursor:crosshair;background:#10151a;border:1px solid var(--line);border-radius:4px"></canvas>
 <div id="profinfo" class="sub" style="margin-top:4px;min-height:16px"></div></div></div>
 <header id="top"><img id="logo" src="data:image/jpeg;base64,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" alt="South Puget Sound Salmon Enhancement Group">
 <div id="ttl"><b>Thermal Viewer</b><span id="ttlsub">Pierce County TIR, Aug to Sep 2024</span></div>
-<div class="pick" id="yearpick"><span>Year</span><select id="year"><option>2024</option></select></div><div class="pick"><span>Basin</span><select id="basin"></select></div><div class="pick"><span>Flight</span><select id="flight"></select></div><div class="grow"></div>
-<button class="tb on" id="ctl" title="Show or hide the controls">Controls</button><button class="tb" id="swipebtn" title="Compare with a swipe, another year, or a change map">Compare &#9662;</button><span class="pick" id="cmppick" style="display:none"><select id="swcmp"></select></span><button class="tb" id="profbtn" title="Temperature along the river">Profile</button><button class="tb" id="copy" title="Copy a link to this exact view">Link</button><button class="tb" id="help" title="About this viewer">?</button></header>
+<div id="picks"><div class="pick" id="yearpick"><span>Year</span><select id="year"><option>2024</option></select></div><div class="pick"><span>Basin</span><select id="basin"></select></div><div class="pick"><span>Flight</span><select id="flight"></select></div></div><div class="grow"></div>
+<button class="tb on" id="ctl" title="Show or hide the controls">Controls</button><div class="tgrp"><button class="tb" id="swipebtn" title="Compare with a swipe, another year, or a change map">Compare &#9662;</button><span class="pick" id="cmppick" style="display:none"><select id="swcmp"></select></span><button class="tb" id="profbtn" title="Temperature along the river">Profile</button></div><div class="tgrp sm"><button class="tb" id="copy" title="Copy a link to this exact view">Link</button><button class="tb" id="help" title="About this viewer">?</button></div></header>
 <div id="cmpmenu"></div>
-<div id="chg" style="display:none"><div>Colder now</div><div id="chgbar"></div><div>Warmer now</div><small>pale yellow and faded means little change, full color is 5 C or more</small></div>
+<div id="chg" style="display:none"><div id="chgL">Colder now</div><div id="chgbar"></div><div id="chgR">Warmer now</div><small>pale yellow and faded means little change, full color is 5 C or more</small></div>
 <div id="divider"></div><div id="swl" style="display:none"><span id="swlL">Thermal</span><span id="swlR">Aerial imagery</span></div>
 <div id="loading"></div>
 <div id="about"><div>
-  <h2 style="border:0;margin:0 0 6px;padding:0;font-size:16px">About this viewer</h2>
-  <p>Thermal infrared (TIR) imagery of WRIA 10 (Puyallup-White, with Carbon), WRIA 11 (Nisqually) and WRIA 12 (Chambers-Clover, Chambers Creek), flown August and September 2024 to find cold water refuges and groundwater seeps for salmon restoration.</p>
-  <h3>How to use it</h3>
-  <ul><li>Choose a basin, then either the full basin mosaic or a single flight.</li>
-  <li>Click anywhere on the map for the temperature and how it compares with the surrounding reach.</li>
-  <li>Turn on Highlight cold seeps and set how much colder than the local reach a cell must be. Check the result against the STF groundwater points.</li>
-  <li>Use the statistics buttons for the current view or the whole basin. They cover stream water only.</li>
-  <li>Use swipe to compare the thermal data with the 2024 aerial imagery.</li></ul>
-  <h3>Things to keep in mind</h3>
-  <ul><li>Thermal infrared measures the surface skin temperature of the water, not the water column. Compare with loggers in the validation panel.</li>
-  <li>In the mosaic, the flights were flown on different days and times, so temperatures can change at flight boundaries. The newest flight is drawn on top.</li>
-  <li>The Feather option blends overlapping flights near their edges for a smoother look. It is off by default because it mixes flights from different days.</li>
-  <li>Cells colder than the range take the lowest color. Cells warmer than the range are shown gray (like the original vendor layers) or can be hidden.</li>
-  <li>Seep detection finds cold anomalies. Confirm in the field before treating them as groundwater.</li></ul>
+  <h2 style="border:0;margin:0 0 2px;padding:0;font-size:16px">Help</h2>
+  <div class="hchips" id="hchips"></div>
+  <div id="hbody"></div>
   <p style="margin-top:12px"><button id="aboutclose">Close</button></p>
 </div></div>
+
+<div id="tourshade"></div><div id="tourcard"><h4 id="th"></h4><p id="tp"></p><div id="tex"></div><div class="tn"><span id="tc"></span><button id="hlp_topics" style="display:none">Help topics</button><button id="tskip">Skip</button><button id="tback">Back</button><button id="tnext" style="background:var(--acc);color:#fff;border-color:var(--acc)">Next</button></div></div>
 
 <div id="rampedit"><div>
   <h3 style="margin:0 0 4px;font-size:15px">Make your own colors</h3>
@@ -167,14 +178,14 @@
   <div id="rtrack"><div id="rfill"></div><div class="rh" id="rh0"></div><div class="rh" id="rh1"></div></div>
   <div class="rbn"><input type="number" name="tir_vmin" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="vmin" step="0.5" min="0" max="40"><span>to</span><input type="number" name="tir_vmax" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="vmax" step="0.5" min="0" max="40"><span>C</span></div>
   <div id="rb_src" class="sub" style="margin:6px 0 0"></div>
-  <label class="chk" style="margin-top:8px"><input type="checkbox" id="wonly" checked> Hide temps above <input type="number" name="tir_wmax" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="wmax" value="24" step="0.5" style="width:60px;margin:0 2px"> C</label>
+  <label class="chk" style="margin-top:8px"><input type="checkbox" id="wonly" checked><span style="display:flex;align-items:center;gap:6px">Hide temps above <input type="number" name="tir_wmax" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" id="wmax" value="24" step="0.5" style="width:60px;margin:0 2px"> C</span></label>
   <label class="chk" style="margin-top:6px"><input type="checkbox" id="lockc"> Match the top of the color range</label>
-  <div class="presets" style="margin-top:8px"><button id="viewsave">Remember my settings</button><button id="viewreset">Clear remembered</button></div>
 </div>
   <h2>Color</h2>
   <div class="row"><select id="ramp"></select><button id="rampbtn" style="flex:0 0 auto" title="Make or edit your own color ramp">My colors</button></div>
+  <div class="sub" style="margin:3px 0 0"><a href="#" id="rampbrowse" style="color:var(--acc)">Browse all ramps</a></div>
   <label class="chk" id="stretchrow" style="margin:2px 0 6px" title="On: the whole ramp is spread across the slider range. Off: each color stays at its own temperature and the slider clips the ramp."><input type="checkbox" id="stretch"> Stretch colors to the slider (off: fixed to temperature, slider clips)</label>
-  <div class="presets" style="margin:2px 0 8px"><button id="qs_reset" title="Reset color options">Reset colors</button></div>
+  <div class="presets" style="margin:2px 0 8px"><button id="qs_reset" title="Reset color options">Reset colors</button><button id="viewsave" title="Keep this range, ramp and hide limit the next time you open the viewer in this browser">Save as my default</button><button id="viewreset" title="Forget the saved view and go back to each flight's own range">Use standard defaults</button></div>
   <label class="chk" style="margin:4px 0" title="Flights from different days can differ by a degree or two, so a line is often a real change, not an error. Click either side to see the flight."><input type="checkbox" id="seams" checked> Highlight mosaic boundaries</label>
   <details id="rampopts" style="margin:6px 0"><summary style="cursor:pointer;color:#8d9aa6;font-size:12px">More color options</summary>
   <label>Thermal opacity</label>
@@ -218,18 +229,21 @@
   <input type="range" id="seepw" min="10" max="100" step="5" value="30">
   </div>
 
-  <h2>Compare years</h2>
+  <h2 id="h_cmp">Compare years</h2>
   <div id="yrcard" style="display:none"></div>
   <h2>Statistics</h2>
-  <div class="presets" style="margin-top:0"><button id="statview">Current view</button><button id="statbasin">Whole basin</button></div>
-  <label class="chk"><input type="checkbox" id="autostat"> Update as I move the map</label>
+  <div class="seg" id="statseg"><button id="statview" class="on">Current view</button><button id="statbasin">Whole basin</button></div>
   <div id="statinfo" class="sub" style="margin-top:6px"></div>
-  <div id="statcard"></div>
-  <div class="kl" style="margin-top:12px">How stream temperatures are spread (white line = median)</div>
-  <canvas id="hist" width="280" height="80"></canvas>
+  <label class="chk" id="autostatrow" style="margin-top:4px"><input type="checkbox" id="autostat" checked> Update as I move the map</label>
+  <label class="chk" id="pincoldrow" style="margin-top:2px"><input type="checkbox" id="pincold" checked> Pin the coldest spot on the map</label>
   <div id="statkpi"></div>
-  <div id="refbox" style="margin-top:10px"><label>Compare with a temperature (C)</label><div class="row"><input type="number" id="reft" name="tir_reft" step="0.5" min="0" max="40" placeholder="for example 16" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" style="flex:0 0 110px"><span id="refout" class="sub" style="flex:1;margin:0"></span></div></div>
+  <div id="statrng"></div>
+  <div id="statcard"></div>
+  <div class="kl" style="margin-top:12px">How stream temperatures are spread. Click a bar to show only those cells on the map. White line is the median.</div>
+  <div id="histwrap"><canvas id="hist" width="280" height="96" style="width:100%;height:96px;display:block"></canvas></div><div id="histtip"></div>
+  <details class="fold" id="refdet" style="margin-top:8px"><summary>Check against a target temperature</summary><div id="refbox" style="margin-top:6px"><div class="row"><input type="number" id="reft" name="tir_reft" step="0.5" min="0" max="40" placeholder="Target, e.g. 16" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="decimal" style="flex:0 0 110px"><span id="refout" class="sub" style="flex:1;margin:0"></span></div></div></details>
   <details id="statmore" style="margin-top:10px"><summary style="cursor:pointer;color:#8d9aa6;font-size:12px">More detail</summary><div id="statmorebody"></div></details>
+  <div class="presets" style="margin-top:8px"><button id="statcsv">Download these numbers</button></div>
 
   <details id="reachdet" style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><summary style="font-weight:700;font-size:12px;cursor:pointer">Reach table (by stream or river mile)</summary>
     <div class="row" style="margin-top:8px"><span style="flex:1"></span><select id="reachby" style="flex:0 0 auto;width:auto"><option value="stream">By stream</option><option value="mile">By river mile</option></select><button id="reachcsv" style="flex:0 0 auto">CSV</button></div>
@@ -365,8 +379,13 @@ async function getTiff(file){
     return imgs; })());
   return tiffCache.get(file);
 }
-async function readTile(layer,z,x,y){
-  const key=`${layer.id}/${z}/${x}/${y}`; if(rawCache.has(key)) return rawCache.get(key);
+const inflight=new Map(); let rq=0; const rw=[];
+async function limited(fn){ if(rq>=8) await new Promise(r=>rw.push(r)); rq++; try{ return await fn(); } finally{ rq--; const n=rw.shift(); if(n) n(); } }
+function shared(key,fn){ let p=inflight.get(key); if(!p){ p=fn().finally(()=>inflight.delete(key)); inflight.set(key,p); } return p; }
+const chgCache=new Map();
+function readTile(layer,z,x,y){ const key=`${layer.id}/${z}/${x}/${y}`; if(rawCache.has(key)) return Promise.resolve(rawCache.get(key)); return shared("r|"+key,()=>readTile0(layer,z,x,y)); }
+async function readTile0(layer,z,x,y){
+  const key=`${layer.id}/${z}/${x}/${y}`;
   const tr=2*ORG/Math.pow(2,z)/TS, minx=-ORG+x*TS*tr, maxy=ORG-y*TS*tr, maxx=minx+TS*tr, miny=maxy-TS*tr;
   const b=layer.bounds, lx0=lon2x(b[0]), lx1=lon2x(b[2]), ly0=lat2y(b[1]), ly1=lat2y(b[3]);
   let out=null;
@@ -380,8 +399,8 @@ async function readTile(layer,z,x,y){
       const wx0=Math.max(0,Math.floor((bx0-pick.org[0])/pick.res)), wx1=Math.min(pick.w,Math.ceil((bx1-pick.org[0])/pick.res));
       const wy0=Math.max(0,Math.floor((pick.org[1]-by1)/pick.res)), wy1=Math.min(pick.h,Math.ceil((pick.org[1]-by0)/pick.res));
       if(wx1>wx0&&wy1>wy0){
-        const r=await pick.im.readRasters({window:[wx0,wy0,wx1,wy1],width:i1-i0,height:j1-j0,samples:[0],resampleMethod:"nearest",fillValue:0});
-        out={i0,j0,w:i1-i0,h:j1-j0,data:r[0]};
+        const r=await limited(()=>pick.im.readRasters({window:[wx0,wy0,wx1,wy1],width:i1-i0,height:j1-j0,samples:[0],resampleMethod:"nearest",fillValue:0}));
+        const d=r[0]; for(let q=0;q<d.length;q++) if(d[q]>=65500) d[q]=0; out={i0,j0,w:i1-i0,h:j1-j0,data:d};
       }
     }
   }
@@ -389,8 +408,9 @@ async function readTile(layer,z,x,y){
   return out;
 }
 // composite every flight of the mode into one grid; the first layer in the list wins where it has data
-async function compTile(mode,z,x,y){
-  const key=`${mode}/${z}/${x}/${y}`; if(compCache.has(key)) return compCache.get(key);
+function compTile(mode,z,x,y){ const key=`${mode}/${z}/${x}/${y}`; if(compCache.has(key)) return Promise.resolve(compCache.get(key)); return shared("c|"+key,()=>compTile0(mode,z,x,y)); }
+async function compTile0(mode,z,x,y){
+  const key=`${mode}/${z}/${x}/${y}`;
   const layers=modeLayers(mode), parts=await Promise.all(layers.map(l=>readTile(l,z,x,y)));
   let comp=null;
   let src=null;
@@ -461,10 +481,11 @@ maplibregl.addProtocol("cog",async params=>{
   try{
     if(mode.startsWith("d|")){ const [,bn,yn,yo]=mode.split("|"), [cn,co]=await Promise.all([compTile(bn+"@"+yn,z,x,y),compTile(bn+"@"+yo,z,x,y)]); if(!cn||!co) return blank();
       const useM=S.corr&&S.cl, mk=useM?maskTile(z,x,y):null; if(useM&&!mk) return blank();
+      const ck=`${mode}/${z}/${x}/${y}/${S.waterOnly?S.waterMax:0}/${useM?S.buf:0}/${S.year}`; if(chgCache.has(ck)) return {data:chgCache.get(ck).slice(0)};
       const cv=new OffscreenCanvas(TS,TS), ctx=cv.getContext("2d"), img=ctx.createImageData(TS,TS), px=img.data, wc=S.waterOnly?Math.round(S.waterMax*10):1199;
       for(let p=0;p<cn.length;p++){ const a=cn[p], b=co[p]; if(!a||!b||a>wc||b>wc||(mk&&!mk[p])) continue; let t=(a-b)/50; t=t<-1?-1:t>1?1:t; const k=Math.round((t+1)*127.5)*4, o=p*4;
         px[o]=CHG[k]; px[o+1]=CHG[k+1]; px[o+2]=CHG[k+2]; px[o+3]=CHG[k+3]; }
-      ctx.putImageData(img,0,0); return {data:await (await cv.convertToBlob()).arrayBuffer()}; }
+      ctx.putImageData(img,0,0); const buf=await (await cv.convertToBlob()).arrayBuffer(); chgCache.set(ck,buf.slice(0)); if(chgCache.size>400) chgCache.delete(chgCache.keys().next().value); return {data:buf}; }
     const comp=(S.feather&&mode===S.basin)?await compTileF(mode,z,x,y,S.featherW):await compTile(mode,z,x,y); if(!comp) return blank();
     const useMask=S.corr&&S.cl, mask=useMask?maskTile(z,x,y):null; if(useMask&&!mask) return blank();
     const cv=new OffscreenCanvas(TS,TS), ctx=cv.getContext("2d"), img=ctx.createImageData(TS,TS), px=img.data, lut=S.lut;
@@ -566,6 +587,7 @@ function updateProfileList(){
   for(const f of S.vec.ltp){ const p=f.properties; if(ids.has(p.rk)) cnt.set(p.GNIS_NAME,(cnt.get(p.GNIS_NAME)||0)+1); }
   const names=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]), sel=$("profstream"), prev=sel.value;
   sel.innerHTML=names.map(n=>`<option>${n}</option>`).join(""); if(names.includes(prev)) sel.value=prev;
+  { const oy=otherYear(), ok=oy&&yearBasins(oy).includes(S.basin); $("profyrrow").style.display=ok?"":"none"; if(ok) $("profyrlbl").textContent=oy; if(!ok) $("profyr").checked=false; }
   drawProfile(); renderReach();
 }
 function drawProfile(cur){
@@ -575,23 +597,31 @@ function drawProfile(cur){
   for(const f of S.vec.ltp){ const p=f.properties; if(p.GNIS_NAME!==name||!ids.has(p.rk)) continue; if(!by.has(p.rk)) by.set(p.rk,[]); by.get(p.rk).push({m:+p.Rvr_mile,t:+p.Median,rk:p.rk,c:f.geometry.coordinates}); }
   const capT=S.waterOnly?S.waterMax:99; let hid=0; const series=[...by.entries()].map(([k,a])=>({k,a:a.filter(p=>{ if(p.t>capT){ hid++; return false; } return true; }).sort((x,y)=>x.m-y.m)})).filter(s=>s.a.length);
   if($("profsm").checked) for(const sr of series){ const r=sr.a.map(p=>p.t), h=3; sr.a.forEach((p,i)=>{ const w=r.slice(Math.max(0,i-h),i+h+1).sort((x,y)=>x-y); p.t=w[w.length>>1]; }); }
-  const _x=series, all=series.flatMap(s=>s.a); if(!all.length){ $("profinfo").textContent="No points under the water ceiling."; return; }
-  const xs=all.map(p=>p.m), ts=all.map(p=>p.t), x0=Math.min(...xs), x1=Math.max(...xs)||1, y0=Math.floor(Math.min(...ts)-1), y1=Math.ceil(Math.max(...ts)+1), L=30,B=18,T=6,R=6, W=cv.width-L-R, H=cv.height-T-B;
+  const oy=otherYear(), ov=vecCache[oy], other=[];
+  if($("profyr")&&$("profyr").checked&&ov){ const oids=new Set((modesFor(oy)[S.basin]||[]).map(l=>norm(l.id))), ob=new Map();
+    for(const f of ov.ltp){ const p=f.properties; if(p.GNIS_NAME!==name||!oids.has(p.rk)) continue; if(!ob.has(p.rk)) ob.set(p.rk,[]); ob.get(p.rk).push({m:+p.Rvr_mile,t:+p.Median}); }
+    for(const a of ob.values()){ const b=a.filter(p=>p.t<=capT).sort((x,y)=>x.m-y.m); if(b.length){ if($("profsm").checked){ const r=b.map(p=>p.t); b.forEach((p,i)=>{ const w=r.slice(Math.max(0,i-3),i+4).sort((x,y)=>x-y); p.t=w[w.length>>1]; }); } other.push(b); } } }
+  const _x=series, all=series.flatMap(s=>s.a), allR=all.concat(other.flat()); if(!all.length&&!other.length){ $("profinfo").textContent="No points under the water ceiling."; return; }
+  if(!all.length){ series.length=0; }
+  const xs=allR.map(p=>p.m), ts=allR.map(p=>p.t), x0=Math.min(...xs), x1=Math.max(...xs)||1, y0=Math.floor(Math.min(...ts)-1), y1=Math.ceil(Math.max(...ts)+1), L=30,B=18,T=6,R=6, W=cv.width-L-R, H=cv.height-T-B;
   const X=m=>L+(m-x0)/((x1-x0)||1)*W, Y=t=>T+H-(t-y0)/(y1-y0)*H;
   g.font="10px sans-serif"; g.fillStyle="#8d9aa6"; g.strokeStyle="#2e3740";
   for(let t=Math.ceil(y0/2)*2;t<=y1;t+=2){ g.beginPath(); g.moveTo(L,Y(t)); g.lineTo(L+W,Y(t)); g.stroke(); g.fillText(t,6,Y(t)+3); }
   series.forEach((s,i)=>{ g.strokeStyle=FLCOL[i%FLCOL.length]; g.lineWidth=1.5; g.beginPath(); s.a.forEach((p,j)=>j?g.lineTo(X(p.m),Y(p.t)):g.moveTo(X(p.m),Y(p.t))); g.stroke(); });
+  if(other.length){ g.save(); g.setLineDash([5,4]); g.strokeStyle="#e8eef4"; g.lineWidth=1.5; for(const b of other){ g.beginPath(); b.forEach((p,j)=>j?g.lineTo(X(p.m),Y(p.t)):g.moveTo(X(p.m),Y(p.t))); g.stroke(); } g.restore(); }
   g.lineWidth=1; g.fillStyle="#8d9aa6"; g.fillText(x0.toFixed(1),L,cv.height-4); g.fillText(x1.toFixed(1)+" mi",L+W-34,cv.height-4);
   profG={X,Y,all,L,W,x0,x1};
   if(cur){ g.strokeStyle="#fff"; g.beginPath(); g.moveTo(X(cur.m),T); g.lineTo(X(cur.m),T+H); g.stroke(); g.fillStyle="#fff"; g.beginPath(); g.arc(X(cur.m),Y(cur.t),3.5,0,7); g.fill();
     $("profinfo").textContent=`${name} mile ${cur.m.toFixed(2)}: ${cur.t.toFixed(1)} C`+(series.length>1?`  (${cur.rk})`:""); }
-  else $("profinfo").textContent=(series.length>1?`${series.length} flights in different colors. `:"")+(hid?`${hid} points warmer than ${capT} C hidden.`:"");
+  else { const idOf=k=>{ const l=(S.modes[S.mode]||[]).find(l=>norm(l.id)===k); return l?l.id.replace(/_FINAL$/,""):k; };
+    $("profinfo").innerHTML=(other.length?`Solid: ${S.year}. Dashed: ${oy}. `:"")+(series.length>1?series.map((s,i)=>`<span style="white-space:nowrap;margin-right:8px"><span style="color:${FLCOL[i%FLCOL.length]}">&#9632;</span> ${idOf(s.k)}</span>`).join(""):"")+(hid?` ${hid} points warmer than ${capT} C hidden.`:""); }
 }
 function profNearestMile(m){ let b=null,bd=1e9; for(const p of profG.all){ const d=Math.abs(p.m-m); if(d<bd){ bd=d; b=p; } } return b; }
 function profFocusAt(name,mile){ if($("profstream").value!==name&&[...$("profstream").options].some(o=>o.value===name)){ $("profstream").value=name; drawProfile(); } if(profG){ const p=profNearestMile(mile); if(p) drawProfile(p); } }
 let profT=0;
 function wireProfile(){
   $("profstream").onchange=()=>drawProfile(); $("profsm").onchange=()=>drawProfile();
+  $("profyr").onchange=async()=>{ if($("profyr").checked){ const oy=otherYear(); if(oy){ $("profinfo").textContent="Loading "+oy+" points..."; try{ await loadYearVec(oy); }catch(e){} } } drawProfile(); };
   const cv=$("prof");
   cv.onmousemove=e=>{ if(!profG) return; const r=cv.getBoundingClientRect(), px=(e.clientX-r.left)/r.width*cv.width, m=profG.x0+(px-profG.L)/profG.W*((profG.x1-profG.x0)||1), p=profNearestMile(m); if(!p) return; drawProfile(p);
     if(!profMk) profMk=new maplibregl.Marker({color:"#ffffff",scale:0.6}); profMk.setLngLat(p.c).addTo(map); };
@@ -668,8 +698,8 @@ function stfReach(p){
 
 // ---------------- maps (A: thermal and vectors; B: aerial imagery under it for the swipe) ----------------
 const baseStyle=()=>({version:8,sources:{},layers:[{id:"bgcolor",type:"background",paint:{"background-color":"#0b0e11"}}]});
-const map=new maplibregl.Map({container:"map",center:[-122.2,47.1],zoom:9,maxZoom:20,style:baseStyle()});
-const mapB=new maplibregl.Map({container:"mapB",center:[-122.2,47.1],zoom:9,maxZoom:20,style:baseStyle(),interactive:false,attributionControl:false});
+const map=new maplibregl.Map({container:"map",center:[-122.2,47.1],zoom:9,maxZoom:20,maxPitch:0,style:baseStyle()});
+const mapB=new maplibregl.Map({container:"mapB",center:[-122.2,47.1],zoom:9,maxZoom:20,maxPitch:0,style:baseStyle(),interactive:false,attributionControl:false});
 map.addControl(new maplibregl.NavigationControl(),"top-right");
 map.addControl(new maplibregl.ScaleControl({unit:"imperial"}));
 let syncQ=false;
@@ -719,12 +749,14 @@ function writeHash(){
   const p=new URLSearchParams({y:S.year,c:S.cmp||"",b:S.basin,f:S.mode,r:S.ramp,min:S.vmin,max:S.vmax,v:`${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom().toFixed(2)}`}); if(S.swipe) p.set("s","1");
   try{ history.replaceState(null,"","#"+p.toString()); }catch(e){}
 }
+const yNew=(a,b)=>+a>=+b?String(a):String(b), yOld=(a,b)=>+a>=+b?String(b):String(a);
 const otherYear=()=>Object.keys(S.catAll).find(y=>y!==S.year)||"";
+const yearBasins=y=>S.catAll[y]?[...new Set(S.catAll[y].map(l=>l.river))]:[];
 const cmpYear=()=>S.cmp==="d"?otherYear():S.cmp;
-function swLabels(){ const o=otherYear(); $("swlL").textContent=S.cmp?S.year+" thermal":"Thermal"; $("swlR").textContent=S.cmp==="d"?`Change, ${S.year} minus ${o}`:S.cmp?S.cmp+" thermal":"Aerial imagery"; { const c=$("chg"); if(c) c.style.display=(S.swipe&&S.cmp==="d")?"block":"none"; } if(divX!=null&&S.swipe) setClip(divX); }
+function swLabels(){ const o=otherYear(); { const n=o?yNew(S.year,o):"now"; if($("chgL")){ $("chgL").textContent="Colder in "+n; $("chgR").textContent="Warmer in "+n; } } $("swlL").textContent=S.cmp?S.year+" thermal":"Thermal"; $("swlR").textContent=S.cmp==="d"?`Change, ${yNew(S.year,o)} minus ${yOld(S.year,o)}`:S.cmp?S.cmp+" thermal":"Aerial imagery"; { const c=$("chg"); if(c) c.style.display=(S.swipe&&S.cmp==="d")?"block":"none"; } if(divX!=null&&S.swipe) setClip(divX); }
 function buildCmpMenu(){ const o=otherYear(), m=$("cmpmenu"); if(!m) return;
-  const items=[["off","Off, single map"],["","Thermal vs aerial photo"]]; if(o) items.push([o,`${S.year} vs ${o}, side by side`],["d",`Change map, ${S.year} minus ${o}`]);
-  const act=!S.swipe?"off":S.cmp; m.innerHTML=`<div class="cmph">Compare</div>`+items.map(([v,t])=>`<button data-v="${v}" class="${v===act?"on":""}">${t}</button>`).join(""); }
+  const items=[["off","Off, single map"],["","Thermal vs aerial photo"]]; const both=o&&yearBasins(o).includes(S.basin); if(o) items.push([o,both?`${yOld(S.year,o)} vs ${yNew(S.year,o)}, side by side`:`${S.year} vs ${o} (${o} did not fly here)`,!both],["d",both?`Change map, ${yNew(S.year,o)} minus ${yOld(S.year,o)}`:`Change map (needs both years)`,!both]);
+  const act=!S.swipe?"off":S.cmp; m.innerHTML=`<div class="cmph">Compare</div>`+items.map(([v,t,off])=>`<button data-v="${v}" class="${v===act?"on":""}"${off?' disabled style="opacity:.4;cursor:not-allowed"':""}>${t}</button>`).join(""); }
 function fillCmp(){
   const o=otherYear(); $("swcmp").innerHTML=`<option value="">Right side: aerial</option>`+(o?`<option value="${o}">Right side: ${o} thermal</option><option value="d">Right side: change vs ${o}</option>`:"");
   if(S.cmp!=="d"&&S.cmp!==o) S.cmp=""; $("swcmp").value=S.cmp; $("cmppick").style.display="none"; swLabels(); buildCmpMenu(); }
@@ -735,7 +767,7 @@ function setCmp(){
   const cy=cmpYear(), lay=modesFor(cy)[S.basin];
   if(!lay||!lay.length){ $("status").textContent=`No ${cy} thermal data for ${S.basin}, showing aerial imagery.`; return; }
   const bb=[Math.min(...lay.map(l=>l.bounds[0])),Math.min(...lay.map(l=>l.bounds[1])),Math.max(...lay.map(l=>l.bounds[2])),Math.max(...lay.map(l=>l.bounds[3]))];
-  mapB.addSource("tirB",{type:"raster",tiles:[`cog://${encodeURIComponent(S.cmp==="d"?`d|${S.basin}|${S.year}|${cy}`:S.basin+"@"+cy)}/{z}/{x}/{y}?v=${S.ver}`],tileSize:256,minzoom:0,maxzoom:20,bounds:bb});
+  mapB.addSource("tirB",{type:"raster",tiles:[`cog://${encodeURIComponent(S.cmp==="d"?`d|${S.basin}|${yNew(S.year,cy)}|${yOld(S.year,cy)}`:S.basin+"@"+cy)}/{z}/{x}/{y}?v=${S.ver}`],tileSize:256,minzoom:0,maxzoom:20,bounds:bb});
   mapB.addLayer({id:"tirB",type:"raster",source:"tirB",paint:{"raster-opacity":+$("opac").value,"raster-fade-duration":0}});
 }
 let yrRun=0, yrT=0;
@@ -754,14 +786,14 @@ async function updYr(){
   for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++){
     const [A,B]=await Promise.all([compTile(S.mode,z,x,y),compTile(S.basin+"@"+cy,z,x,y)]); if(run!==yrRun) return; if(!A||!B) continue;
     const mk=S.cl?maskTile(z,x,y):null; if(S.cl&&!mk) continue;
-    for(let p=0;p<A.length;p++){ const a=A[p], c=B[p]; if(!a||!c||a>cap||c>cap||(mk&&!mk[p])) continue; n++; hA[a]++; hB[c]++; let d=a-c; hD[(d<-200?-200:d>200?200:d)+200]++; if(d<-5) cool++; else if(d>5) warm++; else same++; } }
+    for(let p=0;p<A.length;p++){ const a=A[p], c=B[p]; if(!a||!c||a>cap||c>cap||(mk&&!mk[p])) continue; n++; hA[a]++; hB[c]++; let d=(a-c)*(+S.year>+cy?1:-1); hD[(d<-200?-200:d>200?200:d)+200]++; if(d<-5) cool++; else if(d>5) warm++; else same++; } }
   if(run!==yrRun) return;
   if(n<30){ card.innerHTML=hd+`<div class="sub">Not enough stream cells covered by both years in this view.</div>`; return; }
   const mA=histMed(hA,0)/10, mB=histMed(hB,0)/10, mD=histMed(hD,200)/10, pc=v=>Math.round(v/n*100), sg=v=>(v>0?"+":"")+v.toFixed(1);
   card.innerHTML=hd+` <span class="sub">${n.toLocaleString()} stream cells covered by both years</span>`+
-    `<div style="margin-top:4px">Median <b>${mA.toFixed(1)} C</b> in ${S.year}, <b>${mB.toFixed(1)} C</b> in ${cy}. Typical cell change <b style="color:${mD>0?"#ff8a65":"#64b5f6"}">${sg(mD)} C</b>.</div>`+
+    `<div style="margin-top:4px">Median <b>${mA.toFixed(1)} C</b> in ${S.year}, <b>${mB.toFixed(1)} C</b> in ${cy}. Typical cell change (${yNew(S.year,cy)} minus ${yOld(S.year,cy)}) <b style="color:${mD>0?"#ff8a65":"#64b5f6"}">${sg(mD)} C</b>.</div>`+
     `<div id="yrbar"><span style="width:${cool/n*100}%;background:#2c7bb6"></span><span style="width:${same/n*100}%;background:#888"></span><span style="width:${warm/n*100}%;background:#d7191c"></span></div>`+
-    `<div class="sub">${pc(cool)}% colder, ${pc(same)}% about the same, ${pc(warm)}% warmer than in ${cy} (more than 0.5 C counts as a change). Flights are different days and times, so read this as a pattern, not an exact trend.</div>`;
+    `<div class="sub">${pc(cool)}% colder, ${pc(same)}% about the same, ${pc(warm)}% warmer in ${yNew(S.year,cy)} than in ${yOld(S.year,cy)} (more than 0.5 C counts as a change). Flights are different days and times, so read this as a pattern, not an exact trend.</div>`;
 }
 function setThermal(){
   S.lut=makeLUT(); S.ver++;
@@ -803,11 +835,12 @@ async function loadYearVec(y){
   if(vecCache[y]) return vecCache[y];
   const F=FILES[y], D=VECDIRS(y), is19=y==="2019";
   const cl=await loadGeo(F.centerlines,D);
-  let ltp=await loadGeo(F.ltp,D), stf=await loadGeo(F.stf,D), lg=await loadGeo(F.loggers,D);
+  const ltpParts=await Promise.all(F.ltp.map(f=>loadGeo([f],D))); F.ltp.forEach((f,i)=>{ if(/SPC/i.test(f)) for(const x of ltpParts[i]) x.properties._spc=1; });
+  let ltp=ltpParts.flat(), stf=await loadGeo(F.stf,D), lg=await loadGeo(F.loggers,D);
   if(is19){
     const n19=s=>norm(String(s||"").replace(/^(sfs|ltp)_/i,"").replace(/_(refined|additional_points)$/i,""));
     for(const f of ltp){ const p=f.properties; p.Median=p.Mean; p.GNIS_NAME=p.Strm_Name; p.Raster=p.Mosaic; p.rk=n19(p.Mosaic); }
-    for(const f of ltp){ const p=f.properties; if(/Refined|Additional/i.test(p.Mosaic||"")) p.rk="190729f1_south_prairie_basin"; }   // South Prairie Creek file: all one flight
+    for(const f of ltp){ const p=f.properties; if(p._spc) p.rk="190729f1_south_prairie_basin"; }   // the South Prairie Creek file is all one flight, its Mosaic names do not match a flight
     for(const f of stf){ const p=f.properties; p.Median=p.Mean; p.Raster=p.Pnt_Src; p.rk=n19(p.Pnt_Src); p.cat=stfCat(p); p.col=STF_COL[p.cat]; }
     for(const f of lg){ const p=f.properties; p.Strm_Name=p.Stream_Nam; p.name=p.Thermograp; p.Tw_C=(/(-?\d+\.?\d*)\s*C\b/.exec(p.Additional||"")||[])[1]; p.Tw_C=p.Tw_C==null?null:+p.Tw_C;
       p.date_time=p.Deployment?new Date(p.Deployment).toISOString().slice(0,10):""; p.bad=p.Tw_C>30?1:0;
@@ -888,6 +921,7 @@ function tileCount(b,z){ const t=2*ORG/Math.pow(2,z); return (Math.floor((lon2x(
 async function runStats(whole){
   if(!S.mode) return;
   const run=++statRun, layers=S.modes[S.mode]; let b, z;
+  $("statview").classList.toggle("on",!whole); $("statbasin").classList.toggle("on",!!whole); $("autostatrow").style.display=whole?"none":"";
   if(whole){ b={w:Math.min(...layers.map(l=>l.bounds[0])),s:Math.min(...layers.map(l=>l.bounds[1])),e:Math.max(...layers.map(l=>l.bounds[2])),n:Math.max(...layers.map(l=>l.bounds[3]))}; z=12; }
   else { const mb=map.getBounds(); b={w:mb.getWest(),s:mb.getSouth(),e:mb.getEast(),n:mb.getNorth()}; z=Math.max(8,Math.min(16,Math.floor(map.getZoom()))); while(z>8&&tileCount(b,z)>36) z--; }
   const tr=2*ORG/Math.pow(2,z)/TS, X0=lon2x(b.w),X1=lon2x(b.e),Y0=lat2y(b.s),Y1=lat2y(b.n);
@@ -910,42 +944,46 @@ async function runStats(whole){
   showStats(counts,total,name,z);
 }
 function showStats(counts,total,name,z){
-  const h=$("hist"), g=h.getContext("2d"); g.clearRect(0,0,h.width,h.height);
-  if(!total){ $("statcard").innerHTML=""; $("statkpi").innerHTML=""; $("statmorebody").innerHTML=""; $("statinfo").textContent="No stream water cells in this area."; return; }
+  const h=$("hist"), g=h.getContext("2d"), dpr=window.devicePixelRatio||1, CW=Math.max(200,h.clientWidth||280), CH=96; if(h.width!==Math.round(CW*dpr)||h.height!==Math.round(CH*dpr)){ h.width=Math.round(CW*dpr); h.height=Math.round(CH*dpr); } g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,CW,CH);
+  if(!total){ $("statcard").innerHTML=""; $("statkpi").innerHTML=""; $("statrng").innerHTML=""; $("statmorebody").innerHTML=""; pinCold(); $("statinfo").textContent="No stream water cells in this area."; return; }
   const q=p=>{ let c=0,t=p*total; for(let v=0;v<counts.length;v++){ c+=counts[v]; if(c>=t) return v/10; } return 0; };
   let sum=0,sq=0,mn=0,mx=0,c1=0,c2=0; for(let v=0;v<counts.length;v++){ const n=counts[v]; if(!n) continue; if(!mn) mn=v; mx=v; sum+=n*v/10; sq+=n*(v/10)*(v/10); if(v<160) c1+=n; else if(v<180) c2+=n; }
   const mean=sum/total, sd=Math.sqrt(Math.max(0,sq/total-mean*mean)), med=q(.5), p5=q(.05), p95=q(.95), cc=[5,10,20].map(d=>{ let c=0; for(let v=0;v<counts.length&&v<=Math.round(med*10)-d;v++) c+=counts[v]; return c/total*100; });
   const lo=Math.floor(q(0.005)), hi=Math.ceil(q(0.995))+0.5, nb=Math.max(10,Math.round((hi-lo)/0.25)), bins=new Float64Array(nb); let bmax=0;
   for(let v=0;v<counts.length;v++){ const t=v/10; if(t<lo||t>=hi||!counts[v]) continue; bins[Math.floor((t-lo)/(hi-lo)*nb)]+=counts[v]; }
   for(const n of bins) if(n>bmax) bmax=n;
-  const W=h.width,H=h.height-14, bw=W/nb;
+  const W=CW,H=CH-14, bw=W/nb;
   for(let k=0;k<nb;k++){ const t=lo+(k+.5)/nb*(hi-lo); g.fillStyle=colorAt(t); const bh=bins[k]/bmax*H; g.fillRect(k*bw,H-bh,bw-0.5,bh); }
   g.setLineDash([]); g.strokeStyle="#fff"; g.lineWidth=2; g.beginPath(); const mxp=(med-lo)/(hi-lo)*W; g.moveTo(mxp,0); g.lineTo(mxp,H); g.stroke(); g.lineWidth=1;
-  g.fillStyle="#8d9aa6"; g.font="10px sans-serif"; g.fillText(lo+" C",2,h.height-2); g.fillText(Math.round(hi)+" C",W-30,h.height-2);
+  g.fillStyle="#8d9aa6"; g.font="10px sans-serif"; g.textAlign="left"; g.fillText(lo+" C",2,CH-2); g.textAlign="right"; g.fillText(Math.round(hi)+" C",W-2,CH-2);
+  { g.fillStyle="#dfe6ec"; const lab=med.toFixed(1)+" median", tw=g.measureText(lab).width; g.textAlign="left"; g.fillText(lab,Math.max(34,Math.min(W-tw-34,mxp-tw/2)),CH-2); g.textAlign="left"; }
   const span=(mx-mn)/10||1, pos=v=>((v-mn/10)/span*100).toFixed(1);
-  S.hgeo={lo,hi,nb}; S._st=[counts,total,name,z];
+  S.hgeo={lo,hi,nb,bins,total}; S._st=[counts,total,name,z];
   if(S.hl){ const x0=(S.hl[0]/10-lo)/(hi-lo)*W, x1=(S.hl[1]/10-lo)/(hi-lo)*W; g.strokeStyle="#fff"; g.lineWidth=2; g.strokeRect(Math.max(1,x0),1,Math.max(3,x1-x0),H-1); g.lineWidth=1; }
   const sent=`Most of this stream is ${p5.toFixed(1)} to ${p95.toFixed(1)} C, with a median of ${med.toFixed(1)} C. About ${cc[0].toFixed(0)}% of it is at least 0.5 C colder than the median.`;
   S._ext={mn,mx,p5,p95};
-  const xc=(k,lab,val)=>`<div class="xc ${k==="cold"?"c":"w"}"><div class="kl">${lab}</div><div class="kv">${val.toFixed(1)}<small> C</small></div><button data-x="${k}">Show ${k==="cold"?"coldest":"warmest"} 5%</button><button data-z="${k}">Zoom there</button></div>`;
+  const xc=(k,lab,val)=>`<div class="xc ${k==="cold"?"c":"w"}"><div class="kl">${lab}</div><div class="kv">${val.toFixed(1)}<small> C</small></div><div class="xbtns"><button data-x="${k}">Show ${k==="cold"?"coldest":"warmest"} 5%</button><button data-z="${k}">Zoom</button></div></div>`;
   $("statcard").innerHTML=`<div style="margin-top:8px;font-size:12.5px;line-height:1.45">${sent}</div><div class="xcs">${xc("cold","Coldest",mn/10)}${xc("warm","Warmest",mx/10)}</div>`;
   $("statkpi").innerHTML=
     `<div class="kpis"><div><div class="kv">${med.toFixed(1)}<small> C</small></div><div class="kl">median</div></div>`+
     `<div><div class="kv">${mean.toFixed(1)}<small> C</small></div><div class="kl">mean</div></div>`+
     `<div><div class="kv">${sd.toFixed(1)}<small> C</small></div><div class="kl">spread</div></div></div>`;
+  $("statrng").innerHTML=`<div class="kl" style="margin-top:8px">Range: coldest ${(mn/10).toFixed(1)}, typical ${p5.toFixed(1)} to ${p95.toFixed(1)}, warmest ${(mx/10).toFixed(1)} C</div><div class="rng"><i style="left:${pos(p5)}%;width:${Math.max(1,pos(p95)-pos(p5))}%;background:var(--acc)"></i><i style="left:${pos(med)}%;width:2px;background:#fff"></i></div>`;
+  pinCold();
   $("statmorebody").innerHTML=
     `<div class="kl" style="margin-top:8px">Share of stream cells colder than the median</div>`+
     `<div class="hl"><span>by 0.5 C or more: <b>${cc[0].toFixed(0)}%</b></span><span>by 1 C or more: <b>${cc[1].toFixed(0)}%</b></span><span>by 2 C or more: <b>${cc[2].toFixed(0)}%</b></span></div>`+
-    `<div class="kl" style="margin-top:10px">Range: coldest ${(mn/10).toFixed(1)}, typical ${p5.toFixed(1)} to ${p95.toFixed(1)}, warmest ${(mx/10).toFixed(1)} C</div>`+
-    `<div class="rng"><i style="left:${pos(p5)}%;width:${Math.max(1,pos(p95)-pos(p5))}%;background:var(--acc)"></i><i style="left:${pos(med)}%;width:2px;background:#fff"></i></div>`+
     `<div class="kl" style="margin-top:6px">${total.toLocaleString()} cells measured</div>`;
   updRef();
-  $("statinfo").textContent=`${name}, stream corridor${S.waterOnly?`, water up to ${S.waterMax} C`:""}`+(S.hl?`. Map shows only ${(S.hl[0]/10).toFixed(2).replace(/0$/,"")} to ${(S.hl[1]/10).toFixed(2).replace(/0$/,"")} C. Click the bar again to clear.`:". Click a bar to show only those cells on the map.");
+  { const ls=S.modes[S.mode]||[], ds=ls.map(l=>l.date).filter(Boolean).sort(), dr=ds.length?(ds[0]===ds[ds.length-1]?ds[0]:ds[0]+" to "+ds[ds.length-1]):"";
+    $("statinfo").textContent=`${name}, stream corridor${S.waterOnly?`, water up to ${S.waterMax} C`:""}. ${total.toLocaleString()} cells, ${ls.length} flight${ls.length===1?"":"s"}${dr?", "+dr:""}.`+(S.hl?` Map shows only ${(S.hl[0]/10).toFixed(2).replace(/0$/,"")} to ${(S.hl[1]/10).toFixed(2).replace(/0$/,"")} C. Click the bar again to clear.`:""); }
 }
+function pinCold(){ const p=S.extPts&&S.extPts.cold; if(S._cm){ S._cm.remove(); S._cm=null; } if(!p||!$("pincold").checked) return;
+  S._cm=new maplibregl.Marker({color:"#29d3ff",scale:0.8}).setLngLat([p.lon,p.lat]).setPopup(new maplibregl.Popup({offset:24,closeButton:false}).setText(`Coldest spot in this view: ${(p.v/10).toFixed(1)} C`)).addTo(map); }
 function updRef(){
-  const v=parseFloat($("reft").value), o=$("refout"); if(!isFinite(v)||!S.lastTotal){ o.textContent=S.lastTotal?"Type a temperature":""; return; }
+  const v=parseFloat($("reft").value), o=$("refout"); if(!isFinite(v)||!S.lastTotal){ o.textContent=S.lastTotal?"Enter a target in C":""; return; }
   const t=Math.round(v*10); let c=0; for(let i=0;i<S.lastCounts.length&&i<=t;i++) c+=S.lastCounts[i];
-  const lo=c/S.lastTotal*100; o.textContent=`${lo.toFixed(0)}% of stream cells are at or below ${v} C, ${(100-lo).toFixed(0)}% above.`;
+  const lo=c/S.lastTotal*100; o.textContent=`${lo.toFixed(0)}% of stream cells are ${v} C or cooler. ${(100-lo).toFixed(0)}% are warmer.`;
 }
 
 // ---------------- UI ----------------
@@ -987,11 +1025,12 @@ function fillBasins(){
   const basins=buildModes();
   basins.sort((x,y)=>((WRIA[x]||[0,0,99])[2])-((WRIA[y]||[0,0,99])[2]));
   $("basin").innerHTML=basins.map(b=>WRIA[b]?`<option value="${b}">${WRIA[b][0]} - ${WRIA[b][1]}</option>`:`<option value="${b}">${b}</option>`).join("");
+  for(const y of Object.keys(S.catAll)) if(y!==S.year) for(const b of yearBasins(y)) if(!basins.includes(b)) $("basin").insertAdjacentHTML("beforeend",`<option value="${b}" disabled>${WRIA[b]?WRIA[b][0]+" - "+WRIA[b][1]:b} (${y} only)</option>`);
   return basins; }
-function setYear(y){
-  if(!S.catAll[y]||y===S.year) return; S.year=y; S.cat={layers:S.catAll[y]}; S.modes={}; compCache.clear(); S.ver++;
+function setYear(y,wantBasin){
+  if(!S.catAll[y]||y===S.year) return; let note=""; S.year=y; S.cat={layers:S.catAll[y]}; S.modes={}; compCache.clear(); chgCache.clear(); S.ver++;
   $("ttlsub").textContent=YEARTXT[y]||"Pierce County TIR"; fillCmp();
-  const basins=fillBasins(), keep=S.basin; S.basin=basins.includes(keep)?keep:basins[0]; $("basin").value=S.basin; fillFlights(); $("flight").value=S.basin; showVectors(y).then(()=>chooseMode(true)); }
+  const basins=fillBasins(), keep=wantBasin||S.basin; S.basin=basins.includes(keep)?keep:basins[0]; if(keep!==S.basin) note=`${y} has no ${keep} flights, showing ${S.basin}.`; else if(wantBasin) note=`Switched to ${y}, the only year flown here.`; $("basin").value=S.basin; fillFlights(); $("flight").value=S.basin; showVectors(y).then(()=>{ chooseMode(true); if(note) $("status").textContent=note; }); }
 map.on("load",async()=>{
   map.addLayer({id:"tir_anchor",type:"background",paint:{"background-opacity":0}});
   map.addLayer({id:"tir_end",type:"background",paint:{"background-opacity":0}});
@@ -1001,7 +1040,7 @@ map.on("load",async()=>{
     if(!r.ok) throw new Error(r.status); S.catAll["2024"]=(await r.json()).layers.map(l=>pre?{...l,file:pre+l.file}:l);
   }catch(e){ $("status").textContent="catalog.json failed: "+e.message; return; }
   try{ const c19=await (await fetch(`${R2}/2019/catalog.json`)).json(); S.catAll["2019"]=c19.layers.map(l=>({...l,file:"2019/"+l.file,river:"Puyallup",year:"2019"})); }catch(e){ console.warn("2019 catalog not loaded",e); }
-  $("year").innerHTML=Object.keys(S.catAll).sort().reverse().map(y=>`<option>${y}</option>`).join(""); $("yearpick").style.display=Object.keys(S.catAll).length>1?"":"none";
+  { const ys=Object.keys(S.catAll).sort().reverse(), mx=Math.max(...ys.map(y=>yearBasins(y).length)); $("year").innerHTML=ys.map(y=>{ const bs=yearBasins(y); return `<option value="${y}">${y}${bs.length<mx?" ("+bs.join(", ")+" only)":""}</option>`; }).join(""); } $("yearpick").style.display=Object.keys(S.catAll).length>1?"":"none";
   S.year=S.catAll[H0.get("y")]?H0.get("y"):"2024"; $("year").value=S.year; S.cat={layers:S.catAll[S.year]}; $("ttlsub").textContent=YEARTXT[S.year]||"Pierce County TIR";
   try{ const rl=await (await fetch(`${R2}/ramps.json`)).json(); (rl.ramps||[]).forEach(r=>{ const nm=r.year+": "+r.name; if(!CUSTOM[nm]) addCustom(nm,r.stops,false); }); }catch(e){ console.warn("ramps.json not loaded",e); }
   const basins=fillBasins();
@@ -1026,13 +1065,15 @@ map.on("load",async()=>{
   $("year").onchange=()=>setYear($("year").value);
   fillCmp(); S.cmp=((S.catAll[H0.get("c")]&&H0.get("c")!==S.year)||H0.get("c")==="d")?H0.get("c"):S.cmp; fillCmp(); $("swcmp").value=S.cmp; swLabels();
   $("swipebtn").onclick=e=>{ e.stopPropagation(); const m=$("cmpmenu"), on=m.style.display!=="block"; if(on){ buildCmpMenu(); const r=$("swipebtn").getBoundingClientRect(); m.style.left=Math.max(8,Math.min(window.innerWidth-250,r.left))+"px"; } m.style.display=on?"block":"none"; };
-  $("cmpmenu").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const v=b.dataset.v; $("cmpmenu").style.display="none";
+  $("cmpmenu").onclick=e=>{ const b=e.target.closest("button"); if(!b||b.disabled) return; const v=b.dataset.v; $("cmpmenu").style.display="none";
     if(v==="off"){ if($("swipe").checked){ $("swipe").checked=false; $("swipe").dispatchEvent(new Event("change")); } schedYr(); buildCmpMenu(); return; }
-    S.cmp=v; $("swcmp").value=v; swLabels(); if(!$("swipe").checked){ $("swipe").checked=true; $("swipe").dispatchEvent(new Event("change")); } else setCmp(); schedYr(); writeHash(); buildCmpMenu(); };
+    if(v!=="d"&&v&&+S.year>+v){ const prev=S.year; setYear(v); S.cmp=prev; $("swcmp").value=prev; }   // year swipe always has the older year on the left
+    else { S.cmp=v; $("swcmp").value=v; }
+    swLabels(); if(!$("swipe").checked){ $("swipe").checked=true; $("swipe").dispatchEvent(new Event("change")); } else setCmp(); schedYr(); writeHash(); buildCmpMenu(); };
   document.addEventListener("click",e=>{ if(!e.target.closest("#cmpmenu")) $("cmpmenu").style.display="none"; });
   $("swipe").addEventListener("change",()=>{ buildCmpMenu(); swLabels(); });
   $("swcmp").onchange=()=>{ S.cmp=$("swcmp").value; swLabels(); if(S.cmp&&!S.swipe){ $("swipe").checked=true; $("swipe").dispatchEvent(new Event("change")); } else setCmp(); writeHash(); };
-  $("basin").onchange=()=>{ S.basin=$("basin").value; fillFlights(); $("flight").value=S.basin; chooseMode(true); };
+  $("basin").onchange=()=>{ const v=$("basin").value; if(!yearBasins(S.year).includes(v)){ const y=Object.keys(S.catAll).find(k=>yearBasins(k).includes(v)); if(y){ $("year").value=y; setYear(y,v); return; } } S.basin=v; fillFlights(); $("flight").value=S.basin; chooseMode(true); };
   $("flight").onchange=()=>chooseMode(true);
   $("ramp").onchange=e=>{ S.ramp=e.target.value; rampDefaults(); setThermal(); };
   for(const k of ["rev","step","hidehi","grayhi"]) $(k).onchange=e=>{ S[k]=e.target.checked; setThermal(); };
@@ -1049,6 +1090,14 @@ map.on("load",async()=>{
     const bw=(g.hi-g.lo)/g.nb, k=Math.min(g.nb-1,Math.floor(x*g.nb)), a=Math.round((g.lo+k*bw)*10), b=Math.round((g.lo+(k+1)*bw)*10);
     if(S.hl&&S.hl[0]===a&&S.hl[1]===b) S.hl=null; else if(S.hl&&e.shiftKey) S.hl=[Math.min(S.hl[0],a),Math.max(S.hl[1],b)]; else S.hl=[a,b];
     setThermal(); showStats(...S._st); };
+  $("hist").onmousemove=e=>{ const g=S.hgeo; if(!g) return; const r=$("hist").getBoundingClientRect(), x=(e.clientX-r.left)/r.width; if(x<0||x>1) return; const k=Math.min(g.nb-1,Math.floor(x*g.nb)), bw=(g.hi-g.lo)/g.nb, a=g.lo+k*bw;
+    $("histtip").textContent=`${a.toFixed(2).replace(/0$/,"")} to ${(a+bw).toFixed(2).replace(/0$/,"")} C: ${(g.bins[k]/g.total*100).toFixed(1)}% of stream cells`; };
+  $("hist").onmouseleave=()=>{ $("histtip").textContent=""; };
+  $("statcsv").onclick=()=>{ if(!S._st||!S.hgeo) return; const [counts,total,name]=S._st, q=p=>{ let c=0,t=p*total; for(let v=0;v<counts.length;v++){ c+=counts[v]; if(c>=t) return v/10; } return 0; };
+    let sum=0; for(let v=0;v<counts.length;v++) sum+=counts[v]*v/10; const ls=S.modes[S.mode]||[], ds=ls.map(l=>l.date).filter(Boolean).sort();
+    const rows=[["year",S.year],["basin",S.basin],["flight",S.mode===S.basin?"All flights (mosaic)":S.mode],["scope",name],["flights",ls.length],["flight dates",ds.length?ds[0]+" to "+ds[ds.length-1]:""],["water ceiling C",S.waterOnly?S.waterMax:"none"],["stream cells",total],["median C",q(.5).toFixed(2)],["mean C",(sum/total).toFixed(2)],["coldest 5% C",q(.05).toFixed(2)],["warmest 5% C (95th percentile)",q(.95).toFixed(2)],["minimum C",q(0).toFixed(2)],["maximum C",q(1).toFixed(2)],[],["bin from C","bin to C","share of cells percent"]];
+    const g=S.hgeo, bw=(g.hi-g.lo)/g.nb; for(let k=0;k<g.nb;k++) rows.push([(g.lo+k*bw).toFixed(2),(g.lo+(k+1)*bw).toFixed(2),(g.bins[k]/total*100).toFixed(2)]);
+    const csv=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n"), a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`thermal_stats_${S.year}_${(S.mode||"").replace(/[^A-Za-z0-9_]+/g,"_")}.csv`; document.body.appendChild(a); a.click(); a.remove(); };
   $("nbr").onchange=e=>{ S.nbr=+e.target.value; };
   $("vmin").onchange=$("vmax").onchange=applyRange;
   $("qs_reset").onclick=()=>{ $("ramp").value=OWN; $("ramp").dispatchEvent(new Event("change")); for(const [i,v] of [["rev",false],["step",true],["hidehi",false],["grayhi",true]]){ if($(i).checked!==v){ $(i).checked=v; $(i).dispatchEvent(new Event("change")); } } $("reset").click(); };
@@ -1067,7 +1116,7 @@ map.on("load",async()=>{
   $("profx").onclick=()=>{ const c=$("profcard"); c.classList.toggle("min"); $("profx").innerHTML=c.classList.contains("min")?"+":"&minus;"; }; wireProfile(); wireReach(); $("l_fl").onchange=updateFlightOutlines;
   $("flleg").onclick=e=>{ const r=e.target.closest(".flrow"); if(!r) return; const l=S.cat.layers.find(x=>x.id===r.dataset.id); if(l) map.fitBounds([[l.bounds[0],l.bounds[1]],[l.bounds[2],l.bounds[3]]],{padding:{left:340,top:30,right:30,bottom:30}}); };
   $("swipe").onchange=e=>setSwipe(e.target.checked);
-  $("autostat").onchange=scheduleStats;
+  $("autostat").onchange=scheduleStats; $("pincold").onchange=pinCold;
   $("l_seep").onchange=setSeep; $("seepthr").oninput=e=>{ $("seepv").textContent=e.target.value; };
   $("seepw").oninput=e=>{ $("seepwv").textContent=e.target.value; }; $("seepw").onchange=e=>{ S.seepW=+e.target.value; setSeep(); };
   $("seepthr").onchange=e=>{ S.seepThr=+e.target.value; setSeep(); };
@@ -1091,7 +1140,7 @@ async function hitAt(layers,lon,lat,X,Y){
     const im=(await getTiff(l.file))[0], px=Math.floor((X-im.org[0])/im.res), py=Math.floor((im.org[1]-Y)/im.res);
     if(px<0||py<0||px>=im.w||py>=im.h) continue;
     const mres=im.res*Math.cos(lat*Math.PI/180), r=Math.max(2,Math.min(200,Math.round(S.nbr/mres))), x0=Math.max(0,px-r), y0=Math.max(0,py-r), x1=Math.min(im.w,px+r+1), y1=Math.min(im.h,py+r+1);
-    const win=(await im.im.readRasters({window:[x0,y0,x1,y1],samples:[0]}))[0], v=win[(py-y0)*(x1-x0)+(px-x0)];
+    const win=(await im.im.readRasters({window:[x0,y0,x1,y1],samples:[0]}))[0]; for(let q=0;q<win.length;q++) if(win[q]>=65500) win[q]=0; const v=win[(py-y0)*(x1-x0)+(px-x0)];
     if(v){ let n=0,sum=0,mn=1e9,mx=0; const ww=x1-x0; for(let q=0;q<win.length;q++){ const w=win[q], qx=x0+q%ww-px, qy=y0+Math.floor(q/ww)-py; if(!w||w>waterCap()||qx*qx+qy*qy>r*r) continue; n++; sum+=w; if(w<mn)mn=w; if(w>mx)mx=w; } return {l,v,n,mean:n?sum/n/10:v/10,mn:n?mn/10:v/10,mx:n?mx/10:v/10,span:S.nbr}; }
   }
   return null;
@@ -1125,8 +1174,8 @@ map.on("click",async e=>{
     { const sm=sysMedian(); if(sm!=null) gauges+=gauge("System baseline",t-sm,sm); }
     more.push(["Coordinates",`${lat.toFixed(5)}, ${lon.toFixed(5)}`]);
     const tr=r=>`<tr><td style="color:#8d9aa6;white-space:nowrap;vertical-align:top">${r[0]}</td><td style="text-align:right">${r[1]}</td></tr>`;
-    let cmpH=""; if(cy){ const t2=hit2?hit2.v/10:null, dd=t2==null?null:t-t2;
-      cmpH=`<div style="margin:6px 0 2px;padding:6px 8px;background:#10151a;border-radius:6px;line-height:1.6"><div>${S.year}: <b>${t.toFixed(1)} C</b></div><div>${cy}: <b>${t2==null?"no data here":t2.toFixed(1)+" C"}</b> <span class="sub">${hit2?hit2.l.date:""}</span></div>`+(dd==null?"":`<div>Change: <b style="color:${dd>0?"#ff8a65":"#64b5f6"}">${dd>0?"+":""}${dd.toFixed(1)} C</b> <span class="sub">(${S.year} minus ${cy})</span></div>`)+`</div>`; }
+    let cmpH=""; if(cy){ const t2=hit2?hit2.v/10:null, dd=t2==null?null:(t-t2)*(+S.year>+cy?1:-1);
+      cmpH=`<div style="margin:6px 0 2px;padding:6px 8px;background:#10151a;border-radius:6px;line-height:1.6"><div>${S.year}: <b>${t.toFixed(1)} C</b></div><div>${cy}: <b>${t2==null?"no data here":t2.toFixed(1)+" C"}</b> <span class="sub">${hit2?hit2.l.date:""}</span></div>`+(dd==null?"":`<div>Change: <b style="color:${dd>0?"#ff8a65":"#64b5f6"}">${dd>0?"+":""}${dd.toFixed(1)} C</b> <span class="sub">(${yNew(S.year,cy)} minus ${yOld(S.year,cy)})</span></div>`)+`</div>`; }
     ro.innerHTML=`<b>${t.toFixed(1)} C</b> <span style="color:#8d9aa6">(${(t*9/5+32).toFixed(1)} F)</span> <span class="sub" style="margin-left:4px">${hit.l.date}</span>`+cmpH+
       `<table class="st" style="margin-top:6px">${main.map(tr).join("")}</table>`+gauges+
       `<details style="margin-top:6px"><summary style="cursor:pointer;color:#8d9aa6;font-size:11px">More details</summary><table class="st">${more.map(tr).join("")}</table></details>`;
@@ -1158,13 +1207,83 @@ map.on("click",async e=>{
   const showTab=n=>{ if(n==="Analyze"&&S.mode&&!window._statOnce){ window._statOnce=1; setTimeout(()=>{ try{ runStats(false); }catch(e){} },300); } names.forEach(k=>{ panes[k].classList.toggle("on",k===n); }); { const rb=$("rangebar"); if(rb) rb.style.display=(n==="Display")?"":"none"; } nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===n)); try{ localStorage.setItem("tirTab",n); }catch(e){} };
   nav.onclick=e=>{ const b=e.target.closest("button"); if(b) showTab(b.dataset.t); };
   let t0="Display"; try{ t0=localStorage.getItem("tirTab")||"Display"; }catch(e){} showTab(names.includes(t0)?t0:"Display");
+  { const yc=$("yrcard"), hc=$("h_cmp"), upd=()=>{ if(hc) hc.style.display=yc.style.display==="none"?"none":""; }; upd(); new MutationObserver(upd).observe(yc,{attributes:true,attributeFilter:["style"]}); }
   $("ctl").onclick=()=>{ const on=panel.style.display==="none"; panel.style.display=on?"block":"none"; $("ctl").classList.toggle("on",on); };
   const syncSw=()=>$("swipebtn").classList.toggle("on",$("swipe").checked);
   $("swipebtn").onclick=()=>{ $("swipe").checked=!$("swipe").checked; $("swipe").dispatchEvent(new Event("change")); syncSw(); };
   $("swipe").addEventListener("change",syncSw); setTimeout(syncSw,800);
   $("profbtn").onclick=()=>{ const c=$("profcard"); c.classList.toggle("show"); $("profbtn").classList.toggle("on",c.classList.contains("show")); if(c.classList.contains("show")) drawProfile(); };
   $("profx").onclick=()=>{ $("profcard").classList.remove("show"); $("profbtn").classList.remove("on"); };
-  $("help").onclick=()=>$("about").style.display="flex"; $("aboutclose").onclick=()=>$("about").style.display="none";
+  const EX={
+    readout:`<div class="exb"><div style="font-size:20px;font-weight:600">16.3 C <span style="font-size:12px;font-weight:400;color:#8d9aa6">(61.3 F) 2019 07 29</span></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span style="color:#8d9aa6">Nearest stream</span><span>South Prairie Creek, 6 m away</span></div><div style="display:flex;justify-content:space-between"><span style="color:#8d9aa6">Rank in view</span><span>warmer than 75% of cells</span></div><div style="display:flex;justify-content:space-between"><span style="color:#8d9aa6">2019 / 2024</span><span>20.7 / 26.0 C</span></div><small>The readout card appears at the bottom right after you click.</small></div>`,
+    profile:`<div class="exb"><svg viewBox="0 0 300 100" width="100%" height="100" role="img" aria-label="Temperature along a river"><line x1="28" y1="8" x2="28" y2="82" stroke="#44515d"/><line x1="28" y1="82" x2="292" y2="82" stroke="#44515d"/><polyline fill="none" stroke="#ef8a3a" stroke-width="2" points="28,62 60,58 90,50 120,52 150,40 175,28 200,34 230,46 260,44 292,38"/><line x1="175" y1="8" x2="175" y2="82" stroke="#4fc3d9" stroke-dasharray="3 3"/><circle cx="175" cy="28" r="4" fill="#4fc3d9"/><text x="181" y="20" fill="#dfe6ec" font-size="11">Mile 4.2, 15.8 C</text><text x="160" y="96" fill="#8d9aa6" font-size="10">River mile</text><text x="2" y="14" fill="#8d9aa6" font-size="10">C</text></svg><small>Click the graph and the map zooms to that river mile.</small></div>`,
+    swipe:`<div class="exb"><div style="position:relative;height:70px;border-radius:6px;overflow:hidden;background:linear-gradient(90deg,#1a0a4a,#a0289a,#ef6a1a,#fff3a0)"><div style="position:absolute;left:50%;right:0;top:0;bottom:0;background:#5f7a55"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff"></div><div style="position:absolute;left:calc(50% - 11px);top:25px;width:24px;height:20px;border-radius:10px;background:#fff;color:#12306f;font-size:11px;text-align:center;line-height:20px">&lt;&gt;</div><span style="position:absolute;left:8px;top:6px;background:#fff;color:#12306f;border-radius:9px;padding:1px 8px;font-size:11px">2019 thermal</span><span style="position:absolute;right:8px;top:6px;background:#fff;color:#12306f;border-radius:9px;padding:1px 8px;font-size:11px">2024 thermal</span></div><small>Drag the handle left and right. Both sides pan and zoom together.</small></div>`,
+    change:`<div class="exb"><div style="height:12px;border-radius:6px;background:linear-gradient(90deg,#2c7bb6,#abd9e9,#ffffbf,#fdae61,#d7191c)"></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span>Colder now</span><span>Warmer now</span></div><small>Pale yellow means little change. Full color is 5 C or more.</small></div>`
+  };
+  const HELP={
+    "Display controls":()=>`<p>These sit on the Display tab and change how the thermal layer looks. They never change the data.</p><ul>
+      <li><b>Temperature range</b>: the two sliders set the coldest and warmest temperatures that get a color. Type exact values, use a preset, or press Flight default to return to the vendor range for that flight.</li>
+      <li><b>Hide temps above</b>: removes warm cells, such as sunlit land, so only water shows. The value is a number in degrees C.</li>
+      <li><b>Match the top of the color range</b>: ties the hide limit to the top of the slider.</li>
+      <li><b>Stretch colors to the slider</b>: on spreads the whole ramp across your range, off keeps each color tied to a fixed temperature so the slider only clips.</li>
+      <li><b>Highlight mosaic boundaries</b>: outlines where one flight stops and the next begins.</li>
+      <li><b>More color options</b>: opacity, reverse the ramp, and stepped or smooth colors.</li>
+      <li><b>Save as my default</b>: keeps your range, ramp and hide limit in this browser. Use standard defaults goes back to each flight's own range.</li></ul>
+      <button class="hgo" data-go="Display">Open the Display tab</button>`,
+    "Color ramps":()=>{ const ks=Object.keys(RAMPS), mine=ks.filter(k=>CUSTOM[k]&&!/^\d{4}: /.test(k)), lib=ks.filter(k=>/^\d{4}: /.test(k)), yrs=[...new Set(lib.map(k=>k.slice(0,4)))].sort().reverse(), base=ks.filter(k=>!CUSTOM[k]);
+      const item=(k,nm,sub)=>`<button class="rr${k===S.ramp?" on":""}" data-ramp="${k.replace(/"/g,"&quot;")}" data-name="${(nm+" "+(sub||"")).toLowerCase().replace(/"/g,"")}"><b>${nm}</b><small>${sub||"&nbsp;"}</small><i style="background:linear-gradient(90deg,${RAMPS[k].join(",")})"></i></button>`;
+      const lb=k=>{ const n=k.slice(6).replace(/\.tif/i,""), m=n.match(/\s(\d+(?:\.\d+)?)to(\d+(?:\.\d+)?)C$/); return m?item(k,n.replace(m[0],""),m[1]+" to "+m[2]+" C"):item(k,n,""); };
+      return `<p>Click a ramp to use it right away. Vendor colors give each flight its own original colors.</p><p><b>My colors</b> opens the ramp editor: add temperature and color rows, start from the current colors, load a lyrx or colors file, save it in this browser, or download it as a lyrx for ArcGIS Pro.</p><input type="text" class="rsearch" id="rsearch" placeholder="Search ramps, for example Deer Creek" autocomplete="off">`
+       +`<details open><summary>Standard ramps (${base.length})</summary><div class="rgrid">`+base.map(k=>item(k,k===OWN?"Vendor colors, per flight":k,k===OWN?"Matches each flight":"")).join("")+`</div></details>`
+       +(mine.length?`<details open><summary>My colors (${mine.length})</summary><div class="rgrid">`+mine.map(k=>item(k,k,"")).join("")+`</div></details>`:"")
+       +yrs.map((y,i)=>{ const L=lib.filter(k=>k.startsWith(y)); return `<details${i===0?" open":""}><summary>Vendor ramps from ${y} (${L.length})</summary><div class="rgrid">`+L.map(lb).join("")+`</div></details>`; }).join("")
+       +`<div class="hgo"><button data-go="Display">Open the Display tab</button> <button data-go="mine">Make my own colors</button></div>`; },
+    "Compare":()=>`<p>Open Compare in the top bar.</p><ul><li><b>Single</b>: one map.</li><li><b>Thermal vs aerial photo</b>: swipe between the thermal layer and the aerial image.</li><li><b>Year vs year</b>: swipe between 2019 and 2024. Only for basins flown in both years.</li><li><b>Change map</b>: blue where it is colder now, red where it is warmer.</li></ul><h3>Swipe example</h3>${EX.swipe}<h3>Change map example</h3>${EX.change}<p>Click either side to see both years at that spot. The Analyze tab summarizes the difference for the view.</p>`,
+    "Clicks and layers":()=>`<h3>Click the map</h3>${EX.readout}<p>Click anywhere on the thermal layer for the temperature and how it compares with the surrounding reach.</p><h3>Profile</h3>${EX.profile}<ul><li>Use the stacked layers button on the map to turn centerlines, reach points, thermal features and loggers on or off, and to change the background.</li><li>Analyze has statistics for the current view or the whole basin. They cover stream water only.</li></ul>`,
+    "About":()=>`<p>Thermal infrared imagery for the Pierce County flights: 2019 (Puyallup basin) and 2024 (WRIA 10, 11 and 12), used to find cold water refuges and groundwater seeps for salmon restoration.</p><ul><li>TIR measures the surface skin temperature of the water, not the water column. Compare with loggers.</li><li>Flights in a mosaic were flown on different days, so temperatures can change at flight boundaries. The newest flight is on top.</li><li>Cold anomalies are candidates for groundwater. Confirm in the field.</li></ul>`
+  };
+  let helpTab="Display controls";
+  const showHelp=t=>{ helpTab=t; $("hchips").innerHTML=Object.keys(HELP).map(k=>`<button class="${k===t?"on":""}" data-h="${k}">${k}</button>`).join(""); $("hbody").innerHTML=HELP[t](); };
+  $("hchips").onclick=e=>{ const b=e.target.closest("button"); if(b) showHelp(b.dataset.h); };
+  $("hbody").oninput=e=>{ if(e.target.id!=="rsearch") return; const q=e.target.value.trim().toLowerCase(); $("hbody").querySelectorAll(".rr").forEach(x=>{ x.style.display=!q||x.dataset.name.includes(q)?"":"none"; }); if(q) $("hbody").querySelectorAll("details").forEach(d=>d.open=true); };
+  $("hbody").onclick=e=>{ const r=e.target.closest("[data-ramp]"), g=e.target.closest("[data-go]");
+    if(r){ const k=r.dataset.ramp; $("ramp").value=k; S.ramp=k; rampDefaults(); setThermal(); $("hbody").querySelectorAll(".rr").forEach(x=>x.classList.toggle("on",x===r)); return; }
+    if(g){ $("about").style.display="none"; if(g.dataset.go==="mine"){ $("rampbtn").click(); return; } if(panel.style.display==="none") $("ctl").click(); const nb=document.querySelector('[data-t="Display"]'); if(nb) nb.click(); } };
+  const openPanel=tab=>{ if(panel.style.display==="none") $("ctl").click(); const nb=document.querySelector('[data-t="'+tab+'"]'); if(nb) nb.click(); };
+  const layBtn=()=>document.querySelector('.maplibregl-ctrl button[title="Map layers"]');
+  const STEPS=[
+    {sel:"#picks",t:"Choose what you are looking at",p:"Pick the year, the basin and the flight. Leave the flight on All flights for the basin mosaic, or choose one flight. A year that did not fly a basin is marked.",pre:()=>{}},
+    {sel:"#ctl",t:"Controls",p:"Shows or hides the control panel on the left. Everything about how the thermal layer looks lives there.",pre:()=>{}},
+    {sel:"#rangebar",t:"Temperature range",p:"The two handles set the coldest and warmest temperatures that get a color. Type exact values, pick a preset, or press Flight default to go back to the vendor range.",pre:()=>openPanel("Display")},
+    {sel:"#wonly",t:"Hide warm land",p:"Cells warmer than this limit are hidden, so sunlit ground does not hide the water. Match the top of the color range keeps it tied to the slider.",pre:()=>openPanel("Display"),box:()=>$("wonly").closest("label")},
+    {sel:"#ramp",t:"Color ramps",p:"Vendor colors match the original lyrx for each flight. The list also holds every 2019 and 2024 vendor ramp and standard ramps such as Turbo. Press Browse all ramps under it for a searchable gallery.",pre:()=>openPanel("Display"),box:()=>$("ramp").parentElement},
+    {sel:"#rampbtn",t:"My colors",p:"Build your own ramp. Each row is a temperature and the color it should have, and colors blend between rows. Start from the current colors, load a lyrx or a colors file, then Save and use. Saved ramps stay in this browser and appear in the list as My: name. Download .lyrx gives you the same colors for ArcGIS Pro.",pre:()=>openPanel("Display")},
+    {sel:"#stretchrow",t:"Stretch or clip",p:"On, the whole ramp spreads across your slider range. Off, each color stays at its own temperature and the slider only clips. My colors lets you build and save your own ramp.",pre:()=>openPanel("Display")},
+    {sel:"#swipebtn",t:"Compare",p:"Swipe the thermal layer against the aerial photo, or against the other year. The change map shows where it is colder or warmer now.",pre:()=>{},ex:"swipe"},
+    {sel:"#profbtn",t:"Profile",p:"Graphs temperature along a river. Click the graph and the map zooms to that river mile.",pre:()=>{},ex:"profile"},
+    {sel:"layers",t:"Map layers",p:"Turn centerlines, reach points, thermal features and loggers on or off, and change the background.",pre:()=>{},box:layBtn},
+    {sel:"#readout",t:"Click the map",p:"Click anywhere on the thermal layer for the temperature and how it compares with the reach around it. The Analyze tab has statistics for the view or the whole basin.",pre:()=>{},box:()=>document.querySelector("#readout"),ex:"readout"},
+    {sel:"#help",t:"That is the tour",p:"Press the question mark any time to run it again. Help topics has the longer written guide.",pre:()=>{},last:true}
+  ];
+  let ti=0;
+  const tourEnd=()=>{ $("tourshade").style.display="none"; $("tourcard").style.display="none"; try{ localStorage.setItem("tirTour","1"); }catch(e){} };
+  const tourShow=i=>{ ti=Math.max(0,Math.min(STEPS.length-1,i)); const st=STEPS[ti]; st.pre(); setTimeout(()=>{
+      let el=(st.box&&st.box())||document.querySelector(st.sel);
+      if(!el||!el.getBoundingClientRect().width){ if(ti<STEPS.length-1){ tourShow(ti+1); } else tourEnd(); return; }
+      const r=el.getBoundingClientRect(), sh=$("tourshade"), c=$("tourcard"), pad=5;
+      sh.style.display="block"; sh.style.left=(r.left-pad)+"px"; sh.style.top=(r.top-pad)+"px"; sh.style.width=(r.width+pad*2)+"px"; sh.style.height=(r.height+pad*2)+"px";
+      $("th").textContent=st.t; $("tp").textContent=st.p; $("tex").innerHTML=st.ex?EX[st.ex]:""; $("tc").textContent=(ti+1)+" of "+STEPS.length; $("tback").style.visibility=ti?"visible":"hidden"; $("tnext").textContent=st.last?"Done":"Next"; $("hlp_topics").style.display=st.last?"":"none";
+      c.style.display="block"; const cw=290, ch=c.offsetHeight; let x=r.left, y=r.bottom+14;
+      if(r.top<140||r.left<400&&r.top<200) y=r.bottom+14; if(y+ch>innerHeight-10) y=Math.max(10,r.top-ch-14);
+      if(r.left+r.width/2>innerWidth*0.55) x=r.right-cw; if(r.left<400&&r.width>250) x=r.right+16;
+      x=Math.max(10,Math.min(innerWidth-cw-10,x)); if(x>=r.left-pad&&x<=r.right&&y>r.top&&y<r.bottom){ y=r.bottom+14; }
+      c.style.left=x+"px"; c.style.top=y+"px"; },90); };
+  $("tnext").onclick=()=>{ if(STEPS[ti].last) tourEnd(); else tourShow(ti+1); }; $("tback").onclick=()=>tourShow(ti-1); $("tskip").onclick=tourEnd;
+  document.addEventListener("keydown",e=>{ if($("tourcard").style.display==="block"){ if(e.key==="Escape") tourEnd(); else if(e.key==="ArrowRight") $("tnext").click(); else if(e.key==="ArrowLeft"&&ti) tourShow(ti-1); } });
+  addEventListener("resize",()=>{ if($("tourcard").style.display==="block") tourShow(ti); });
+  $("help").onclick=()=>tourShow(0);
+  $("rampbrowse").onclick=e=>{ e.preventDefault(); showHelp("Color ramps"); $("about").style.display="flex"; setTimeout(()=>{ const o=$("hbody").querySelector(".rr.on"); if(o) o.scrollIntoView({block:"center"}); },50); };
+  $("hlp_topics")&&($("hlp_topics").onclick=()=>{ tourEnd(); showHelp(helpTab); $("about").style.display="flex"; }); $("aboutclose").onclick=()=>$("about").style.display="none";
   $("about").onclick=e=>{ if(e.target.id==="about") $("about").style.display="none"; };
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("about").style.display="none"; });
   $("copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(location.href); $("copy").textContent="Copied"; setTimeout(()=>$("copy").textContent="Link",1500); }catch(e){ prompt("Copy this link",location.href); } };
@@ -1220,8 +1339,8 @@ map.on("click",async e=>{
       else { const cb=j.layerDefinitions[0].colorizer.classBreaks; let prev=null, out=[]; for(const b of cb){ const up=b.upperBound/10, a=b.color.values[3]; const mid=prev==null?up:(prev+up)/2; prev=up; if(a===0||a===undefined&&false) continue; out.push([Math.round(mid*100)/100,...b.color.values.slice(0,3)]); } stops=out; $("re_name").value=f.name.replace(/\.[^.]+$/,"").replace(/_?\d+to\d+C?$/i,""); }
       if(stops.length>60){ const k=Math.ceil(stops.length/60); stops=stops.filter((_,i)=>i%k===0||i===stops.length-1); }
       rows(); say(`Loaded ${stops.length} colors from ${f.name}.`); }catch(err){ say("Could not read that file. Use a .lyrx file or a colors file saved from here."); } };
-  $("viewsave").onclick=e=>{ try{ localStorage.setItem("tirView",JSON.stringify({ramp:S.ramp,vmin:S.vmin,vmax:S.vmax,waterMax:S.waterMax,waterOnly:S.waterOnly,step:S.step,rev:S.rev})); S.pinRange=true; e.target.textContent="Remembered"; }catch(err){ e.target.textContent="Could not save"; } setTimeout(()=>e.target.textContent="Remember my settings",1500); };
-  $("viewreset").onclick=e=>{ try{ localStorage.removeItem("tirView"); }catch(err){} S.pinRange=false; e.target.textContent="Cleared"; setTimeout(()=>e.target.textContent="Clear remembered",1500); };
+  $("viewsave").onclick=e=>{ try{ localStorage.setItem("tirView",JSON.stringify({ramp:S.ramp,vmin:S.vmin,vmax:S.vmax,waterMax:S.waterMax,waterOnly:S.waterOnly,step:S.step,rev:S.rev})); S.pinRange=true; e.target.textContent="Saved"; }catch(err){ e.target.textContent="Could not save"; } setTimeout(()=>e.target.textContent="Save as my default",1500); };
+  $("viewreset").onclick=e=>{ try{ localStorage.removeItem("tirView"); }catch(err){} S.pinRange=false; e.target.textContent="Reset"; setTimeout(()=>e.target.textContent="Use standard defaults",1500); };
 })();
 
 function viewDefault(){
